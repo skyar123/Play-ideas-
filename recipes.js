@@ -1280,12 +1280,12 @@ const CARDS=[
  safe:['Taste-safe, but check for chickpea and legume allergies.','Make it fresh each time. It does not keep.'],
  baby:'Offer a small amount on a high chair tray. Babies can pat, smear and taste.',tod:'Hide toys in it, or swirl in a second color and watch them mix.',pre:'Let them help whip it: watch the liquid turn to foam and time how long it takes.'},
 
-{id:'oobleck32',a:'sensory',t:'Classroom oobleck (3 to 2)',ag:[6,9,60],mo:[],b:'oobleck',kind:'recipe',
+{id:'oobleck32',a:'sensory',t:'Classroom oobleck, 3 parts to 2',ag:[6,9,60],mo:[],b:'oobleck',kind:'recipe',
  need:['1 1/2 cups cornstarch','1 cup water','A shallow bin or bowl','Plastic animals, cars or popsicle sticks (optional)','Droppers of liquid watercolor (optional)'],
  prep:['Pour the cornstarch into the bin.','Add the water and stir until smooth. This looser mix flows well for little hands.'],
  tod:'Add droppers of liquid watercolor, or plastic animals to rescue.',pre:'Make a second batch at 2 to 1 and compare: which one is firmer?'},
 
-{id:'oobleck21',a:'sensory',t:'Firm outdoor oobleck (2 to 1)',ag:[18,24,60],mo:['Jun','Jul'],b:'oobleck',kind:'recipe',
+{id:'oobleck21',a:'sensory',t:'Firm outdoor oobleck, 2 parts to 1',ag:[18,24,60],mo:['Jun','Jul'],b:'oobleck',kind:'recipe',
  need:['2 cups cornstarch','1 cup water','Food coloring, a few drops (optional)','A tarp, patio or shallow plastic pool','Scrapers and scoops'],
  prep:['Mix gently in a bowl until the cornstarch takes in the water. Stirring hard makes it stiffen right away.','Set up outside on a tarp, patio or in a shallow pool.','Before play, check in with yourself about mess. A calm grown-up makes messy play feel safe.'],
  do:['Squeeze a ball hard, then open your hand and watch it drip.','Wonder out loud: “It’s a little like water. And a little like something else.”','Punch it fast, then sink your hand in slowly. Compare.','Scrape it, drip it, and drive cars through it.'],
