@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Under the Ginkgo</title>
-<meta name="claude:search" content="A seasonal play planner that turns a year of infant and toddler lesson plans into daily activity ideas for the sensory table, art, music, books, outdoor and pretend play. Pick a weekday, shuffle the ideas, open any idea to see the week it came from, save and copy favorites, and browse every idea by area, material or month. Pastel rainbow cards under an illustrated ginkgo tree that changes with the seasons. Also an activity idea generator or home play planner.">
+<meta name="claude:search" content="A seasonal play planner that turns a year of lesson plans for infants, toddlers, twos and preschoolers into daily activity ideas for the sensory table, art, music, books, outdoor, pretend play, science, math and writing. Pick a weekday and a child&#39;s age, shuffle the ideas, and open any idea for a recipe-style how-to with materials, steps, Spanish words, easier and harder versions and safety notes. Browse every idea and recipe card by area, material or month. Pastel rainbow cards under an illustrated ginkgo tree that changes with the seasons.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--ink:light-dark(#22304a,#eef2fb);--soft:light-dark(#56627a,#b9c3da);--card:light-dark(#ffffff,#1e2640);--line:light-dark(#e2e7f1,#323c5c);--tink:#1f2a3a;--gold:#f2b93b;
---a-sensory:#8ccff2;--a-art:#f7a3c4;--a-table:#c4b0f5;--a-music:#ffb38a;--a-outdoor:#b4dc77;--a-blocks:#ffd86b;--a-books:#93ddb4;--a-pretend:#f7c19b;
+--a-sensory:#8ccff2;--a-art:#f7a3c4;--a-table:#c4b0f5;--a-music:#ffb38a;--a-outdoor:#b4dc77;--a-blocks:#ffd86b;--a-books:#93ddb4;--a-pretend:#f7c19b;--a-science:#7fd9d0;--a-math:#a9b8f7;--a-writing:#e7b0ee;
 --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
 --gl:max(16px,4vw,var(--sal));--gr:max(16px,4vw,var(--sar));--navh:66px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -95,6 +95,13 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .rhythm{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:20px;padding:12px 14px;margin-top:10px;box-shadow:0 1px 0 var(--line)}
 .rhythm .dot{width:44px;height:44px;border-radius:14px;background:var(--a-music);color:var(--tink);display:grid;place-items:center;flex:none}
 .rhythm b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;line-height:1.25}.rhythm span{color:var(--soft);font-size:15px;line-height:1.4;display:block;margin-top:2px}
+.agerow{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:20px;padding:8px 8px 8px 14px;margin-top:10px;box-shadow:0 1px 0 var(--line)}
+.agerow .dot{width:40px;height:40px;border-radius:13px;background:var(--a-books);color:var(--tink);display:grid;place-items:center;flex:none}
+.agerow label{font:600 18px/1.2 Fredoka,Nunito,sans-serif;margin-right:auto}
+.sel{position:relative;display:inline-flex;align-items:center;flex:none;max-width:62%}
+.sel select{-webkit-appearance:none;appearance:none;border:0;border-radius:999px;min-height:44px;width:100%;padding:0 36px 0 16px;font:inherit;font-size:16px;font-weight:800;background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);text-overflow:ellipsis;cursor:pointer}
+.sel::after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;border:solid var(--ink);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.sel.on select{background:var(--ink);color:var(--bg);box-shadow:none}.sel.on::after{border-color:var(--bg)}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(min-width:760px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
 .tile{position:relative;background:var(--c);color:var(--tink);border-radius:22px;display:flex;flex-direction:column;transition:transform .14s}
@@ -135,6 +142,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <section class="view wrap" id="v-today" aria-labelledby="hero-title">
   <div class="daybar" id="daybar" role="group" aria-label="Choose a day this week"></div>
   <div class="rhythm" id="rhythm"></div>
+  <div class="agerow"><span class="dot"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20c.6-4 3.4-6.5 7-6.5s6.4 2.5 7 6.5"/></svg></span><label for="age-today">Ideas for</label><span class="sel"><select id="age-today" class="age-sel"></select></span></div>
   <div class="bar"><h2>Pick one, follow their lead</h2><button class="chip" id="shuffle-all"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg><span>Shuffle all</span></button></div>
   <p class="sub" id="tiles-sub"></p>
   <div class="tiles" id="tiles"></div>
@@ -172,15 +180,20 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .empty{background:var(--card);border-radius:20px;padding:22px;text-align:center;color:var(--soft);display:grid;justify-items:center;gap:8px}
 .empty p{margin:0}
 .more{display:flex;justify-content:center;margin:14px 0}
+#v-explore .agerow{margin:6px 0 0}
+.hid{margin:-4px 0 10px;color:var(--soft);font-weight:700;font-size:15px}
+.lnk{border:0;background:none;padding:0 4px;min-height:44px;font-weight:800;color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:3px}
 </style>
 <section class="view wrap" id="v-explore" hidden>
   <div class="scroller" id="ex-areas" role="group" aria-label="Play area"></div>
   <label class="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="ex-q" type="search" placeholder="Search: ice, ducks, chalk, Spanish" aria-label="Search ideas" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button type="button" class="clr" id="ex-qx" aria-label="Clear search" hidden><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></label>
+  <div class="agerow"><span class="dot"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20c.6-4 3.4-6.5 7-6.5s6.4 2.5 7 6.5"/></svg></span><label for="age-ex">Ideas for</label><span class="sel"><select id="age-ex" class="age-sel"></select></span></div>
   <div class="lbl" id="mat-lbl">What do you have?</div>
   <div class="mats" id="ex-mats" role="group" aria-labelledby="mat-lbl"></div>
   <div class="lbl" id="mon-lbl">Month in your plans</div>
   <div class="scroller" id="ex-mons" role="group" aria-labelledby="mon-lbl"></div>
   <div class="cnt"><span class="count" id="ex-count" role="status"></span><button class="chip" id="ex-clear" hidden>Clear filters</button></div>
+  <p class="hid" id="ex-hid" hidden></p>
   <div class="list" id="ex-list"></div>
   <div class="more"><button class="chip" id="ex-more" hidden>Show more</button></div>
 </section>
@@ -300,7 +313,61 @@ dialog#sheet.out::backdrop{opacity:0;transition:opacity .22s}
 .warea h3 .ic{width:34px;height:34px;border-radius:11px;background:var(--c);color:var(--tink);display:grid;place-items:center}
 .allwk{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;background:var(--c);color:var(--tink);border-radius:14px;padding:10px 12px;font-weight:700}
 .allwk small{display:block;font-weight:800;opacity:.7}
-.vers{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.vers{display:grid;gap:6px;margin:12px 0}
+.vrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.vrow>span:first-child{font-weight:800;font-size:15px;margin-right:auto;padding-right:4px}.vn{display:flex;flex-wrap:wrap;gap:6px}
+.vrow .chip{min-width:44px;justify-content:center;padding:8px 12px}
+.wrows{display:grid;gap:6px}
+.hero-card .best{display:inline-block;margin-top:10px;background:#ffffffb3;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:800}
+.fit{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:10px 14px;margin-top:10px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.fit .nic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:var(--tink);flex:none}
+.fit b{display:block;font:600 17px/1.25 Fredoka,Nunito,sans-serif}.fit span span{display:block;color:var(--soft);font-weight:700;font-size:14px;line-height:1.4}
+.phrase{display:grid;gap:2px;background:var(--card);border-radius:20px;padding:14px 16px;margin-top:10px;box-shadow:inset 0 0 0 2.5px var(--c)}
+.phrase small{font-weight:800;color:var(--soft);font-size:13px}
+.phrase b{font:600 clamp(28px,8vw,38px)/1.1 Fredoka,Nunito,sans-serif}
+.phrase .pr{font-weight:800;font-size:17px;letter-spacing:.02em}.phrase em{font-style:normal;color:var(--soft);font-weight:700}
+.phrase .chip{justify-self:start;margin-top:8px}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.meta span{background:var(--card);border-radius:14px;padding:7px 12px;font-weight:800;font-size:15px;line-height:1.3;box-shadow:0 1px 0 var(--line)}
+.meta small{display:block;color:var(--soft);font-size:12px;font-weight:800}
+.wake{margin-top:8px}.wake[aria-pressed=true]{background:var(--gold);color:var(--tink)}
+.plan,.hint{border-radius:16px;padding:10px 14px;margin-top:10px;overflow-wrap:anywhere}
+.plan{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);white-space:pre-line}.plan small{display:block;font-weight:800;color:var(--soft);font-size:13px}
+.hint{background:color-mix(in srgb,var(--acc) 12%,var(--card));font-weight:600;font-size:15px}
+.need,.steps,.plain{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.need label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:14px;padding:10px 12px;min-height:44px;cursor:pointer;box-shadow:0 1px 0 var(--line);line-height:1.45}
+.need input{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin:0;border-radius:8px;box-shadow:inset 0 0 0 2px var(--soft);flex:none;display:grid;place-items:center;cursor:pointer}
+.need input:checked{background:var(--c);box-shadow:none}
+.need input:checked::after{content:"";width:6px;height:12px;border:solid var(--tink);border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.need input:checked+span{text-decoration:line-through;color:var(--soft)}
+.need input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.plain li{background:var(--card);border-radius:14px;padding:10px 14px;box-shadow:0 1px 0 var(--line);line-height:1.45}
+.steps button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:flex-start;width:100%;background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:0 1px 0 var(--line);line-height:1.45;transition:opacity .15s}
+.steps button:focus-visible{outline:3px solid var(--acc)}
+.steps .num{width:30px;height:30px;border-radius:50%;background:var(--c);color:var(--tink);display:grid;place-items:center;font:600 16px/1 Fredoka,Nunito,sans-serif;flex:none;margin-top:-2px}
+.steps button[aria-pressed=true]{opacity:.62}.steps button[aria-pressed=true] .txt{text-decoration:line-through}
+.steps button[aria-pressed=true] .num{background:var(--ink);color:var(--bg)}
+.hrow{display:flex;align-items:baseline;gap:8px;margin:22px 0 8px}.hrow h3{margin:0;margin-right:auto}
+.say+.say{margin-top:6px}.saylist .say{margin-top:0}.saylist{display:grid;gap:6px}
+.es{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}
+.es>*{all:unset;box-sizing:border-box;display:grid;gap:1px;background:var(--card);border-radius:14px;padding:8px 12px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.es button{cursor:pointer}.es button:focus-visible{outline:3px solid var(--acc)}.es button:active{transform:scale(.97)}
+.es b{font:600 19px/1.2 Fredoka,Nunito,sans-serif;overflow-wrap:anywhere}.es i{font-style:normal;font-weight:800;font-size:13px;letter-spacing:.02em}
+.es small{color:var(--soft);font-weight:700;font-size:13px}
+.songs{display:grid;gap:8px}.song p{margin:8px 0 0}.song .words{white-space:pre-line;font-weight:700}
+.poses{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px}
+.poses div{background:var(--card);border-radius:16px;padding:10px 14px;box-shadow:0 1px 0 var(--line)}
+.poses b{display:block;font:600 18px/1.2 Fredoka,Nunito,sans-serif}.poses small{display:block;color:var(--soft);font-weight:800;margin-top:4px}
+.lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}
+.lv div{background:var(--card);border-radius:16px;padding:10px 14px;box-shadow:0 1px 0 var(--line)}
+.lv div.me{box-shadow:inset 0 0 0 2.5px var(--ink)}
+.lv b{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:600 18px/1.2 Fredoka,Nunito,sans-serif}
+.lv .you{font:800 12px/1 Nunito,sans-serif;background:var(--ink);color:var(--bg);border-radius:999px;padding:4px 9px}
+.lv p{margin:4px 0 0}
+.safe{background:color-mix(in srgb,var(--gold) 24%,var(--card));border-radius:16px;padding:10px 14px 10px 32px;margin:0}
+.safe li+li{margin-top:4px}
+.tidy{margin:0;background:var(--card);border-radius:16px;padding:10px 14px;box-shadow:0 1px 0 var(--line)}
+.sh .note{margin-top:10px}.sh .note ul{padding-left:18px}.sh .note li+li{margin-top:6px}
 </style>
 <dialog id="sheet" aria-label="Details">
   <div class="sh-top" id="sh-top"><span class="grab" aria-hidden="true"></span><button class="ib" id="sh-back" aria-label="Back" hidden><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="sp"></span><span id="sh-actions" style="display:flex;gap:8px"></span><button class="ib" id="sh-close" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -308,6 +375,7 @@ dialog#sheet.out::backdrop{opacity:0;transition:opacity .22s}
   <span class="vh" id="sh-live" role="status" aria-live="polite"></span>
 </dialog>
 
+<script src="recipes.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -344,7 +412,13 @@ const P={
  focus:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/>',
  copy:'<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
- chev:'<path d="M9 5l7 7-7 7"/>'
+ chev:'<path d="M9 5l7 7-7 7"/>',
+ science:'<path d="M9 3h6M10 3v6.5L4.6 18.4A1.8 1.8 0 0 0 6.2 21h11.6a1.8 1.8 0 0 0 1.6-2.6L14 9.5V3"/><path d="M7 15h10"/>',
+ math:'<path d="M4.5 7.5h6M7.5 4.5v6M13.5 7.5h6M5 15l5 5M10 15l-5 5M13.5 16h6M13.5 19.5h6"/>',
+ writing:'<path d="M3 21h8"/><path d="M15 4.5l4.5 4.5L9.5 19H5v-4.5z"/>',
+ steps:'<path d="M3 20h5v-5h5v-5h5V5h3"/>',
+ speak:'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+ child:'<circle cx="12" cy="7.5" r="3.5"/><path d="M5 20c.6-4 3.4-6.5 7-6.5s6.4 2.5 7 6.5"/>'
 };
 const ic=(k,cls='i')=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[k]||''}</svg>`;
 
@@ -356,7 +430,10 @@ const AREAS=[
  {k:'outdoor',n:'Outside',o:'Outdoor Classroom/Gross Motor',dom:['cognitive','language','literacy','social emotional','math','science']},
  {k:'blocks',n:'Blocks and fine motor',o:'Manipulatives/Blocks',dom:['fine motor','math','cognitive']},
  {k:'books',n:'Books',o:'Books',dom:['literacy','social emotional','cognitive']},
- {k:'pretend',n:'Pretend play',o:'Dramatic Play',dom:['cognitive','language','social emotional']}];
+ {k:'pretend',n:'Pretend play',o:'Dramatic Play',dom:['cognitive','language','social emotional']},
+ {k:'science',n:'Science',o:'Science',dom:['science','cognitive','language'],x:1},
+ {k:'math',n:'Math',o:'Math',dom:['math','cognitive','fine motor'],x:1},
+ {k:'writing',n:'Writing',o:'Writing',dom:['literacy','fine motor','language'],x:1}];
 const AR=Object.fromEntries(AREAS.map(a=>[a.k,a]));
 const col=k=>`var(--a-${k})`;
 const MONS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -367,12 +444,30 @@ const DAYF=['Monday','Tuesday','Wednesday','Thursday','Friday'];
 const SEAS=['winter','spring','summer','fall'];
 const SEASON_OF=m=>['Dec','Jan','Feb'].includes(m)?'winter':['Mar','Apr','May'].includes(m)?'spring':['Jun','Jul','Aug'].includes(m)?'summer':'fall';
 const RHYTHM=[['Move your body Monday','Dance to music from many places, hello song to each child'],['Tap on a drum Tuesday','Drums, coffee can pans, loud and soft'],['We are community Wednesday','Wave to each friend, blow kisses, let the bears wave hello'],['Thursday yoga','Tuck like a turtle, find your feet, happy baby pose'],['Spanish Friday, all the feels Friday','Hola, adios, La Araña Pequeñita, if you are happy and you know it']];
-const NOTE={focus:['This week\'s focus','focus','var(--a-table)'],consent:['Consent','hand','var(--a-art)'],erp:['Connection (ERP)','link','var(--a-sensory)'],literacy:['Literacy','talk','var(--a-books)'],belong:['Belonging (DEIB)','people','var(--a-blocks)'],food:['Rainbow in my tummy','bowl','var(--a-outdoor)'],todo:['Make it','make','var(--a-pretend)']};
+const NOTE={focus:['This week\'s focus','focus','var(--a-table)'],consent:['Consent','hand','var(--a-art)'],erp:['Connection (ERP)','link','var(--a-sensory)'],literacy:['Literacy','talk','var(--a-books)'],belong:['Belonging (DEIB)','people','var(--a-blocks)'],food:['Rainbow in my tummy','bowl','var(--a-outdoor)'],todo:['Make it','make','var(--a-pretend)'],diff:['Meeting every child','steps','var(--a-math)']};
 const MAT=[['water',/\bwater\b/,1],['sand',/\bsand\b/,1],['ice',/\bice\b|frozen|freez/,1],['oobleck',/oobleck|corn ?starch/,1],['shredded paper',/shred/,1],['tissue paper',/tissue/,1],['contact paper',/contact paper/,0],['paper',/\bpaper\b/,1],['fabric',/fabric|cloth|felt/,1],['scarves',/scar(f|ves)/,0],['mud and dirt',/\bmud\b|dirt|soil/,1],['coconut fiber',/coconut/,1],['play-doh and clay',/play-?doh|dough|clay/,1],['bubbles and soap',/bubble|soap/,1],['leaves',/\blea(f|ves)\b/,1],['flowers and herbs',/flower|herb|lavender|petal|orange peel/,1],['snow',/\bsnow/,1],['rice, beans, seeds',/\brice\b|\bbeans?\b|pasta|\boats\b|seed/,1],['shaving cream',/shaving/,1],['color in water',/colou?r(ed)? water|food colou?r|add (a )?(little )?colou?r/,0],['lights',/light|flashlight|lamp|glow/,0],['animals',/animal|sheep|dinosaur|\bcows?\b|horse/,0],['ducks and frogs',/duck|frog/,0],['baby dolls',/\bbab(y|ies)\b|doll/,0],['bears',/\bbears?\b/,0],['cars and trains',/\bcars?\b|truck|train|vehicle/,0],['boats',/boat/,0],['cups and bowls',/\bcups?\b|container|bowl|bucket|\bjars?\b/,0],['scoops and spoons',/scoop|spoon|shovel|ladle/,0],['muffin tins',/muffin/,0],['magnatiles',/magnatile|magna-?tile/,0],['blocks',/block/,0],['balls',/\bballs?\b/,0],['tongs and droppers',/tong|dropper|pipette/,0],['sponges',/sponge/,0],['tubes and funnels',/funnel|tube|pipe|pvc/,0],['nets',/\bnets?\b/,0],['paint',/paint/,0],['crayons and chalk',/crayon|chalk|marker/,0],['photos of us',/photo|pictures? of|faces/,0],['mirrors',/mirror/,0],['boxes',/\bbox/,0],['cardboard',/cardboard/,0],['pom poms and cotton',/pom|cotton/,0],['rocks and sticks',/\brocks?\b|stone|stick|pine ?cone|acorn/,0],['shakers and drums',/shaker|drum|instrument|bells?\b/,0],['hats',/\bhats?\b/,0],['puppets',/puppet/,0],['tunnels',/tunnel/,0],['brushes',/brush/,0],['Spanish',/spanish|hola|adios|español/,0]];
 
-let D=null,W={},TODAY={},S={view:'today',ex:{a:'sensory',mats:[],mon:'',q:''},shuf:{},season:null,lim:60,day:null,scroll:{}};
+let D=null,W={},TODAY={},S={view:'today',ex:{a:'sensory',mats:[],mon:'',q:''},shuf:{},season:null,lim:60,day:null,scroll:{},age:0,older:false};
 let saved=new Set(store.get('gk-saved',[]));
 const skey=i=>i.a+'|'+i.t;
+
+/* ---------- ages ---------- */
+/* each idea carries ag = [youngest it suits, best from, best to] in months */
+const RX=window.GKRX||null;
+const AGES=[['Any age'],['Under 6 months',0,6],['6 to 12 months',6,12],['12 to 18 months',12,18],['18 to 24 months',18,24],['2 years old',24,36],['3 years old',36,48],['4 to 5 years old',48,72]];
+{const a=store.get('gk-age',0);S.age=Number.isInteger(a)&&a>0&&a<AGES.length?a:0}
+const curAge=()=>S.age>0?AGES[S.age]:null;
+const agOf=i=>i.ag?{min:i.ag[0],lo:i.ag[1],hi:i.ag[2]}:{min:0,lo:0,hi:60};
+const fmtM=m=>RX?RX.fmt(m):m+' months';
+const bandOf=i=>{const a=agOf(i);return RX?RX.band(a.lo,a.hi):''};
+const bestFor=i=>'Best for '+bandOf(i).replace(/^Birth/,'birth');
+/* 0 a good fit, 1 made for younger children, 2 can try now but best for older, 3 needs older hands */
+function fitOf(i){const g=curAge();if(!g)return 0;const a=agOf(i);if(a.min>=g[2])return 3;if(a.lo<g[2]&&a.hi>g[1])return 0;return a.hi<=g[1]?1:2}
+const ageOK=i=>fitOf(i)<3;
+function fitW(w){const g=curAge();if(!g||!w.ag)return 0;const [lo,hi]=w.ag;return lo<g[2]&&hi>g[1]?0:lo>=g[2]?2:1}
+const ROOMS=['Infants and toddlers','2 to 3 years','2 to 3 years, 3 to 5 years','3 to 5 years'];
+const lvOf=g=>g?(g[1]<12?'baby':g[1]<36?'tod':'pre'):'';
+const LV=[['baby','Babies',12],['tod','Toddlers',36],['pre','3 to 5 years',99]];
 
 /* ---------- the week on screen ---------- */
 function weekDates(){
@@ -458,17 +553,18 @@ function buildToday(){
   const nums=[...new Set(mweeks.map(w=>w.wk))].sort((a,b)=>a-b);
   const want=Math.ceil(now.getDate()/7);
   let wk=nums.filter(n=>n>0&&n<=want).pop(); if(wk===undefined)wk=nums[0];
-  const tw=mweeks.filter(w=>w.wk===wk), twIds=new Set(tw.map(w=>w.id)), mIds=new Set(mweeks.map(w=>w.id));
+  /* the room that fits the chosen age comes first */
+  const tw=mweeks.filter(w=>w.wk===wk).map((w,ix)=>[fitW(w),ix,w]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]), twIds=new Set(tw.map(w=>w.id));
   const dateKey=`${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()}`;
+  const why=['','From another day this week',`From ${MFULL[mon]}`,'From another season'];
   const pools={};
   for(const a of AREAS){
-    const all=D.ideas.filter(i=>i.a===a.k);
-    const dayM=all.filter(i=>i.w.some(id=>twIds.has(id))&&(i.d.includes('all')||i.d.includes(wd)));
-    const wkM=all.filter(i=>i.w.some(id=>twIds.has(id))&&!dayM.includes(i));
-    const mM=all.filter(i=>i.w.some(id=>mIds.has(id))&&!dayM.includes(i)&&!wkM.includes(i));
-    const rest=all.filter(i=>!dayM.includes(i)&&!wkM.includes(i)&&!mM.includes(i));
-    const lab=(list,txt)=>order(list,dateKey+a.k).map(i=>({i,why:txt}));
-    pools[a.k]=[...lab(dayM,''),...lab(wkM,'From another day this week'),...lab(mM,`From ${MFULL[mon]}`),...lab(rest,'From another season')];
+    const T=[[],[],[],[]];
+    for(const i of D.ideas){if(i.a!==a.k||!ageOK(i))continue;
+      T[i.w.some(id=>twIds.has(id))?(i.d.includes('all')||i.d.includes(wd)?0:1):i.m.includes(mon)?2:3].push(i)}
+    /* science, math and writing only get a card when this week's plans have them for this age */
+    if(a.x&&![...T[0],...T[1]].some(i=>fitOf(i)===0)){pools[a.k]=[];continue}
+    pools[a.k]=T.flatMap((list,ix)=>order(list,dateKey+a.k).map(i=>[fitOf(i)?1:0,i]).sort((p,q)=>p[0]-q[0]).map(([,i])=>({i,why:why[ix]})));
   }
   TODAY={now,mon,wd,wk,tw,pools};
 }
@@ -488,9 +584,10 @@ function renderHeroWeek(){
   const ov=(D.overview[mon]&&D.overview[mon].themes)||[];
   $('#hero-week').innerHTML=`<span class="wk">${esc(MFULL[mon])} themes:</span> ${esc(ov.join(' · ')||theme)}`;
 }
-function pick(a){const p=TODAY.pools[a];return p[(S.shuf[a]||0)%p.length]}
+function pick(a){const p=TODAY.pools[a];return p&&p.length?p[(S.shuf[a]||0)%p.length]:null}
+const isFill=m=>{const x=MAT.find(y=>y[0]===m);return !!(x&&x[2])};
 function fillHTML(i){
-  const ms=mats(i.t), base=ms.filter(m=>MAT.find(x=>x[0]===m)[2]), add=ms.filter(m=>!MAT.find(x=>x[0]===m)[2]);
+  const ms=mats(i.t), base=ms.filter(isFill), add=ms.filter(m=>!isFill(m));
   return ms.length?`<span class="fill">${base.length?`<em>Fill:</em>${base.map(m=>`<span>${esc(m)}</span>`).join('')}`:''}${add.length?`<em>Add:</em>${add.map(m=>`<span>${esc(m)}</span>`).join('')}`:''}</span>`:'';
 }
 function tileHTML(a,pop){
@@ -499,11 +596,11 @@ function tileHTML(a,pop){
   return `<article class="tile${big?' big':''}${pop?' pop':''}" style="--c:${col(a)}"><button class="open" data-open="${i.id}"><span class="ic">${ic(a)}</span><span class="an">${esc(A.n)}</span><span class="tx">${esc(noUrl(i.t))}</span>${big?fillHTML(i):''}${p.why?`<span class="src">${esc(p.why)}</span>`:''}</button><button class="shuf" data-shuf="${a}" aria-label="Another ${esc(A.n.toLowerCase())} idea">${ic('shuffle')}</button></article>`;
 }
 function renderTiles(popAll,popOne){
-  $('#tiles').innerHTML=AREAS.map(a=>tileHTML(a.k,popAll||popOne===a.k)).join('');
+  $('#tiles').innerHTML=AREAS.map(a=>tileHTML(a.k,popAll||popOne===a.k)).join('')||'<div class="empty">No ideas for this age yet. Try another age.</div>';
   const small=$$('#tiles .tile:not(.big)'); if(small.length%2)small[small.length-1].classList.add('wide');
 }
 function renderSkeleton(){
-  $('#tiles').innerHTML=AREAS.map(a=>`<article class="tile sk${a.k==='sensory'?' big':''}" style="--c:${col(a.k)}" aria-hidden="true"><div class="open"><span class="ic">${ic(a.k)}</span><span class="an">${esc(a.n)}</span><span class="bar2"></span><span class="bar2"></span></div></article>`).join('');
+  $('#tiles').innerHTML=AREAS.filter(a=>!a.x).map(a=>`<article class="tile sk${a.k==='sensory'?' big':''}" style="--c:${col(a.k)}" aria-hidden="true"><div class="open"><span class="ic">${ic(a.k)}</span><span class="an">${esc(a.n)}</span><span class="bar2"></span><span class="bar2"></span></div></article>`).join('');
   const small=$$('#tiles .tile:not(.big)'); if(small.length%2)small[small.length-1].classList.add('wide');
 }
 function mergedNotes(weeks){
@@ -522,23 +619,30 @@ function notesHTML(n,open){
 function renderToday(){
   renderDay(); renderHeroWeek(); renderTiles();
   const w0=TODAY.tw[0];
-  $('#tiles-sub').textContent=w0?`Straight from ${DAYF[S.day]} on your ${wkLabel(w0)} sheet. Tap a card for the details.`:'Tap a card for the details.';
+  const g=curAge();
+  $('#tiles-sub').textContent=`${w0?`Straight from ${DAYF[S.day]} on your ${wkLabel(w0)} plans`:'From your plans'}${g?`, picked for ${g[0].replace(/ old$/,'')}`:''}. Tap a card to see how to do it.`;
   $('#week-notes').innerHTML=notesHTML(mergedNotes(TODAY.tw),false)||'<div class="empty">No notes on this week\'s sheet.</div>';
   const b=$('#open-this-week'); b.hidden=!w0;
-  if(w0)b.innerHTML=`<span class="nic">${ic('cal')}</span><span><b>See the whole week</b><small>${esc(wkLabel(w0))}${TODAY.tw.length>1?` · ${TODAY.tw.length} versions`:''}</small></span>${ic('chev')}`;
+  if(w0)b.innerHTML=`<span class="nic">${ic('cal')}</span><span><b>See the whole week</b><small>${esc(wkLabel(w0))}${w0.room?' · '+esc(w0.room):''}</small></span>${ic('chev')}`;
 }
 
 /* ---------- explore ---------- */
-function exFiltered(){
+function exBase(){
   const e=S.ex, q=e.q.trim().toLowerCase();
   return D.ideas.filter(i=>(!e.a||i.a===e.a)&&(!e.mon||i.m.includes(e.mon))&&e.mats.every(m=>i.mt.includes(m))&&(!q||i.lc.includes(q)));
+}
+/* with an age chosen: good fits first, then the rest they can do, and ideas for older children only when asked */
+function exFiltered(base=exBase()){
+  if(!curAge())return base;
+  return base.map((i,ix)=>[fitOf(i),ix,i]).filter(x=>S.older||x[0]<3).map(x=>[x[0]===0?0:x[0]<3?1:2,x[1],x[2]]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);
 }
 function renderExplore(){
   const e=S.ex;
   $('#ex-areas').innerHTML=[{k:'',n:'All areas'},...AREAS].map(a=>`<button class="chip" data-exa="${a.k}" aria-pressed="${e.a===a.k}" style="--c:${a.k?col(a.k):'var(--acc)'}">${a.k?ic(a.k):''}${esc(a.n)}</button>`).join('');
-  const pool=D.ideas.filter(i=>!e.a||i.a===e.a), cnt={};
+  const pool=D.ideas.filter(i=>(!e.a||i.a===e.a)&&(S.older||ageOK(i))), cnt={};
   pool.forEach(i=>i.mt.forEach(m=>cnt[m]=(cnt[m]||0)+1));
-  const top=Object.entries(cnt).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,24).map(x=>x[0]);
+  let top=Object.entries(cnt).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,24).map(x=>x[0]);
+  if(cnt['recipe cards'])top=['recipe cards',...top.filter(m=>m!=='recipe cards')];
   e.mats.forEach(m=>{if(!top.includes(m))top.unshift(m)});
   $('#mat-lbl').textContent=e.a==='sensory'?'What do you have to put in it?':'What do you have?';
   /* two balanced rows for the phone scroller; order keeps the most-used first when the rows wrap on wider screens */
@@ -549,12 +653,18 @@ function renderExplore(){
   if($('#ex-q').value!==e.q)$('#ex-q').value=e.q;
   renderExList();
 }
+const cardKind=i=>i.card?(i.card.kind==='recipe'?'Recipe':'Recipe card'):'';
 function rowHTML(i){
-  const ms=SCHOOL.filter(m=>i.m.includes(m));
-  return `<button class="row" data-open="${i.id}" style="--c:${col(i.a)}"><span class="ic">${ic(i.a)}</span><span><b>${esc(noUrl(i.t))}</b><small>${esc(AR[i.a].n)} · ${esc(ms.join(', '))}${saved.has(skey(i))?' · saved':''}</small></span></button>`;
+  const ms=SCHOOL.filter(m=>i.m.includes(m)), f=fitOf(i);
+  const when=i.card?cardKind(i):ms.length>3?`${ms.slice(0,3).join(', ')} +${ms.length-3}`:ms.join(', ');
+  const age=f===3?`Needs older hands, from ${fmtM(agOf(i).min)}`:bandOf(i);
+  return `<button class="row" data-open="${i.id}" style="--c:${col(i.a)}"><span class="ic">${ic(i.a)}</span><span><b>${esc(noUrl(i.t))}</b><small>${[AR[i.a].n,age,when,saved.has(skey(i))?'saved':''].filter(Boolean).map(esc).join(' · ')}</small></span></button>`;
 }
 function renderExList(){
-  const list=exFiltered(), e=S.ex, a=e.a?AR[e.a].n.toLowerCase():'play';
+  const base=exBase(), list=exFiltered(base), e=S.ex, a=e.a?AR[e.a].n.toLowerCase():'play';
+  const hid=curAge()?base.filter(i=>fitOf(i)===3).length:0, h=$('#ex-hid');
+  h.hidden=!hid;
+  if(hid)h.innerHTML=S.older?`Showing ${hid} that need${hid===1?'s':''} older hands. <button class="lnk" id="ex-older">Hide them</button>`:`${hid} for older children hidden. <button class="lnk" id="ex-older">Show them</button>`;
   $('#ex-count').textContent=`${list.length} ${a} idea${list.length===1?'':'s'}`;
   $('#ex-clear').hidden=!(e.mats.length||e.mon||e.q.trim());
   $('#ex-qx').hidden=!e.q;
@@ -612,41 +722,128 @@ $('#toast-act').onclick=()=>{if(toastFn)toastFn();toastFn=null;$('#toast').class
 
 /* ---------- sheet ---------- */
 const sheet=$('#sheet');
+/* ticks on the shopping list and steps, kept per idea on this device */
+let done=store.get('gk-done',{});
+if(!done||typeof done!=='object'||Array.isArray(done))done={};
+const doneOf=i=>{const d=done[skey(i)];return{n:(d&&d.n)||[],s:(d&&d.s)||[]}};
+function setDone(i,kind,ix,on){
+  const k=skey(i), d=doneOf(i);
+  d[kind]=on?[...new Set([...d[kind],ix])]:d[kind].filter(x=>x!==ix);
+  if(!d.n.length&&!d.s.length)delete done[k]; else done[k]={...d,t:Date.now()};
+  const ks=Object.keys(done); if(ks.length>40)ks.sort((a,b)=>(done[a].t||0)-(done[b].t||0)).slice(0,ks.length-40).forEach(x=>delete done[x]);
+  store.set('gk-done',done); const r=$('#sh-reset'); if(r)r.hidden=!done[k];
+}
+/* the other days of the same week, so an idea with few words can borrow its week's activity */
+function ctxOf(i){const w=W[i.w[0]],ar=w&&w.areas[i.a];if(!ar)return{};const sib=[];(ar.days||[ar.all]).forEach((id,d)=>{if(id!=null&&id!==i.id&&D.ideas[id])sib.push({t:D.ideas[id].t,label:ar.days?DAYF[d]:''})});return{sib}}
+const rxOf=i=>{if(!RX)return null;try{return i._rx||(i._rx=RX.build(i,ctxOf(i)))}catch(e){console.error(e);return null}};
+const canSpeak='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+function sayEs(t){try{const ss=speechSynthesis;ss.cancel();const u=new SpeechSynthesisUtterance(t),vs=ss.getVoices();u.lang='es-MX';u.rate=.8;u.voice=vs.find(v=>/^es[-_](MX|US|419)/i.test(v.lang))||vs.find(v=>/^es\b/i.test(v.lang))||null;ss.speak(u)}catch(e){}}
+let wl=null,wantWake=false;
+async function setWake(on){
+  wantWake=on; const b=$('#sh-wake');
+  try{if(on){if(!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}else if(wl){const x=wl;wl=null;await x.release()}}
+  catch(e){wantWake=false;if(b)b.hidden=true;$('#sh-live').textContent='This browser will not keep the screen on here'}
+  if(b)b.setAttribute('aria-pressed',String(wantWake));
+}
+document.addEventListener('visibilitychange',()=>{if(wantWake&&!document.hidden&&sheet.open)setWake(true)});
+
+function fitHTML(i){
+  const g=curAge(); if(!g)return '';
+  const f=fitOf(i), a=agOf(i), mine=LV.find(l=>l[0]===lvOf(g));
+  const [t,sub,c]=[
+    [`A good fit for ${g[0].replace(/ old$/,'')}`,`${bestFor(i)}.`,'var(--a-outdoor)'],
+    ['Made for younger children',`Still worth doing. Use the ${mine[1].toLowerCase()} idea below to stretch it.`,'var(--a-sensory)'],
+    ['Ready to try with your help',`It shines most at ${bandOf(i).replace(/^Birth/,'birth')}.`,'var(--a-blocks)'],
+    ['Needs older hands',`Best from ${fmtM(a.min)}. Try it side by side, or save it for later.`,'var(--a-music)']][f];
+  return `<div class="fit"><span class="nic" style="background:${c}">${ic('child')}</span><span><b>${esc(t)}</b><span>${esc(sub)}</span></span></div>`;
+}
+function howHTML(i,rx){
+  const c=col(i.a), dn=doneOf(i), a=agOf(i), g=curAge(), mine=lvOf(g);
+  const H=(t,b)=>b?`<h3>${t}</h3>${b}`:'';
+  const ph=rx.phrase?`<div class="phrase" style="--c:${c}"><small>Say it in Spanish</small><b lang="es">${esc(rx.phrase[1])}</b><span class="pr">${esc(rx.phrase[2])}</span><em>${esc(rx.phrase[0])}</em>${canSpeak?`<button class="chip" data-say="${esc(rx.phrase[1])}">${ic('speak')}Hear it</button>`:''}</div>`:'';
+  const meta=[['Group',rx.g],['Get ready',rx.p],['Play for',rx.m]].filter(x=>x[1]).map(([l,v])=>`<span><small>${l}</small>${esc(v)}</span>`).join('');
+  const same=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,'');
+  const notes=(rx.plan&&same(rx.plan)!==same(i.t)?`<div class="plan"><small>From your plan</small>${linkify(rx.plan)}</div>`:'')
+    +(rx.note?`<div class="hint">Your plan names the idea only, so this follows ${rx.note.label?esc(rx.note.label)+'’s':'this week’s'} activity: “${esc(noUrl(rx.note.t).replace(/\s+/g,' '))}”</div>`:'')
+    +(rx.guess?`<div class="hint">Your plan names the idea only, so here is a general guide for ${esc(AR[i.a].n.toLowerCase())} time. Shape it to your group.</div>`:'');
+  const need=rx.need.length?`<ul class="need" style="--c:${c}">${rx.need.map((n,ix)=>`<li><label><input type="checkbox" data-need="${ix}"${dn.n.includes(ix)?' checked':''}><span>${esc(n)}</span></label></li>`).join('')}</ul>`:'';
+  const prep=rx.prep.length?`<ul class="plain">${rx.prep.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+  const steps=rx.do.length?`<div class="hrow"><h3>Steps</h3><button class="lnk" id="sh-reset"${dn.n.length||dn.s.length?'':' hidden'}>Clear ticks</button></div><ol class="steps" style="--c:${c}">${rx.do.map((x,ix)=>`<li><button data-step="${ix}" aria-pressed="${dn.s.includes(ix)}"><span class="num" aria-hidden="true">${ix+1}</span><span class="txt">${esc(x)}</span></button></li>`).join('')}</ol>`:'';
+  const cards=RX&&!i.card?D.ideas.filter(j=>j.card&&j.card.b===rx.k&&ageOK(j)).slice(0,3):[];
+  const songs=rx.songs.length?`<div class="songs">${rx.songs.map(x=>`<details class="note"><summary><span class="nic" style="background:var(--a-music)">${ic('music')}</span><span><span class="nl">${esc(x.n)}</span><span class="peek">${x.w?'Words and moves':'Moves'}</span></span></summary>${x.w?`<p class="words">${esc(x.w.replace(/ \/ /g,'\n'))}</p>`:''}${x.mv?`<p><b>Moves:</b> ${esc(x.mv)}</p>`:''}${x.es?`<p>${esc(x.es)}</p>`:''}</details>`).join('')}</div>`:'';
+  const poses=rx.poses.length?`<div class="poses">${rx.poses.map(x=>`<div><b>${esc(x.n)}</b>${esc(x.how)}<small lang="es">${esc(x.es[1])}</small></div>`).join('')}</div>`:'';
+  const books=rx.books.map(b=>`<div class="tip">${b.n?`<b>${esc(b.n)}:</b> `:''}${esc(b.tip)}</div>`).join('');
+  const say=rx.say.length?`<div class="saylist">${rx.say.map(x=>`<div class="say">${esc(x)}</div>`).join('')}</div>`:'';
+  const esl=rx.es.filter(e=>!rx.phrase||e[1]!==rx.phrase[1]);
+  const es=esl.length?`<div class="es">${esl.map(e=>canSpeak?`<button data-say="${esc(e[1])}" aria-label="Hear ${esc(e[1])}"><b lang="es">${esc(e[1])}</b><i>${esc(e[2])}</i><small>${esc(e[0])}</small></button>`:`<div><b lang="es">${esc(e[1])}</b><i>${esc(e[2])}</i><small>${esc(e[0])}</small></div>`).join('')}</div><p class="sub" style="margin:8px 0 0">Say the part in capitals a little stronger.${canSpeak?' Tap a word to hear it.':''}</p>`:'';
+  const lv=LV.filter(([k,,cap])=>rx.lv[k]&&(k==='pre'||a.min<cap)).map(([k,n])=>`<div${k===mine?' class="me"':''}><b>${n}${k===mine?'<span class="you">Your child</span>':''}</b><p>${esc(rx.lv[k])}</p></div>`).join('');
+  return `${ph}${notes}<div class="meta">${meta}</div>${'wakeLock' in navigator?`<button class="chip wake" id="sh-wake" aria-pressed="${wantWake}">${ic('sun')}Keep the screen on</button>`:''}
+   ${H('You will need',need)}${H('Before they arrive',prep)}${steps}
+   ${cards.length?`<h3>The full recipe</h3><div class="list">${cards.map(rowHTML).join('')}</div>`:''}
+   ${H('Songs to sing',songs)}${H('Poses to try',poses)}${H('Reading it together',books)}
+   ${H('Words to try',say)}${H(rx.phrase?'More Spanish':'Spanish words',es)}
+   ${H('Make it easier or harder',lv?`<div class="lv">${lv}</div>`:'')}
+   ${H('Keep it safe',rx.safe.length?`<ul class="safe">${rx.safe.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')}
+   ${H('Clean up',rx.tidy?`<p class="tidy">${esc(rx.tidy)}</p>`:'')}
+   ${rx.body?`<details class="note"><summary><span class="nic" style="background:var(--a-books)">${ic('heart')}</span><span><span class="nl">Every body is different</span><span class="peek">Small changes for children who need more, or less</span></span></summary><ul>${rx.body.map(([t,x])=>`<li><b>${esc(t)}:</b> ${esc(x)}</li>`).join('')}</ul></details>`:''}`;
+}
 function ideaSheet(id){
-  const i=D.ideas[id], A=AR[i.a], on=saved.has(skey(i));
+  const i=D.ideas[id], A=AR[i.a], on=saved.has(skey(i)), rx=rxOf(i);
   $('#sh-actions').innerHTML=`<button class="ib" id="sh-copy" aria-label="Copy this idea">${ic('copy')}</button><button class="ib" id="sh-save" aria-pressed="${on}" aria-label="${on?'Remove from saved':'Save this idea'}">${ic('heart')}</button>`;
-  const ms=i.mt, base=ms.filter(m=>MAT.find(x=>x[0]===m)[2]), add=ms.filter(m=>!MAT.find(x=>x[0]===m)[2]);
+  const ms=i.mt.filter(m=>m!=='recipe cards'), base=ms.filter(isFill), add=ms.filter(m=>!isFill(m));
   const ws=i.w.map(id=>W[id]).sort((a,b)=>SCHOOL.indexOf(a.mon)-SCHOOL.indexOf(b.mon)||a.wk-b.wk);
   const days=i.d.map(d=>d==='all'?'all week':DAYN[d]);
-  const first=ws[0], cells=first&&first.areas[i.a];
+  const first=ws[0], rows=first?[first.areas[i.a],...(first.more||[]).filter(m=>m.a===i.a)].filter(Boolean):[], cells=rows.find(r=>r.days&&r.days.includes(i.id))||rows.find(r=>r.days);
   let week='';
   if(cells&&cells.days){week=`<h3>How that week unfolded</h3><div class="days" style="--c:${col(i.a)}">${cells.days.map((cid,d)=>cid==null?`<button disabled><b>${DAYN[d]}</b><span>Nothing planned</span></button>`:`<button class="${cid===i.id?'on':''}" data-open="${cid}"><b>${DAYN[d]}</b><span>${esc(noUrl(D.ideas[cid].t))}</span></button>`).join('')}</div>`}
   const tips=[...new Set(ws.flatMap(w=>(w.tips&&w.tips[i.a])||[]))];
-  const like=D.ideas.filter(j=>j.a===i.a&&j.id!==i.id).map(j=>[j,j.mt.filter(m=>ms.includes(m)).length]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||seedOf(String(a[0].id))-seedOf(String(b[0].id))).slice(0,6).map(x=>x[0]);
+  const like=D.ideas.filter(j=>j.a===i.a&&j.id!==i.id&&ageOK(j)).map(j=>[j,j.mt.filter(m=>i.mt.includes(m)).length]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||seedOf(String(a[0].id))-seedOf(String(b[0].id))).slice(0,6).map(x=>x[0]);
   const tags=[...new Set([...(i.g||[]),...A.dom])];
-  $('#sh-body').innerHTML=`<div class="hero-card" style="--c:${col(i.a)}"><div class="an"><span class="ic">${ic(i.a)}</span>${esc(A.n)}</div><h2>${linkify(i.t)}</h2><div class="orig">In your plans as ${esc(A.o)} · ${esc(days.join(', '))}</div></div>
-   ${ms.length?`<h3>${i.a==='sensory'?'Fill the table with':'You will need'}</h3><div class="tags">${(i.a==='sensory'?[...base,...add]:ms).map(m=>`<span>${esc(m)}</span>`).join('')}</div>`:''}
+  const orig=i.card?(i.card.kind==='recipe'?'A recipe from your collection':'An activity card from your collection'):`In your plans as ${A.o}${days.length?' · '+days.join(', '):''}`;
+  $('#sh-body').innerHTML=`<div class="hero-card" style="--c:${col(i.a)}"><div class="an"><span class="ic">${ic(i.a)}</span>${esc(A.n)}</div><h2>${linkify(i.t).replace(/\s*\n\s*/g,'<br>')}</h2><div class="orig">${esc(orig)}</div>${RX?`<span class="best">${esc(bestFor(i))}</span>`:''}</div>
+   ${fitHTML(i)}
+   ${rx?howHTML(i,rx):ms.length?`<h3>${i.a==='sensory'?'Fill the table with':'You will need'}</h3><div class="tags">${(i.a==='sensory'?[...base,...add]:ms).map(m=>`<span>${esc(m)}</span>`).join('')}</div>`:''}
    <h3>What it builds</h3><div class="tags">${tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
    ${tips.length?`<h3>Your side notes</h3>${tips.map(t=>`<div class="tip">${linkify(t)}</div>`).join('')}`:''}
    ${week}
-   <h3>Where it lives in your plans</h3><div class="where">${ws.map(w=>`<button data-weekid="${w.id}"><b>${esc(wkLabel(w))}</b><small>${esc(w.theme)}</small></button>`).join('')}</div>
+   ${ws.length?`<h3>Where it lives in your plans</h3><div class="where">${ws.map(w=>`<button data-weekid="${w.id}"><b>${esc(wkLabel(w))}</b><small>${esc([w.room,w.theme].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>`:''}
    ${like.length?`<h3>More like this</h3><div class="list">${like.map(rowHTML).join('')}</div>`:''}`;
   sheet.setAttribute('aria-label',`${A.n} idea`);
 }
 function ideaText(i){
-  const ws=i.w.map(id=>W[id]).sort((a,b)=>SCHOOL.indexOf(a.mon)-SCHOOL.indexOf(b.mon)||a.wk-b.wk), w=ws[0];
-  return [`${AR[i.a].n}: ${i.t}`,i.mt.length?`You will need: ${i.mt.join(', ')}`:'',w?`From ${wkLabel(w)}${w.theme?' ('+w.theme+')':''}`:''].filter(Boolean).join('\n');
+  const ws=i.w.map(id=>W[id]).sort((a,b)=>SCHOOL.indexOf(a.mon)-SCHOOL.indexOf(b.mon)||a.wk-b.wk), w=ws[0], rx=rxOf(i);
+  const from=w?`From ${wkLabel(w)}${w.theme?' ('+w.theme+')':''}`:'';
+  const title=`${AR[i.a].n}: ${noUrl(i.t).replace(/\s*\n+\s*/g,' / ')}`;
+  if(!rx)return [title,i.mt.length?`You will need: ${i.mt.join(', ')}`:'',from].filter(Boolean).join('\n');
+  const out=[title,[bestFor(i),rx.g,rx.p&&`get ready ${rx.p}`,rx.m&&`play for ${rx.m}`].filter(Boolean).join(' · ')];
+  const sec=(h,arr,num)=>{if(arr&&arr.length)out.push('',h,...arr.map((x,ix)=>(num?`${ix+1}. `:'- ')+x))};
+  if(rx.plan)out.push('','From your plan: '+rx.plan);
+  if(rx.phrase)out.push('',`Spanish: ${rx.phrase[1]} (${rx.phrase[2]}), ${rx.phrase[0]}`);
+  sec('You will need',rx.need);sec('Before they arrive',rx.prep);sec('Steps',rx.do,1);
+  rx.songs.forEach(s=>{out.push('',`Song: ${s.n}`);if(s.w)out.push(s.w.replace(/ \/ /g,'\n'));if(s.mv)out.push('Moves: '+s.mv)});
+  sec('Poses',rx.poses.map(p=>`${p.n}: ${p.how}`));
+  sec('Reading it together',rx.books.map(b=>(b.n?b.n+': ':'')+b.tip));
+  sec('Words to try',rx.say);
+  sec('Spanish words',rx.es.filter(e=>!rx.phrase||e[1]!==rx.phrase[1]).map(e=>`${e[1]} (${e[2]}), ${e[0]}`));
+  sec('Make it easier or harder',LV.filter(([k])=>rx.lv[k]).map(([k,n])=>`${n}: ${rx.lv[k]}`));
+  sec('Keep it safe',rx.safe);
+  if(rx.tidy)out.push('','Clean up: '+rx.tidy);
+  if(from)out.push('',from);
+  return out.join('\n');
 }
 function weekSheet(id){
   const w=W[id], vers=D.weeks.filter(x=>x.mon===w.mon&&x.wk===w.wk);
   $('#sh-actions').innerHTML='';
-  const vchips=vers.length>1?`<div class="vers" role="group" aria-label="Plan version">${vers.map((v,ix)=>`<button class="chip" data-weekid="${v.id}" aria-pressed="${v.id===w.id}">Version ${ix+1}</button>`).join('')}</div>`:'';
-  const areas=AREAS.filter(a=>w.areas[a.k]).map(a=>{const c=w.areas[a.k];
-    const inner=c.all!=null?`<button class="allwk" data-open="${c.all}"><small>All week</small>${esc(noUrl(D.ideas[c.all].t))}</button>`
+  /* one row per room, one numbered chip per sheet */
+  const groups={}; vers.forEach(v=>{const r=v.room||'Plan';(groups[r]=groups[r]||[]).push(v)});
+  const rk=r=>{const x=ROOMS.indexOf(r);return x<0?9:x};
+  const vchips=vers.length>1?`<div class="vers" role="group" aria-label="Which room's plan">${Object.keys(groups).sort((a,b)=>rk(a)-rk(b)).map(r=>`<div class="vrow"><span>${esc(r)}</span><span class="vn">${groups[r].map((v,ix)=>`<button class="chip" data-weekid="${v.id}" aria-pressed="${v.id===w.id}" aria-label="${esc(r)}, sheet ${ix+1}">${ix+1}</button>`).join('')}</span></div>`).join('')}</div>`:'';
+  const cellHTML=c=>c.all!=null?`<button class="allwk" data-open="${c.all}"><small>All week</small>${esc(noUrl(D.ideas[c.all].t))}</button>`
       :c.days?`<div class="days">${c.days.map((cid,d)=>cid==null?`<button disabled><b>${DAYN[d]}</b><span>Nothing planned</span></button>`:`<button class="on" data-open="${cid}"><b>${DAYN[d]}</b><span>${esc(noUrl(D.ideas[cid].t))}</span></button>`).join('')}</div>`:'';
-    return `<div class="warea" style="--c:${col(a.k)}"><h3><span class="ic">${ic(a.k)}</span>${esc(a.n)}</h3>${inner}</div>`}).join('');
+  const areas=AREAS.map(a=>[a,[w.areas[a.k],...(w.more||[]).filter(m=>m.a===a.k)].filter(Boolean)]).filter(x=>x[1].length).map(([a,rows])=>
+    `<div class="warea" style="--c:${col(a.k)}"><h3><span class="ic">${ic(a.k)}</span>${esc(a.n)}</h3><div class="wrows">${rows.map(cellHTML).join('')}</div></div>`).join('');
   const sc={winter:'sensory',spring:'outdoor',summer:'books',fall:'blocks'}[SEASON_OF(w.mon)];
-  $('#sh-body').innerHTML=`<div class="hero-card" style="--c:var(--a-${sc})"><div class="an"><span class="ic">${ic('cal')}</span>${esc(wkLabel(w))}</div><h2>${esc(w.theme||'Week plan')}</h2>${vers.length>1?`<div class="orig">${vers.length} versions of this week in your plans</div>`:''}</div>
+  $('#sh-body').innerHTML=`<div class="hero-card" style="--c:var(--a-${sc})"><div class="an"><span class="ic">${ic('cal')}</span>${esc(wkLabel(w))}</div><h2>${esc(w.theme||'Week plan')}</h2><div class="orig">${esc(w.room||'')}${vers.length>1?`${w.room?' · ':''}${vers.length} plans for this week`:''}</div></div>
    ${vchips}<div class="wgrid" style="margin-top:14px">${areas}</div>
    <h3>Notes on this sheet</h3><div class="notes">${notesHTML(w.notes||{},true)||'<div class="empty">No notes on this sheet.</div>'}</div>`;
   sheet.setAttribute('aria-label',`Week plan, ${wkLabel(w)}`);
@@ -662,6 +859,7 @@ function showSheet(p){
 function finishClose(){
   sheet.classList.remove('out'); sheet.style.transform=''; sheet.style.transition='';
   if(sheet.open)sheet.close();
+  if(wantWake)setWake(false);
 }
 function hideSheet(){
   if(!sheet.open||sheet.classList.contains('out'))return;
@@ -732,7 +930,7 @@ addEventListener('hashchange',route);
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-open],[data-shuf],[data-exa],[data-mat],[data-mon],[data-week],[data-weekid],[data-day],#sh-save,#sh-copy,#shuffle-all,#ex-more,#ex-clear,#ex-all,#ex-qx,#open-this-week,#season-btn,#copy-saved,#tabs a');
+  const t=e.target.closest('[data-open],[data-shuf],[data-exa],[data-mat],[data-mon],[data-week],[data-weekid],[data-day],[data-step],[data-say],#sh-save,#sh-copy,#sh-reset,#sh-wake,#shuffle-all,#ex-more,#ex-clear,#ex-all,#ex-qx,#ex-older,#open-this-week,#season-btn,#copy-saved,#tabs a');
   if(!t)return;
   if(t.matches('#tabs a')){if(t.dataset.v===S.view&&!sheet.open){e.preventDefault();scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'})}return}
   if(t.id==='season-btn'){cycleSeason();return}
@@ -741,14 +939,20 @@ document.addEventListener('click',e=>{
   if(t.dataset.shuf){const a=t.dataset.shuf;S.shuf[a]=(S.shuf[a]||0)+1;renderTiles(false,a);const b=$(`[data-shuf="${a}"]`);if(b)b.focus({preventScroll:true});return}
   if(t.id==='shuffle-all'){const prev={...S.shuf};AREAS.forEach(a=>S.shuf[a.k]=(S.shuf[a.k]||0)+1);renderTiles(true);toast('New ideas on every card','Undo',()=>{S.shuf=prev;renderTiles(true)});return}
   if(t.dataset.day!==undefined){const d=+t.dataset.day;if(d===S.day)return;S.day=d;S.shuf={};buildToday();renderToday();return}
-  if(t.dataset.exa!==undefined){S.ex.a=t.dataset.exa;S.ex.mats=[];S.lim=60;renderExplore();return}
+  if(t.dataset.exa!==undefined){S.ex.a=t.dataset.exa;S.ex.mats=[];S.lim=60;S.older=false;renderExplore();return}
   if(t.dataset.mat){const m=t.dataset.mat,ms=S.ex.mats;S.ex.mats=ms.includes(m)?ms.filter(x=>x!==m):[...ms,m];S.lim=60;renderExplore();return}
   if(t.dataset.mon!==undefined){S.ex.mon=t.dataset.mon;S.lim=60;renderExplore();return}
   if(t.id==='ex-more'){S.lim+=60;renderExList();return}
+  if(t.id==='ex-older'){S.older=!S.older;S.lim=60;renderExplore();const b=$('#ex-older');if(b)b.focus({preventScroll:true});return}
+  if(t.dataset.say){sayEs(t.dataset.say);return}
+  if(t.id==='sh-wake'){setWake(!wantWake);return}
+  if(t.dataset.step!==undefined||t.id==='sh-reset'){const p=parse(location.hash.slice(1));if(p.k!=='idea')return;const i=D.ideas[p.a];
+    if(t.id==='sh-reset'){delete done[skey(i)];store.set('gk-done',done);$$('#sh-body [data-step]').forEach(b=>b.setAttribute('aria-pressed','false'));$$('#sh-body [data-need]').forEach(c=>c.checked=false);t.hidden=true;$('#sh-live').textContent='Ticks cleared';return}
+    const on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',String(on));setDone(i,'s',+t.dataset.step,on);return}
   if(t.id==='ex-clear'){S.ex.mats=[];S.ex.mon='';S.ex.q='';S.lim=60;renderExplore();return}
   if(t.id==='ex-all'){S.ex.a='';S.ex.mats=[];S.lim=60;renderExplore();return}
   if(t.id==='ex-qx'){S.ex.q='';$('#ex-q').value='';S.lim=60;renderExList();$('#ex-q').focus();return}
-  if(t.dataset.week){const [m,n]=t.dataset.week.split('|'),w=D.weeks.find(x=>x.mon===m&&x.wk===+n);if(w)nav('week-'+w.id);return}
+  if(t.dataset.week){const [m,n]=t.dataset.week.split('|'),w=D.weeks.filter(x=>x.mon===m&&x.wk===+n).sort((a,b)=>fitW(a)-fitW(b))[0];if(w)nav('week-'+w.id);return}
   if(t.dataset.weekid){nav('week-'+t.dataset.weekid,!!t.closest('.vers'));return}
   if(t.id==='open-this-week'){if(TODAY.tw[0])nav('week-'+TODAY.tw[0].id);return}
   if(t.id==='sh-save'){const p=parse(location.hash.slice(1));if(p.k!=='idea')return;const i=D.ideas[p.a],k=skey(i);saved.has(k)?saved.delete(k):saved.add(k);store.set('gk-saved',[...saved]);
@@ -759,6 +963,15 @@ document.addEventListener('click',e=>{
     copyText(txt).then(ok=>toast(ok?`Copied ${list.length} idea${list.length===1?'':'s'}`:'Copying is blocked here'));return}
 });
 $('#scene').addEventListener('click',cycleSeason);
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.classList.contains('age-sel')){setAge(+t.value);return}
+  if(t.dataset.need!==undefined&&D){const p=parse(location.hash.slice(1));if(p.k==='idea')setDone(D.ideas[p.a],'n',+t.dataset.need,t.checked)}
+});
+function syncAge(){$$('.age-sel').forEach(s=>{s.value=String(S.age);s.parentNode.classList.toggle('on',S.age>0)})}
+function setAge(v){
+  S.age=v>0&&v<AGES.length?v:0; S.older=false; store.set('gk-age',S.age); syncAge();
+  if(!D)return; S.shuf={}; buildToday(); renderToday(); if(S.view==='explore'){S.lim=60;renderExplore()}
+}
 let qt;
 $('#ex-q').addEventListener('input',e=>{$('#ex-qx').hidden=!e.target.value;clearTimeout(qt);qt=setTimeout(()=>{S.ex.q=e.target.value;S.lim=60;renderExList()},150)});
 $('#ex-q').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
@@ -772,7 +985,7 @@ heroIO.observe($('#hero'));
 
 /* ---------- export + hot ---------- */
 addEventListener('claude:export',e=>{if(!D)return;
-  const rowOf=i=>({Area:AR[i.a].n,Idea:i.t,Months:SCHOOL.filter(m=>i.m.includes(m)).join(', '),Days:i.d.map(d=>d==='all'?'All week':DAYN[d]).join(', '),Saved:saved.has(skey(i))?'yes':''});
+  const rowOf=i=>({Area:AR[i.a].n,Idea:i.t,'Best for':bandOf(i),Months:SCHOOL.filter(m=>i.m.includes(m)).join(', '),Days:i.d.map(d=>d==='all'?'All week':DAYN[d]).join(', '),Saved:saved.has(skey(i))?'yes':''});
   e.detail.setRows('#ex-list',exFiltered().map(rowOf));
   try{e.detail.setRows('#saved-list',savedList().map(rowOf))}catch(err){}
 });
@@ -783,6 +996,8 @@ if(hot&&hot.snapshot)hot.snapshot(()=>({ex:S.ex,shuf:S.shuf,day:S.day}));
 $('#tabs').innerHTML=VIEWS.map(([k,l,i])=>`<a href="#${k}" data-v="${k}">${ic(i)}<span>${l}</span>${k==='saved'?'<span class="bd" id="saved-badge" hidden></span>':''}</a>`).join('');
 S.day=WK.todayIdx>=0?WK.todayIdx:0;
 S.season=store.get('gk-season',null);
+$$('.age-sel').forEach(s=>s.innerHTML=AGES.map((a,ix)=>`<option value="${ix}">${a[0]}</option>`).join(''));
+syncAge();
 setSeason(S.season||calSeason());
 renderSkeleton(); renderDay(); badge();
 route();
@@ -798,7 +1013,13 @@ async function load(){
 function start(prev){
   load().then(j=>{
     D=j; D.weeks.forEach(w=>W[w.id]=w);
-    D.ideas.forEach(i=>{i.m=[...new Set(i.w.map(id=>W[id].mon))];i.mt=mats(i.t);i.lc=i.t.toLowerCase()});
+    /* recipe cards from recipes.js join the ideas, after the plans so saved ideas keep their place */
+    if(RX)RX.cards.forEach(c=>D.ideas.push({a:AR[c.a]?c.a:'sensory',t:c.t,g:[],w:[],d:[],id:D.ideas.length,card:c,ag:c.ag,mo:c.mo||[]}));
+    D.ideas.forEach(i=>{
+      i.m=i.card?SCHOOL.filter(m=>i.mo.includes(m)):[...new Set(i.w.map(id=>W[id].mon))];
+      i.mt=mats(i.t); i.lc=i.t.toLowerCase();
+      if(i.card){i.mt.unshift('recipe cards');i.lc+=' recipe '+(i.card.need||[]).join(' ').toLowerCase()}
+    });
     if(prev&&prev.ex)S.ex=Object.assign(S.ex,prev.ex); if(prev&&prev.shuf)S.shuf=prev.shuf; if(prev&&prev.day>=0&&prev.day<5)S.day=prev.day;
     buildToday(); renderToday(); badge(); route();
   }).catch(err=>{$('#hero-week').textContent='Could not open the lesson plans. Try reloading.';console.error(err)});
