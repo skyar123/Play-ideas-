@@ -96,7 +96,7 @@ const B=[
 {k:'paper',a:'sensory art table outdoor',re:/shred|crinkle paper|tissue paper .*(touch|chunks)|chunks of white tissue|paper to (touch|tear|crumble|shred)|types of paper|textured paper (on the floor|to)|torn cardboard|what can (you|we) do with|grab and squeeze paper|\b(tear|crumple|crumble)\b|paper on the floor to move|paper play/,n:'Paper to tear and crumple',g:'2 to 5 children',p:'5 min',m:'15 to 20 min',
  need:['Paper with different feels: tissue, newspaper, crinkly paper, shredded paper, cardboard','A bin, the sensory table, or a big sheet on the floor'],
  prep:['Pile the paper in the table or spread a big sheet on the floor.','Tear a few strips to get started. Some children need to see the first rip.'],
- do:['Crumple a sheet slowly near your ear and listen to the crunch.','Rip a strip and let it float down. Hand one over.','Let them crawl on, sit in, toss and hide in the paper.','Name what they do: rip, crumple, toss, crunch.','Bury a toy or a photo and find it together.'],
+ do:['Crumple a sheet slowly near your ear and listen to the crunch.','Rip a strip and let it float down. Hand one over.','Let them scrunch it, toss it up and let it rain down. Hide things in it and find them again.','Name what they do: rip, crumple, toss, crunch.','Bury a toy or a photo and find it together.'],
  say:['Riiiip!','Crunch','So loud!','Throw it up!'],es:[['paper','papel'],['tear','rompe']],
  safe:['Babies will taste paper: keep pieces big and take out soggy bits.','Skip glossy or heavily printed paper with mouthers.'],
  baby:'Hand over one sheet of tissue paper during tummy time to grab and crumple.',tod:'Tear paper into a bucket to make “snow” or “soup,” then dump it all out.',tidy:'Scoop the paper into a bag and save it for collage or the next paper day.'},
@@ -125,18 +125,18 @@ const B=[
  safe:['Check bark, sticks and metal for sharp edges.','Some babies are sensitive to textures: go slow and let them pull away.'],
  baby:'Lay textures on the floor during tummy time, or brush them gently on feet.',tod:'Close your eyes and guess: soft or bumpy?',tidy:'Shake out and wipe the textures. Keep a texture basket for quiet times.'},
 
-{k:'sticky',a:'sensory outdoor',re:/sticky side up|contact paper (on|sticky)/,n:'Sticky floor',g:'2 to 4 children',p:'5 min',m:'10 to 15 min',
+{k:'sticky',a:'sensory outdoor',re:/sticky side up|contact paper (on|sticky)/,n:'Sticky contact paper',g:'2 to 4 children',p:'5 min',m:'10 to 15 min',
  need:['Clear contact paper','Painter’s tape','Light things to stick: tissue squares, leaves, paper scraps'],
- prep:['Tape contact paper sticky side up on the floor or table. Tape every edge well.'],
- do:['Press a hand on it and pull it off slowly: “Stuck!”','Let babies crawl, pat and walk across it.','Toss on paper scraps or leaves and pull them off.','Notice the sounds: crinkle, rip, pop.'],
+ prep:['Tape contact paper sticky side up on the table, the light table or low on a wall. Tape every edge well.','Set the light things in a basket beside it.'],
+ do:['Press a hand on it and pull it off slowly: “Stuck!”','Let them pat it, press things on and peel them off. Hands are enough.','Toss on paper scraps or leaves and pull them off.','Notice the sounds: crinkle, rip, pop.'],
  say:['Sticky!','Stuck','Pull it off','Pat, pat'],es:[['sticky','pegajoso']],
  safe:['Tape every edge so it can’t wrap around hands or faces.','Keep loose pieces too big to choke on.'],
- baby:'Lay babies on their tummies at the edge to pat it.',tod:'Walk across in socks, then barefoot. Which is stickier?',tidy:'Peel and roll it up, or hang it on the wall if they made a collage.'},
+ baby:'Sit with a baby at a low table or tray with a small sticky square to pat. Hand them one tissue square at a time.',tod:'Press shredded paper or tissue on, then hold it up to the light or the window together.',tidy:'Peel and roll it up, or hang it on the wall if they made a collage.'},
 
 {k:'wrap',a:'sensory art table outdoor',re:/bubble ?wrapp?/,n:'Bubble wrap road',g:'2 to 4 children',p:'5 min',m:'10 to 15 min',
  need:['Bubble wrap','Painter’s tape','Cars or trucks (optional)','Paint and brushes (for art days)'],
  prep:['Tape bubble wrap flat over the table, the floor or the easel.'],
- do:['Press a bubble until it pops: big surprise face!','Drive cars over the bumpy road and listen.','Let them pat, stomp or crawl on it.','On art days, paint on it, then press paper on top for a bubbly print.'],
+ do:['Press a bubble until it pops: big surprise face!','Drive cars over the bumpy road and listen.','Let them pat and press it with their hands. If it is taped to the floor, stomping in shoes is fun too.','On art days, paint on it, then press paper on top for a bubbly print.'],
  say:['Pop!','Bumpy road','Stomp, stomp','Pop, pop, pop'],es:[['bumpy','con bultos']],
  safe:['Watch for chewing: bubble wrap tears into small pieces of plastic.','Take it away once it starts to rip.'],
  baby:'Tape a square to the floor for tummy time patting.',tod:'Paint on it and press paper on top to make a print.',tidy:'Recycle it once it is popped flat.'},
@@ -170,7 +170,7 @@ const B=[
  prep:['Fill the table, or one tub per child, with a few inches of warm water.','Add a squirt of baby soap and swish up some bubbles.','Lay towels nearby for drying babies.'],
  do:['Model it gently: “Baby needs a bath. Let’s wash her hair.”','Pour water with a cup: “Don’t get soap in baby’s eyes!”','Name body parts as they wash: tummy, feet, hands, hair.','Wrap the baby in a towel and rock her when she is clean.','Sing while you wash: “This is the way we wash the baby.”'],
  say:['Wash, wash','Gentle hands','Baby’s feet','All clean!'],es:[['baby','bebé'],['water','agua'],['soap','jabón']],
- safe:['Babies and toddlers can drown in an inch or two of water. Stay within arm’s reach the whole time.','Fill it right before play and empty it after every session. Sanitize with 1 tablespoon bleach per gallon of water, mixed fresh each day.','A child with open cuts or sores can wash a doll in their own tub.'],
+ safe:['Babies and toddlers can drown in an inch or two of water. Stay within arm’s reach the whole time.','Fill it right before play and empty it after every session. Sanitize with bleach solution mixed fresh each day, at the strength your bleach label or program rules give.','A child with open cuts or sores can wash a doll in their own tub.'],
  baby:'Give each baby a small tray of warm water and one little doll to pat and splash.',tod:'Add washcloths, then dry, diaper and dress the baby after the bath.',tidy:'Drain the water right away. Stand dolls upside down to drain and dry overnight.'},
 
 {k:'carwash',a:'sensory outdoor',re:/(trucks?|cars?)[^.]*(soap|wash|sponge)/,n:'Car wash',g:'2 to 4 children',p:'10 min',m:'15 to 30 min',
@@ -186,7 +186,7 @@ const B=[
  prep:['Lay towels or a mat under the table.','Fill with 2 to 3 inches of warm (not hot) water.','Add the toys before the children come over.'],
  do:['Touch the water first and show your delight: “Ooh, warm!”','Let them splash, pat and pour. Stay at their level.','Name what they do: pour, splash, drip, float, sink.','Follow their lead, and add one new idea when they slow down.','Give a two-minute warning before it is time to dry hands.'],
  say:['Splash!','Pour','Wet','Float... sink!'],es:[['water','agua'],['wet','mojado']],
- safe:['Babies and toddlers can drown in an inch or two of water. Stay within arm’s reach the whole time.','Fill it right before play and empty it after every session. Sanitize with 1 tablespoon bleach per gallon of water, mixed fresh each day.','Wipe the floor often so no one slips.'],
+ safe:['Babies and toddlers can drown in an inch or two of water. Stay within arm’s reach the whole time.','Fill it right before play and empty it after every session. Sanitize with bleach solution mixed fresh each day, at the strength your bleach label or program rules give.','Wipe the floor often so no one slips.'],
  baby:'Give each sitting baby a small tray with a little warm water to pat and splash.',tod:'Add things that float and sink, and guess before dropping each one in.',tidy:'Drain the water right away, dry the toys on a towel and sanitize the table.'},
 
 {k:'sand',a:'sensory table',re:/\bsand(?! ?paper)\b/,n:'Sand table',g:'2 to 4 children',p:'5 min',m:'15 to 30 min',
@@ -1786,6 +1786,272 @@ CARDS.push(
  baby:'Not for babies. A warm, quiet lap is their calming art.',tod:'Squeeze playdough or a sealed bag of paint instead.',pre:'Keep the squeeze ball in the cozy corner for hard moments.',tidy:'Wipe flour spills with a damp cloth.'}
 );
 
+/* ---------- Why it matters: the emotionally responsive heart of each activity ----------
+   Written from the plans themselves: hello and goodbye, co-regulation, consent
+   ("describe what you are going to do before you do it", "do you want help?"),
+   wishing friends well, the comfort bears, family photos, and the toolbox
+   (Describe, Name, Acknowledge; "You did it!"; "You have a choice"). */
+const MEAN={
+ hide:{n:'Gone and back again',
+  why:'Every hide and find is a small goodbye and a happy hello. Young children are still learning that people and things go on existing when they can’t see them. Playing it over and over, with the child in charge of when it comes back, helps the real goodbyes at drop-off feel a little smaller.',
+  be:['Let the child do the hiding and the finding when they can. Being in charge of the going and the coming back is the point.','Put words to the feeling: “It’s gone! Where did it go?” then “It came back!”','Link it to the day, with the words each family uses: “Your grown-up went to work. They come back after nap.”']},
+ family:{n:'Keeping home close',
+  why:'Family photos and things from home are a bridge between two worlds. Seeing their people during the day helps children hold them in mind, and that makes missing them easier to carry.',
+  be:['Visit the photos together: “There’s your family. They are thinking about you.”','Keep lovies and family photos within reach. Reaching for them is coping, not a problem.','When a child misses someone, say it simply and truly: “You miss your family. They come back after snack.”']},
+ self:{n:'Seeing myself',
+  why:'Finding their own face, name or handprint in the room tells a child: you belong here, you matter here. Children build a sense of self by being seen, and by seeing themselves through the eyes of grown-ups who delight in them.',
+  be:['Delight out loud: “There you are! I see your eyes and your big smile.”','Notice what is special and what is shared: “You have curly hair. Your friend has curly hair too.”','Wonder about the feelings on the faces: “You look so happy in this one.”']},
+ feel:{n:'Naming feelings',
+  why:'Feelings are part of every activity, not only the feelings lessons. When a grown-up notices and names what a child feels, the feeling becomes something shared instead of something to carry alone.',
+  be:['Describe, name, acknowledge: “Your face is going like this. You seem frustrated. You wanted it to stay.”','Name the good feelings too: proud, excited, surprised, cozy.','Offer comfort as a question: “Do you want a hug?” If the answer is no, that is okay.']},
+ care:{n:'Taking care of babies',
+  why:'When children wash, feed and rock a baby doll, they play out what it feels like to be cared for. They get to be the big, gentle one, and feelings about new siblings, naps and diapering get a safe place to go.',
+  be:['Narrate the tenderness you see: “You’re wrapping your baby so she feels cozy.”','Wonder about the baby’s feelings: “Is your baby sad? What does your baby need?”','If play gets rough, stay curious, not cross: “Uh oh, baby fell. Is she hurt? How can we help her?”']},
+ heal:{n:'Hurt and getting better',
+  why:'Shots, scrapes and check-ups happen to children. Being the doctor instead of the patient lets them hold the power for once, and bandaging a doll is practice with a big idea: hurts get cared for, and they get better.',
+  be:['Follow their story, even if the doctor is rough. They may be working something out.','Wonder about the patient: “Is the bear scared? What helps him feel brave?”','Keep real comfort close: a bear, a blanket, a lap.']},
+ light:{n:'Light and dark',
+  why:'Dark can feel big to young children. Playing with light close to a trusted grown-up turns the dark into something to explore. Glowing, changing light is also calming for many children, and switching it on and off puts them in charge.',
+  be:['Keep the room dim, not dark, and stay close. Anyone who wants more light can have it.','Let children control the switch or the flashlight when they can: on, off, on again.','Wonder together, quietly: “Where did the light go? There it is.”']},
+ messy:{n:'My body, my choice',
+  why:'Sticky, wet and squishy can feel wonderful to one child and alarming to another. When children choose how close to come, and grown-ups trust that choice, they learn their body and their no belong to them. Watching counts as joining.',
+  be:['Ask before you guide hands, and never put a child’s hands in it: “Do you want to touch it, or use a brush or a spoon?”','Keep a wet cloth or a bowl of warm water close for anyone who wants clean hands right away.','Name the reaction without fixing it: “You don’t like the feel of that. You can watch.”']},
+ sense:{n:'Learning what feels good to me',
+  why:'Every child has their own sensory likes: some crave bumpy and loud, some need soft and quiet. Exploring with the freedom to say yes and no helps children learn what feels good to their own body, and helps the grown-ups learn it too.',
+  be:['Offer, then wait. Let them reach in on their own.','Name their response: “You like the soft one. The scratchy one, not so much.”','Respect a no. Try again another day, or offer a tool.']},
+ calm:{n:'Calm hands, calm body',
+  why:'Slow, repeating play like pouring water, letting sand run through fingers or blowing a bubble helps a busy or upset body settle. Many children come back to it on hard days, and that is wise of them.',
+  be:['Offer it as a place to come back to after a goodbye or a hard moment, not only at choice time.','Breathe slowly and soften your own body. Your calm is the first tool.','Use few words. Let the feel and sound of it do the work.']},
+ fill:{n:'In and out, full and empty',
+  why:'Filling and dumping is how toddlers find out they can make things happen. Things go in, things come out, and the child decides when: a small, safe version of leaving and coming back. Doing it again and again is not boredom. It is mastery.',
+  be:['Let them repeat it as long as they like. Repetition is how they make it theirs.','Describe instead of directing: “You filled it all the way up. Now it’s empty!”','Put a bin under the table so pouring outside the lines is a yes, not a no.']},
+ can:{n:'I can do it',
+  why:'Making something happen, or doing it all by themselves, gives children the feeling “I can.” That feeling grows best beside a grown-up who notices and waits, instead of rushing in to help.',
+  be:['Wait before you help, then ask: “Do you want help?”','Notice the effort, not the result: “You kept trying, and you did it!”','If it gets frustrating, name it and offer a smaller step.']},
+ build:{n:'Building up, knocking down',
+  why:'Knocking a tower down is a safe way to feel big and powerful, and building it again is practice with repair: things that fall apart can be put back together. Both are worth celebrating.',
+  be:['Ask before knocking down someone’s work, and help children ask too: “Is it okay to knock it down?”','Celebrate the crash and the rebuild: “It all fell down! Want to build it again?”','When a tower falls by accident, name the feeling and help repair: “You worked hard on that. We can build it together.”']},
+ move:{n:'Moving together',
+  why:'Rocking, swaying, singing and dancing together is co-regulation you can see. Shared rhythm settles bodies and builds connection, the same way a grown-up rocking a baby does.',
+  be:['Watching from a lap counts as joining. Let children choose how close to come.','Sing children’s names into the song so everyone hears they belong.','Match their energy, then bring it down: end with something slow and quiet.']},
+ big:{n:'Strong body, brave body',
+  why:'Big movement tells children: my body is strong, my body can. Trying something a little scary with a grown-up close builds the feeling “I can be brave,” and checking back with that grown-up is part of the play.',
+  be:['Stay close and watchful, not hovering. Say what you notice: “You climbed all the way up.”','Trust their pace. A child who watches first is learning too.','Be the safe base: smile when they look back at you.']},
+ go:{n:'Going and coming back',
+  why:'Cars that zoom away and roll back, trains that leave and return: things that go are a favorite way to play with leaving and coming home. Children get to send something away and bring it back, which they can’t do with the grown-ups they miss.',
+  be:['Narrate the trip: “Bye bye, car!” then “Here it comes back!”','Let them be the driver who decides when to go and when to come home.','Wonder aloud: “Where is your car going? Is it going home?”']},
+ marks:{n:'My marks matter',
+  why:'A child’s first marks say: I was here, I did this. When grown-ups treat scribbles and smears with respect, children learn their ideas and feelings are worth showing. Big arm swoops can also let out big feelings.',
+  be:['Describe what you see instead of praising or guessing: “You made long lines and lots of dots.”','Ask before you write on their work, and let them decide if it goes home or on the wall.','There is no wrong way. The doing is the point.']},
+ books:{n:'Close together with a story',
+  why:'Reading is a time to be close. Stories about goodbyes, families and feelings give children words for what they live every day, with a lap or a shoulder to lean on while they hear them.',
+  be:['Let them choose, and read favorites again and again. Repetition is comfort.','Pause on faces in the pictures: “How does he feel? Have you felt like that?”','Let children come and go. Listening from across the rug counts.']},
+ lang:{n:'Every language belongs',
+  why:'Hearing a home language at school tells children who speak it: you and your family belong here. Learning a few words together tells everyone else that love is spoken in many languages.',
+  be:['Ask families how they say it at home and use their words.','Say it with warmth, not as a quiz. No one has to repeat it back.','Pair the words with a gesture or a song so the youngest can join.']},
+ sign:{n:'Being understood',
+  why:'Signs give babies a way to tell us what they need before they have many words. Being understood is calming, and it builds trust that grown-ups will listen.',
+  be:['Sign and say the word together, every time.','Watch for their version of the sign and answer it right away.','Keep it to a few signs that matter: more, all done, milk, help.']},
+ food:{n:'Food and comfort',
+  why:'Food is love in most families. Cooking and tasting together brings home cultures into the room, and lets children decide what goes into their own bodies.',
+  be:['Invite, don’t push: “You can taste it, lick it, smell it, or just look.”','Ask families for a favorite food from home and make it together.','Name body cues: “Your body feels full.” “Your body felt thirsty.”']},
+ grow:{n:'Growing and changing',
+  why:'Ice melts, seeds sprout, paint changes color: things change and are still okay. Children are changing too, and noticing it with them says: you are growing, and I see it.',
+  be:['Compare then and now: “When you were a baby you couldn’t do this. Look at you now!”','Wonder instead of explaining: “What do you think will happen?”','If a change feels sad, like a melted snowman, make room for that feeling.']},
+ wonder:{n:'Wondering together',
+  why:'Curiosity grows where children feel safe. A grown-up who wonders out loud beside a child, instead of quizzing, makes questions feel welcome and mistakes feel normal.',
+  be:['Say “I wonder...” more than “What is...?”','Greet surprises and wrong guesses with delight: “Oh! That’s not what we thought!”','Follow their question, even if it leaves the plan.']},
+ together:{n:'Being together',
+  why:'Playing beside and with friends is how a school family forms. Toddlers mostly play side by side, and that closeness is real connection. Older children begin to share ideas and solve problems, with a grown-up close by to help.',
+  be:['Notice kindness out loud: “You gave her a cup. That was helpful!”','Have enough for everyone so waiting is short. Turn taking is hard.','In a conflict, describe both sides: “You both want the truck.”']},
+ pretend:{n:'Playing it out',
+  why:'Pretend play is how children work through what happens to them: a new baby, a doctor visit, a goodbye. Acting it out lets them practice, change the ending and feel in charge.',
+  be:['Join as a player and follow their script.','If a hard theme comes up, like hurt, lost or scared, stay calm and let them lead it to a good ending.','Wonder about the characters’ feelings: “Is the puppy scared? What does he need?”']}
+};
+/* Words in the activity itself that point to a meaning. The first six lead when they appear. */
+const MRE=[
+ ['hide',/peek|\bhid(e|den|ing)\b|hide and (seek|find)|lift and find|to find\b|find (the |hidden |a |your )?(animals?|toys?|treasures?|people|photos?|babies|bears?|ducks?|cars?)|bur(y|ied)|go away and come ?back|come back|where (is|are|did)|disappear|under (the |a )?(scarf|scarves|blanket|paper|sand)|flaps?\b/],
+ ['family',/famil|\bmom|\bdad|mommy|daddy|parents?|grand(ma|pa|parent)|abuel|siblings?|lovey|lovies|transitional|from home|who is in your/],
+ ['self',/mirror|\bfaces?\b|photos? of (the )?(children|kids|kiddos|each child|me|us)|(kiddos?|children.s|child.s) (photos|faces|pictures|paces|names?)|self.?portrait|(my|their|own|friends.) names?\b|name (cards?|puzzles?|tags?|chart)|handprints?|footprints?|body tracing/],
+ ['feel',/feelings?\b|feel safe|emotions?|happy|\bsad\b|\bmad\b|angry|scared|brave|worried|grumpy|calm.down|safe place/],
+ ['care',/bab(y|ies) dolls?|\bdolls?\b|wash(ing)? (the )?bab|\bbath|feed(ing)? (the )?(bab|bear|doll)|babies with babies|rock(ing)? (the )?(bab|doll)|diaper|tuck|take care|care for/],
+ ['heal',/doctor|\bvet\b|band.?aids?|bandage|nurse|hospital|check.?up|boo.?boo|stethoscope|get better/],
+ ['light',/\blights\b|light table|flashlights?|\bglow|projector|projected|tea ?lights?|twinkle|\bdark\b|lanterns?|color paddles|sun ?catchers?|candles?|light (up|box|panel|cube|wall)/],
+ ['messy',/\bmud\b|muddy|oobleck|slime|goop|\bgak\b|\bfoam\b|shaving|finger ?paint|sticky|\bglue\b|squish|jell?o|gelatin|pudding|whipped|messy/],
+ ['sign',/sign language|\basl\b|baby signs?|signs? for|sign (more|milk|all done|please|thank)/],
+ ['lang',/spanish|español|espanol|\bhola\b|te quiero|gracias|languages?|bilingual/],
+ ['fill',/\bfill|\bdump|\bpour|scoop|in and out|transfer|\bcarry|containers?|put (it |them )?(in|into)|drop (it |them )?(in|into)/],
+ ['can',/tongs|tweezers|pipettes?|droppers?|scissors|\bcut(ting)?\b|\bsnip|\bbeads?\b|lacing|threading|\bpegs?\b|\bzip|button|buckle|by (my|them|him|her)sel|self.?help|cause and effect|pop.?up|puzzles?|shape sorter/],
+ ['build',/\bblocks?\b|towers?|\bbuild|\bstack|knock|\bcrash|tumble|construct|magna|lego|duplo/],
+ ['go',/\bcars?\b|trucks?|trains?|\bbus\b|vehicles?|ramps?|wheels?|transport|\bzoom|planes?|boats?|tracks?/],
+ ['move',/\bdanc|music|\bsongs?\b|\bsing\b|singing|\bdrums?\b|shak(e|er|ing)|\bmarch|rhythm|instruments?|yoga|stretch/],
+ ['big',/climb|crawl|tunnel|\bslides?\b|\bride\b|riding|trikes?|\brun\b|running|\bjump|\bhop\b|\bbalance\b(?! scales?)|balancing(?! scales?)|obstacle|\bpush|\bpull|wagon|tummy time|stairs|step up|bridge/],
+ ['marks',/\bpaint|crayons?|chalk|markers?|\bdraw|scribbl|mark making|\bmarks\b|stamp|collage|stickers?|easel|kwik|pencils?|\bwrit(e|ing)/],
+ ['books',/\bbooks?\b|\bread\b|reading|\bstor(y|ies)\b|flannel|felt board/],
+ ['food',/\beat\b|eating|snack|\bfood|\bcook|\bbak(e|ing)|\btast(e|ing)|fruits?|vegetables?|veggies?|apples?|banana|bread|tortilla|smoothie|pancake|muffin(?!\s*tins?)|recipe/],
+ ['grow',/\bgrow|plants?\b|seeds?\b|garden|chang(e|ing)|transform|\bmelt|freez|frozen|\bice\b|caterpillar|butterfl|hatch|baby pictures|decay|sprout|worms?\b/],
+ ['wonder',/float|\bsink\b|magnet|experiment|predict|observ|magnif|discover|investigat|science|what happens|fizz|volcano|color mixing|mix(ing)? colou?rs|\bsort|\bcount|measur(?!ing (spoons?|cups?))|weigh|scales?\b|graph/],
+ ['together',/friends?|together|partners?|\bshar(e|ing)\b|take turns|\bgroup\b|circle time|whole class|each other|community|school family|wish (you )?well|class (book|mural|meeting)|i love you/],
+ ['pretend',/pretend|dramatic|play kitchen|\bstore\b|\bshop\b|costume|dress.?up|housekeeping|puppets?|story acting|tea party|picnic|camping/],
+ ['calm',/\bwater\b|\bsand\b|\brice\b|\bbeans\b|\boats\b|\bwarm\b|bubbles?|\bcalm\b|soothing|breath|rocking|cozy|quiet|sensory bottles?/],
+ ['sense',/textur|touch|\bfeel\b(?! safe)|bumpy|smooth|\bsoft\b|rough|crinkl|scratchy|smell|scent|sniff|listen|sounds?\b/]
+].filter(m=>MEAN[m[0]]);
+const LEAD=new Set(['hide','family','self','feel','care','heal']);
+/* What each recipe is most often about, when the title alone does not say. */
+const BM={ice:['grow','sense'],oobleck:['messy','wonder'],cloud:['messy','sense'],mud:['messy','sense'],coir:['sense','fill'],flax:['fill','calm'],bottle:['calm','light'],bag:['sense','calm'],pumpkin:['messy','grow'],light:['light','calm'],flash:['light','hide'],paper:['hide','sense'],smell:['sense','food'],nature:['sense','grow'],touch:['sense'],sticky:['sense','messy'],wrap:['sense','can'],drops:['can','wonder'],tongs:['can','fill'],magnet:['wonder','can'],bath:['care','calm'],carwash:['care','go'],water:['calm','fill'],sand:['calm','hide'],garden:['grow','sense'],brushfind:['hide','can'],foam:['messy','sense'],feather:['sense','calm'],collage:['marks','sense'],waterpaint:['marks','calm'],watercolor:['marks','wonder'],finger:['messy','marks'],kwik:['marks'],chalk:['marks'],crayon:['marks'],tape:['marks','can'],stencil:['marks','can'],glue:['marks','messy'],carpaint:['marks','go'],paint:['marks'],dough:['calm','sense'],puzzle:['can','build'],drop:['hide','can'],fit:['can','fill'],treasure:['sense','fill'],dump:['fill'],mirror:['self'],peek:['hide'],scarfpull:['hide','sense'],stack:['build','can'],magna:['build','wonder'],ramp:['go','wonder'],road:['go','build'],pegs:['can','fill'],cause:['can','hide'],family:['family','self'],homes:['family','pretend'],photo:['family','self'],docu:['self','family'],box:['hide','pretend'],sort:['wonder','fill'],doctor:['heal','pretend'],kitchen:['pretend','food'],byebye:['hide','family'],hats:['self','pretend'],dress:['pretend','self'],puppet:['pretend','feel'],photowall:['family','self'],dolls:['care','pretend'],yoga:['calm','big'],spanish:['lang','together'],feels:['feel','self'],bearcircle:['together','care'],babycircle:['together','move'],drum:['move','can'],shakers:['move','can'],dance:['move','big'],animalmoves:['big','pretend'],iseeyou:['self','together'],sign:['sign','together'],circle:['together','move'],sing:['move','together'],sandbox:['calm','hide'],bubbles:['calm','wonder'],tunnel:['hide','big'],jump:['big'],sidewalk:['marks','big'],balls:['together','go'],parachute:['together','hide'],climb:['big'],tummy:['big','self'],walk:['wonder','big'],ride:['big','go'],bookcorner:['books','calm'],read:['books','together'],read2:['books','feel'],letters:['self','marks'],write:['marks','self'],look:['wonder'],fizz:['wonder','can'],count:['wonder','together'],measure:['wonder','grow'],graph:['together','wonder'],slime:['messy','sense'],gelatin:['messy','sense'],moonsand:['calm','sense'],pulp:['messy','sense'],chalkmush:['messy','marks'],realmud:['messy','sense'],cook:['food','together'],story:['books','pretend'],cutting:['can','marks'],beads:['can','fill'],portrait:['self','marks'],listening:['books','calm']};
+const AM={sensory:['sense','calm'],art:['marks'],table:['can','wonder'],blocks:['build','can'],music:['move','together'],outdoor:['big','wonder'],books:['books'],pretend:['pretend'],science:['wonder'],math:['wonder','can'],writing:['marks','self']};
+
+function meaningOf(text,bk,area,ph){
+ const t=low(text).replace(/no[- ]?cook/g,''),hit=[];
+ MRE.forEach(([k,re])=>{const m=re.exec(t);if(m)hit.push([LEAD.has(k)?0:1,m.index,k])});
+ hit.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+ const out=[];const add=k=>{if(k&&MEAN[k]&&!out.includes(k))out.push(k)};
+ if(ph)add('lang');
+ hit.forEach(h=>add(h[2]));
+ /* a lead meaning from the recipe beats a side meaning from a passing word */
+ const bm=BM[bk]||[];
+ if(out.length>1&&!LEAD.has(out[1])&&LEAD.has(bm[0])&&!out.includes(bm[0]))out.splice(1,0,bm[0]);
+ bm.forEach(add);
+ areasOf(area||'').forEach(a=>(AM[a]||[]).forEach(add));
+ return out.slice(0,2);
+}
+
+/* The season: each month and week theme, and how an activity lives inside it.
+   m: a line written for one meaning, used when the activity carries it. */
+const LENS=[
+ {k:'lights',act:/\blights?\b|glow|lamp|projector|twinkle|candle|lantern|flashlight|\bdark\b/,re:/\blights?\b/,n:'Lights',rel:['light','calm','hide','self','family'],
+  line:'The days are short and the dark comes early. Lights in play invite children to explore light and dark with a trusted grown-up close, and to notice the lights many families bring out this time of year.',
+  m:{light:'This is the Lights theme at its simplest. Let children make the light come and go, and notice the glow together. In the season of long nights, light near a trusted grown-up helps the dark feel smaller.',
+   hide:['Hiding a light and finding it glowing again is peek-a-boo with light: it went away, and it came back. In the season of long nights, that is a comforting thing to practice.',/\blights?\b|glow|lamp|projector|twinkle|candle|lantern|flashlight|\bdark\b/],
+   self:['Faces on the light table glow. Seeing their own face and their friends’ faces lit up says: you shine here.',/\blights?\b|glow|lamp|projector|twinkle|candle|lantern|flashlight|\bdark\b/],
+   calm:['Lights under the water make the whole table glow. Dim the room a little and let the light and the water slow everyone down.',/lights?[^.]*water|water[^.]*lights?/],
+   marks:'Light shining through tissue and paint shows children their work in a new way. Hold it up to the window or the light table together.',
+   sense:['Pairing a texture with light gives children two ways to explore at once. Watch for who loves it and who needs it dimmer or quieter.',/\blights?\b|glow|lamp|projector|twinkle|candle|lantern|flashlight|\bdark\b/],
+   family:'Many families light up their homes this time of year. Invite families to share how they celebrate, and let the lights in the room honor all of those homes.'}},
+ {k:'white',act:/white|black/,re:/\bwhite\b|\bsnow/,n:'Paint with white',rel:['marks','light','sense','messy'],
+  line:'White on black and black on white are the easiest things for young eyes to find. White on dark paper also glows like frost, snow and the season’s lights.',
+  m:{marks:['White on black, or black on white, is high contrast, which young eyes see most easily. Every mark shows up, so every mark matters.',/white|black/],
+   light:['White paper and tissue glow on the light table. Notice together how light shines through some things and not others.',/white/],
+   messy:['White paint, foam or oobleck on a dark tray looks like snow. Some children will dive in and some will watch. Both are joining.',/white|foam|oobleck|cream/]}},
+ {k:'feelings',any:1,act:/feelings?\b|happy|\bsad\b|\bmad\b|scared|\bfaces?\b/,re:/feeling|emotion/,n:'All about me: feelings',rel:['feel','hide','messy','self','care','calm','marks','move','books','build'],
+  line:'The room is noticing feelings. Whatever the activity, children will have feelings during it: surprise, frustration, delight. Naming them in the moment is the feelings curriculum.',
+  m:{hide:'Name the feelings inside the game: “Oh no, it’s gone! Are you worried?” then “It came back! You’re so happy!” Children feel the whole goodbye and hello in a minute, safely.',
+   messy:'Sticky, wet and squishy bring big reactions. Name each one without judging it: “You love that!” “That feels yucky to you.” Every feeling about it is allowed.',
+   self:'Faces are the feelings book of the room. Wonder together: “How does she feel? How do you feel today?”',
+   care:'Comforting a crying baby doll is practice in what it feels like to be comforted. Wonder out loud about the baby’s feelings.',
+   calm:'Notice when a body settles: “Your shoulders got soft. You look calm.” Naming calm is part of the feelings work too.',
+   marks:'Big swoops, hard scribbles and tiny dots can show how a child feels. Notice without labeling it for them: “You’re making strong lines today.”',
+   move:'Move like feelings: stomp like mad, droop like sad, bounce like happy. Then settle together with a slow song.',
+   books:'Pause on faces in the pictures: “How does he feel? What happened?” Stories give feelings names.',
+   build:'A crash can bring delight or tears. Name both: “You were so proud of that tower. It’s sad when it falls.”'}},
+ {k:'brave',any:1,act:/brave|scared|\bdark\b/,re:/brave|scared/,n:'Brave and scared',rel:['big','light','hide','feel'],
+  line:'Children are exploring being brave and being scared. A small, chosen challenge with a grown-up close is where brave grows. Being scared is allowed too, and so is watching first.',
+  m:{light:'The dark can feel scary. Exploring it with a flashlight and a grown-up close turns scary into brave, one small step at a time.',
+   big:'Climbing a little higher than last time is brave. Stay close, trust their pace, and say what you saw: “You felt scared, and you did it anyway.”',
+   hide:'Hiding can feel a little scary, and finding feels brave. Let them choose how hidden they want to be.'}},
+ {k:'hello',any:1,act:/peek|\bhid|\bfind|come ?back|bye|hello|goodbye|go away|where (is|are|did)/,re:/hello|goodbye|go away and come ?back|separation|peek|welcome back|we missed each other|move apart/,n:'Hello and goodbye',rel:['hide','go','family','fill','calm','books','together'],
+  line:'The room is practicing that grown-ups go away and come back. Any play where things leave and return, or a familiar face appears, helps make goodbye smaller and hello sweeter.',
+  m:{hide:'This is the heart of the hello and goodbye theme. Each time something hidden comes back, children rehearse the promise that their grown-up comes back too.',
+   go:'Send the car away and bring it home again: “Bye bye!” then “Here it comes back!” Children get to be in charge of a goodbye, which they can’t be at drop-off.',
+   family:'Family photos are a bridge between home and school. Visit them together, especially right after drop-off.',
+   fill:'In and out is a small version of leaving and coming back, and children love being the one in charge of it.',
+   calm:'Calm, slow play makes a soft landing after goodbye. Offer it first thing in the morning to children who are missing home.',
+   books:'Books about goodbye and coming back help children put their morning into words.',
+   together:'Notice who is here, and wish well anyone who is missing: “We miss you, and we wish you well.”'}},
+ {k:'attach',any:1,act:/\bhold|rock(ing)?\b|\blap\b|cuddl|\bhug/,re:/attachment|co-?regulation|hold me/,n:'Hold me: attachment and co-regulation',rel:['calm','move','hide','care','sense'],
+  line:'The heart of this season is attachment. Children borrow a grown-up’s calm until they can find their own. Do this close and at their level, and let it be a time to be together more than a time to get something done.',
+  m:{calm:'Sit right beside them and slow your own breathing. Co-regulation is calm you share, and quiet sensory play is a good place to share it.',
+   move:'Rocking, swaying and singing together is co-regulation at its most natural. Hold a child who wants to be held while you dance.',
+   hide:'Every goodbye game played near a trusted grown-up is a tiny practice of separation, with a happy reunion every time.',
+   care:'Children who rock and feed a baby are showing you what being held feels like to them. Hold them too, when they want it.'}},
+ {k:'temper',any:1,re:/temperament/,n:'Temperament',rel:['sense','messy','big','move'],
+  line:'Some children leap in, some warm up slowly, and some watch from across the room. All three are ways of joining. Let this activity meet each temperament without hurrying anyone.'},
+ {k:'welcome',any:1,re:/welcome to school|\bwelcome\b/,n:'Welcome to school',rel:['calm','family','self','hide'],
+  line:'New rooms, new grown-ups, new friends. Keep this activity simple and familiar, stay close, and let it say: you are safe here, and we are glad you came.'},
+ {k:'routine',any:1,re:/routines?|reestablish/,n:'Routines',rel:['calm','together'],
+  line:'After time away, routines help everyone feel safe again. Do this activity the same way a few days in a row so children know what comes next.'},
+ {k:'family',any:1,act:/famil|photos?|\bmom|\bdad|parents?/,re:/famil/,n:'My family',rel:['family','self','hide','care','food','lang'],
+  line:'Families are at the center of the plan. Bring them into this activity: a family photo nearby, a song from home, a word in a home language, or simply asking, “Who is at your house?”',
+  m:{self:'Put family photos beside the children’s faces so each child sees: these are my people, and they are here with me.',
+   hide:['Hide family photos and find them together. “There’s your family!” is one of the sweetest sentences of the school day.',/paper|sand|scarf|scarves|\bbox|flap|peek|\bhid|\bfind|bur(y|ied)|\brice\b|\bbeans\b|\bbin\b/],
+   care:'Caring for a baby doll is playing family. Wonder with them: “Who takes care of you at home?”',
+   food:'Ask families for a favorite food or recipe from home, and make it together.'}},
+ {k:'senses',any:1,act:/touch|\bfeel\b|textur|smell|taste|sounds?\b|listen/,re:/senses|what do i like to touch|\btouch\b|\btaste|\bsmell|feel water|feel different/,n:'My senses: what do I like?',rel:['sense','messy','calm','food'],
+  line:'Children are learning what they like and do not like to touch, taste, smell and hear. Every reaction is useful information. Honor a no as warmly as a yes.',
+  m:{messy:'This is the theme in action: some children will love it and some will not. Narrate both: “You like the cold. You don’t like the sticky.”'}},
+ {k:'paper',act:/paper/,re:/paper play/,n:'Paper play',rel:['hide','sense','marks'],
+  line:'Paper tears, crinkles, hides and reveals. Tearing is also a safe way to let out big energy: “You can rip this paper as hard as you want.”',
+  m:{hide:['Try it with shredded paper: bury a small animal or a family photo and find it together. Gone, and back again.',/peek|\bhid|find|bur(y|ied)|scarf|scarves|\bsand\b|\bbin\b|table|paper/]}},
+ {k:'fill',act:/\bfill|\bdump|\bpour|scoop/,re:/filling and dumping|fill and dump/,n:'Filling and dumping',rel:['fill','can','calm'],
+  line:'Filling and dumping is a theme because it is toddlers’ favorite way to find out they can make things happen. Let them repeat it as long as they like.'},
+ {k:'box',act:/\bbox/,re:/box play|\bboxes\b/,n:'Box play',rel:['hide','pretend','fill'],
+  line:'Boxes make places to be inside, hidden and safe, and then to pop back out. Being small inside something can feel cozy and powerful at once.',
+  m:{hide:'Hide something in a box, close the lid, and open it: “Still there!” A box is peek-a-boo you can hold.'}},
+ {k:'me',any:1,act:/mirror|\bfaces?\b|names?\b|photos? of|self.?portrait|handprint|footprint/,re:/all about me|who am i|i am special|i am enough|my name|your name|self portrait|me and my book|me and others|look at me/,n:'All about me',rel:['self','marks','family','feel'],
+  line:'“All about me” really means: I am seen here. Notice each child’s choices out loud during this activity. Being noticed is how a child learns they matter.',
+  m:{self:'This is the theme in action. Delight in each face and name: “There you are! I see you.”',
+   marks:'Their marks are part of “all about me.” If they want words on their work, write their words, not yours.'}},
+ {k:'belong',any:1,re:/belong|community|school family|same and different|same or different|me and others|relationship with each other|our grown-ups|many cultures/,n:'Belonging',rel:['together','self','lang','food','family'],
+  line:'We are a school family. Notice how children are the same and different during play, and celebrate both: “You both love pouring. You pour fast, and you pour slow.”'},
+ {k:'excel',any:1,re:/black excellence|black history/,n:'Black excellence',rel:['books','self','family'],
+  line:'This season’s books celebrate Black excellence. Make sure the faces in the room’s books, dolls and photos reflect the children and families here, and name the beauty, brilliance and strength in every child.'},
+ {k:'bears',any:1,act:/\bbears?\b|blanket/,re:/bears? blankets|bear homes|\bbears\b/,n:'Bears and blankets',rel:['care','calm','together','family'],
+  line:'The comfort bears and blankets are part of this season. Invite a bear to join the activity, and keep one close for anyone who needs comfort.'},
+ {k:'story',act:/stor(y|ies)/,re:/story gathering|story acting/,n:'Story acting',rel:['books','pretend','together'],
+  line:'Children’s own stories, acted out with friends, say: your ideas matter here. Write their words exactly, and let them choose who plays each part.'},
+ {k:'marks',act:/\bpaint|crayon|chalk|marker|\bdraw|\bmarks?\b|scribbl/,re:/mark making|create marks|\bmarks\b/,n:'Mark making',rel:['marks','messy','can'],
+  line:'A child’s first marks say: I was here, I did this. Treat each scribble with respect, and describe it instead of guessing what it is.'},
+ {k:'mud',act:/\bmud\b|\bdirt\b/,re:/\bmud\b|\bdirt\b/,n:'Mud',rel:['messy','sense','grow'],
+  line:'Mud is the messiest play of the year. Some children dive in and some need a long time to watch. Both are joining, and both are respected.'},
+ {k:'book',act:/\bbooks?\b|\bread/,re:/\bbooks?\b/,n:'Me and my book',rel:['books','self','calm'],
+  line:'Books are a way to be close. Let children choose, repeat favorites and carry books around. A book from home, or about home, is a bridge.'},
+ {k:'body',act:/\bmove|danc|yoga|balance|climb|jump|\brun\b|stretch|crawl|\bhop\b/,re:/my body|body move|move fast and slow|how can i move|balance|movement|moving/,n:'How does my body move?',rel:['big','move','calm'],
+  line:'Children are discovering what their bodies can do. Describe what you see, “You balanced on one foot!”, and trust their pace. A body that feels capable feels safer.'},
+ {k:'music',act:/music|\bsongs?\b|\bsing\b|danc|drum|shak/,re:/music|\bsongs\b|\bdance\b/,n:'Music',rel:['move','together','lang','calm'],
+  line:'Music is shared rhythm, and shared rhythm is co-regulation. Sing children’s names, songs from their homes and songs in Spanish, and let watching count as joining.'},
+ {k:'eat',act:/\beat\b|food|fruit|vegetable|\bcook|snack|tast/,re:/\beat\b|fruits?|vegetables|\bfood/,n:'I like to eat',rel:['food','sense','grow'],
+  line:'Food is love in most families. Let children decide what goes in their own bodies, and talk about body cues: “Your body feels full.”'},
+ {k:'blocks',act:/\bblock/,re:/\bblock/,n:'Block building',rel:['build','can','together'],
+  line:'Building up and knocking down is power and repair in one game. Ask before knocking down someone else’s tower, and help children ask too.'},
+ {k:'updown',act:/tunnel|parachute|bubble|\bslides?\b|up and down|step up/,re:/up and down|tunnels|parachutes?|\bslides?\b/,n:'Up and down',rel:['big','hide','calm','wonder'],
+  line:'Up and down, in and out, gone and back again: tunnels, parachutes and bubbles all play with appearing and disappearing, the same shape as hello and goodbye.'},
+ {k:'go',act:/\bcars?\b|truck|train|ramp|path|bridge|road|\bballs?\b|\broll/,re:/what can go|on the go|transportation|pathways|ramps|bridges|move together|things that move/,n:'Things that go',rel:['go','big','wonder'],
+  line:'Things that roll away and come back are a favorite way to play with leaving and returning. Let children send things off and bring them home again.'},
+ {k:'babies',act:/\bbab(y|ies)\b|\bdolls?\b/,re:/\bbab(y|ies)\b/,n:'Babies',rel:['care','self','grow'],
+  line:'Children are exploring what a baby is, and that they were babies once. Caring for dolls, looking at baby photos and being gentle together let them feel big and cared for at the same time.'},
+ {k:'grow',act:/\bgrow|plant|seed|\bmelt|\bice\b|chang/,re:/\bgrow|chang(e|ing)|transformation|decay|plants?\b/,n:'Growing and changing',rel:['grow','wonder','self'],
+  line:'Things change and are still okay: ice melts, leaves fall, seeds sprout, and children grow. Noticing change together says: you are growing, and I see it.'},
+ {k:'water',act:/\bwater\b/,re:/\bwater\b/,n:'Water',rel:['calm','fill','wonder'],
+  line:'Water is one of the most calming materials there is. Warm water and slow pouring help bodies settle, especially at drop-off or after a hard moment.'},
+ {k:'animals',act:/animal|\bpets?\b|\bbears?\b|\bdogs?\b|\bcats?\b|ducks?|\bfish/,re:/animals?|\bpets\b/,n:'Animals and their homes',rel:['pretend','hide','care','family'],
+  line:'Animals give children a safe distance for big ideas: a lost puppy finding its mama, a bear safe in its den. Let the animals play out leaving, finding and coming home.'},
+ {k:'homes',act:/\bhomes?\b|house|farm|barn|nest|\bden\b|cave|habitat/,re:/\bhomes?\b|where (do )?(we|people|animals) live|where we live/,n:'Homes',rel:['family','pretend','build'],
+  line:'Homes are where we are cared for. Wonder together about who lives in their home and what makes it feel safe and cozy.'},
+ {k:'colors',act:/colou?r|shape/,re:/^(shapes|colors)$|\bcolou?rs\b|\bshapes\b/,n:'Shapes and colors',rel:['marks','wonder','sense'],
+  line:'Name colors and shapes inside the play, not as a quiz. The connection is the lesson, and the words come along.'}
+];
+
+/* theme: {week, ov:[month themes]} */
+function heart(i,rx,theme){
+ const card=i.card,text=card?card.t:(i.t+' '+(i.x||'')),bk=card?(card.b||rx.k):rx.k,area=card?card.a:i.a;
+ const keys=meaningOf(text,bk,area,!!rx.phrase);
+ const mean=keys.map(k=>({k,n:MEAN[k].n,why:MEAN[k].why}));
+ const be=[];
+ keys.forEach((k,ix)=>MEAN[k].be.slice(0,keys.length>1?2:3).forEach(x=>{if(!be.includes(x))be.push(x)}));
+ const wk=low((theme&&theme.week)||''),ov=low(((theme&&theme.ov)||[]).join(' · '));
+ const all=wk+' · '+ov,lens=[],t=low(text);
+ LENS.forEach((L,o)=>{
+  const m=L.re.exec(all);if(!m)return;
+  const fits=k=>{const c=L.m&&L.m[k];return c&&(typeof c==='string'||c[1].test(t))};
+  const cand=Object.keys(L.m||{}).filter(k=>keys.includes(k)&&fits(k)),mk=cand.find(k=>Array.isArray(L.m[k]))||keys.find(k=>cand.includes(k)),c=mk&&L.m[mk],rel=keys.some(k=>L.rel.includes(k)),act=!!(L.act&&L.act.test(t));
+  if(!L.any&&!act&&!mk)return; /* a topic theme only speaks when the activity carries it */
+  const s=(act?3:0)+(mk?4:0)+(rel?2:0)+(L.re.test(wk)?1:0);
+  lens.push({k:L.k,n:L.n,line:c?(typeof c==='string'?c:c[0]):L.line,s,o:m.index});
+ });
+ lens.sort((a,b)=>b.s-a.s||a.o-b.o);
+ return {mean,be,lens:lens.slice(0,2).map(({k,n,line})=>({k,n,line}))};
+}
+
 /* ---------- Putting a recipe together ---------- */
 const BYK={};B.forEach(b=>{BYK[b.k]=b});Object.values(FB).forEach(b=>{if(!BYK[b.k])BYK[b.k]=b});
 const low=t=>(t||'').toLowerCase().replace(/[’‘]/g,"'");
@@ -1925,5 +2191,5 @@ function build(i,ctx){
  return rx;
 }
 
-window.GKRX={build,age:ageOf,fmt,band,cards:CARDS,pron,alias:ALIAS,phrase:phraseOf};
+window.GKRX={build,heart,age:ageOf,fmt,band,cards:CARDS,pron,alias:ALIAS,phrase:phraseOf};
 })();

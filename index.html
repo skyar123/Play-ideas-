@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Under the Ginkgo</title>
-<meta name="claude:search" content="A seasonal play planner that turns a year of lesson plans for infants, toddlers, twos and preschoolers into daily activity ideas for the sensory table, art, music, books, outdoor, pretend play, science, math and writing. Pick a weekday and a child&#39;s age, shuffle the ideas, and open any idea for a recipe-style how-to with materials, steps, Spanish words, easier and harder versions and safety notes. Browse every idea and recipe card by area, material or month. Pastel rainbow cards under an illustrated ginkgo tree that changes with the seasons.">
+<meta name="claude:search" content="A seasonal play planner that turns a year of lesson plans for infants, toddlers, twos and preschoolers into daily activity ideas for the sensory table, art, music, books, outdoor, pretend play, science, math and writing. Pick a weekday and a child&#39;s age, shuffle the ideas, and open any idea for a recipe-style how-to with materials, steps, Spanish words, easier and harder versions, safety notes, and why it matters: how each activity connects to the month's themes and to emotionally responsive, consent-based care. Browse every idea and recipe card by area, material or month. Pastel rainbow cards under an illustrated ginkgo tree that changes with the seasons.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -349,6 +349,18 @@ dialog#sheet.out::backdrop{opacity:0;transition:opacity .22s}
 .plan,.hint{border-radius:16px;padding:10px 14px;margin-top:10px;overflow-wrap:anywhere}
 .plan{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);white-space:pre-line}.plan small{display:block;font-weight:800;color:var(--soft);font-size:13px}
 .hint{background:color-mix(in srgb,var(--acc) 12%,var(--card));font-weight:600;font-size:15px}
+.why{background:color-mix(in srgb,var(--a-books) 16%,var(--card));border-radius:20px;padding:14px 16px;margin-top:12px;line-height:1.5}
+.why h3{display:flex;gap:8px;align-items:center;margin:0 0 6px}.why h3 .nic{width:30px;height:30px;border-radius:10px;background:var(--a-books);color:var(--tink);display:grid;place-items:center;flex:none}
+.why p{margin:6px 0 0}.why b{font-weight:800}
+.why .season{background:var(--card);border-radius:16px;padding:10px 14px;margin-top:10px;box-shadow:0 1px 0 var(--line)}
+.why .season small{display:block;font-weight:800;color:var(--soft);font-size:13px;line-height:1.35}.why .season p{margin:4px 0 0}
+.why details{margin-top:8px}.why summary{cursor:pointer;font-weight:800;color:var(--ink);min-height:44px;display:flex;align-items:center}
+.why summary::-webkit-details-marker{display:none}.why summary::before{content:"+";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--card);margin-right:8px;font-weight:800}
+.why details[open] summary::before{content:"\2212"}
+.being{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.being li{background:color-mix(in srgb,var(--a-books) 12%,var(--card));border-radius:14px;padding:10px 14px;line-height:1.45}
+.being li:first-child{background:var(--card);box-shadow:inset 0 0 0 2px var(--a-art);font-weight:700}
+.plannotes{display:grid;gap:8px;margin-top:10px}.plannotes>small{font-weight:800;color:var(--soft);font-size:13px}
 .need,.steps,.plain{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .need label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:14px;padding:10px 12px;min-height:44px;cursor:pointer;box-shadow:0 1px 0 var(--line);line-height:1.45}
 .need input{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin:0;border-radius:8px;box-shadow:inset 0 0 0 2px var(--soft);flex:none;display:grid;place-items:center;cursor:pointer}
@@ -778,6 +790,28 @@ async function setWake(on){
 }
 document.addEventListener('visibilitychange',()=>{if(wantWake&&!document.hidden&&sheet.open)setWake(true)});
 
+/* the season and the heart of it: which week to read the theme from */
+function heartOf(i,rx){
+  if(!RX||!RX.heart||!rx)return null;
+  if(i._h&&i._h.on===TODAY.mon)return i._h;
+  const ws=i.w.map(id=>W[id]).filter(Boolean).sort((a,b)=>SCHOOL.indexOf(a.mon)-SCHOOL.indexOf(b.mon)||a.wk-b.wk);
+  const w=ws.find(x=>x.mon===TODAY.mon)||ws[0]||null, mo=(i.card&&i.card.mo)||[];
+  const mon=w?w.mon:(mo.includes(TODAY.mon)||!mo.length?TODAY.mon:mo[0]), ov=(D.overview[mon]&&D.overview[mon].themes)||[];
+  try{return i._h={...RX.heart(i,rx,{week:w?w.theme:'',ov}),mon,ov,w,on:TODAY.mon}}catch(e){console.error(e);return null}
+}
+const CONSENT='Say what you will do before you do it, and ask before you touch or help: “Do you want help?” A no is an answer.';
+function whyHTML(h){
+  if(!h||!h.mean.length)return '';
+  const [m0,...mr]=h.mean, [l0,...lr]=h.lens, more=[...mr.map(m=>[m.n,m.why]),...lr.map(l=>[l.n,l.line])];
+  const season=l0?`<div class="season"><small>${esc(MFULL[h.mon])}${h.ov.length?' themes: '+esc(h.ov.join(' · ')):''}</small><p><b>${esc(l0.n)}.</b> ${esc(l0.line)}</p></div>`:'';
+  return `<section class="why"><h3><span class="nic">${ic('heart')}</span>Why it matters</h3><p><b>${esc(m0.n)}.</b> ${esc(m0.why)}</p>${season}${more.length?`<details><summary>More on why</summary>${more.map(([n,x])=>`<p><b>${esc(n)}.</b> ${esc(x)}</p>`).join('')}</details>`:''}</section>`;
+}
+function beingHTML(h){
+  if(!h)return '';
+  const n=(h.w&&h.w.notes)||{}, keep={}; ['consent','erp','belong'].forEach(k=>{if(n[k])keep[k]=n[k]});
+  const notes=Object.keys(keep).length?`<div class="plannotes"><small>From your plan, ${esc(wkLabel(h.w))}${h.w.room?' · '+esc(h.w.room):''}</small>${notesHTML(keep)}</div>`:'';
+  return `<h3>Being with them</h3><ul class="being">${[CONSENT,...h.be].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${notes}`;
+}
 function fitHTML(i){
   const g=curAge(); if(!g)return '';
   const f=fitOf(i), a=agOf(i), mine=LV.find(l=>l[0]===lvOf(g));
@@ -789,7 +823,7 @@ function fitHTML(i){
   return `<div class="fit"><span class="nic" style="background:${c}">${ic('child')}</span><span><b>${esc(t)}</b><span>${esc(sub)}</span></span></div>`;
 }
 function howHTML(i,rx){
-  const c=col(i.a), dn=doneOf(i), a=agOf(i), g=curAge(), mine=lvOf(g);
+  const c=col(i.a), dn=doneOf(i), a=agOf(i), g=curAge(), mine=lvOf(g), h=heartOf(i,rx);
   const H=(t,b)=>b?`<h3>${t}</h3>${b}`:'';
   const ph=rx.phrase?`<div class="phrase" style="--c:${c}"><small>Say it in Spanish</small><b lang="es">${esc(rx.phrase[1])}</b><span class="pr">${esc(rx.phrase[2])}</span><em>${esc(rx.phrase[0])}</em>${canSpeak?`<button class="chip" data-say="${esc(rx.phrase[1])}">${ic('speak')}Hear it</button>`:''}</div>`:'';
   const meta=[['Group',rx.g],['Get ready',rx.p],['Play for',rx.m]].filter(x=>x[1]).map(([l,v])=>`<span><small>${l}</small>${esc(v)}</span>`).join('');
@@ -808,8 +842,9 @@ function howHTML(i,rx){
   const esl=rx.es.filter(e=>!rx.phrase||e[1]!==rx.phrase[1]);
   const es=esl.length?`<div class="es">${esl.map(e=>canSpeak?`<button data-say="${esc(e[1])}" aria-label="Hear ${esc(e[1])}"><b lang="es">${esc(e[1])}</b><i>${esc(e[2])}</i><small>${esc(e[0])}</small></button>`:`<div><b lang="es">${esc(e[1])}</b><i>${esc(e[2])}</i><small>${esc(e[0])}</small></div>`).join('')}</div><p class="sub" style="margin:8px 0 0">Say the part in capitals a little stronger.${canSpeak?' Tap a word to hear it.':''}</p>`:'';
   const lv=LV.filter(([k,,cap])=>rx.lv[k]&&(k==='pre'||a.min<cap)).map(([k,n])=>`<div${k===mine?' class="me"':''}><b>${n}${k===mine?'<span class="you">Your child</span>':''}</b><p>${esc(rx.lv[k])}</p></div>`).join('');
-  return `${ph}${notes}<div class="meta">${meta}</div>${'wakeLock' in navigator?`<button class="chip wake" id="sh-wake" aria-pressed="${wantWake}">${ic('sun')}Keep the screen on</button>`:''}
+  return `${ph}${notes}${whyHTML(h)}<div class="meta">${meta}</div>${'wakeLock' in navigator?`<button class="chip wake" id="sh-wake" aria-pressed="${wantWake}">${ic('sun')}Keep the screen on</button>`:''}
    ${H('You will need',need)}${H('Before they arrive',prep)}${steps}
+   ${beingHTML(h)}
    ${cards.length?`<h3>The full recipe</h3><div class="list">${cards.map(rowHTML).join('')}</div>`:''}
    ${H('Songs to sing',songs)}${H('Poses to try',poses)}${H('Reading it together',books)}
    ${H('Words to try',say)}${H(rx.phrase?'More Spanish':'Spanish words',es)}
@@ -850,7 +885,10 @@ function ideaText(i){
   const sec=(h,arr,num)=>{if(arr&&arr.length)out.push('',h,...arr.map((x,ix)=>(num?`${ix+1}. `:'- ')+x))};
   if(rx.plan)out.push('','From your plan: '+rx.plan);
   if(rx.phrase)out.push('',`Spanish: ${rx.phrase[1]} (${rx.phrase[2]}), ${rx.phrase[0]}`);
+  const h=heartOf(i,rx);
+  if(h&&h.mean.length){out.push('','Why it matters',...h.mean.map(m=>`${m.n}. ${m.why}`));if(h.lens.length)out.push(`${MFULL[h.mon]} themes: ${h.ov.join(', ')}`,...h.lens.map(l=>`${l.n}. ${l.line}`))}
   sec('You will need',rx.need);sec('Before they arrive',rx.prep);sec('Steps',rx.do,1);
+  if(h)sec('Being with them',[CONSENT,...h.be]);
   rx.songs.forEach(s=>{out.push('',`Song: ${s.n}`);if(s.w)out.push(s.w.replace(/ \/ /g,'\n'));if(s.mv)out.push('Moves: '+s.mv)});
   sec('Poses',rx.poses.map(p=>`${p.n}: ${p.how}`));
   sec('Reading it together',rx.books.map(b=>(b.n?b.n+': ':'')+b.tip));
