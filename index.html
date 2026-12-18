@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ginkgo play sparks</title>
+<meta name="claude:search" content="A seasonal play planner that turns a year of infant and toddler lesson plans into daily activity sparks for the sensory table, art, music, books, outdoor and pretend play. Shuffle today's ideas, open any idea to see the week it came from, and browse every idea by area, material or month. Pastel rainbow tiles under an illustrated ginkgo tree that changes with the seasons. Also an activity idea generator or home play planner.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#22304a,#eef2fb);--soft:light-dark(#56627a,#b9c3da);--card:light-dark(#ffffff,#1e2640);--line:light-dark(#e2e7f1,#323c5c);--tink:#1f2a3a;--gold:#f2b93b;
+--a-sensory:#8ccff2;--a-art:#f7a3c4;--a-table:#c4b0f5;--a-music:#ffb38a;--a-outdoor:#b4dc77;--a-blocks:#ffd86b;--a-books:#93ddb4;--a-pretend:#f7c19b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[data-season=winter]{--bg:light-dark(#f2f5fc,#141a2c);--sky1:light-dark(#d7e3f6,#18213c);--sky2:light-dark(#f7f2fc,#2b2d54);--hill1:light-dark(#c6d4ee,#26335a);--hill2:light-dark(#dfe7f7,#30406a);--ground:light-dark(#fbfdff,#c9d4ea);--acc:#7d8fe0}
+[data-season=spring]{--bg:light-dark(#f5fbee,#121d16);--sky1:light-dark(#dcf2d6,#15281f);--sky2:light-dark(#fff3f1,#26303a);--hill1:light-dark(#bde3a5,#22422c);--hill2:light-dark(#d9efc6,#2c4d36);--ground:light-dark(#a8d98a,#3d6b3b);--acc:#ee7fa6}
+[data-season=summer]{--bg:light-dark(#f0faf5,#0f1d19);--sky1:light-dark(#c6ebf8,#102a36);--sky2:light-dark(#fff6d8,#23343a);--hill1:light-dark(#8fd19e,#1f4a35);--hill2:light-dark(#b8e4c0,#285a40);--ground:light-dark(#7cc576,#2f6a3a);--acc:#2fa36b}
+[data-season=fall]{--bg:light-dark(#fff8ea,#1f170e);--sky1:light-dark(#ffe3ae,#2e2010);--sky2:light-dark(#fff5e9,#3a2a1c);--hill1:light-dark(#f1c784,#5a3d1b);--hill2:light-dark(#f8dcae,#6b4a22);--ground:light-dark(#ecc35e,#8a6420);--acc:#e08a1e}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.chip{border:0;border-radius:999px;padding:8px 14px;min-height:40px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700;font-size:14px}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{position:relative;height:clamp(250px,40vw,330px);background:linear-gradient(var(--sky1),var(--sky2));overflow:hidden}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:18px}
+.htxt{max-width:min(440px,60%);background:color-mix(in srgb,var(--bg) 78%,transparent);border-radius:22px;padding:14px 16px}
+.htxt h1{font-size:clamp(28px,7.2vw,48px)}.htxt p{margin:6px 0 0;font-size:14px;color:var(--soft);font-weight:600}
+.hero.compact{height:170px}.hero.compact #today-date,.hero.compact #hero-week{display:none}
+.htxt .wk{color:var(--ink);font-weight:800}
+.seasons{position:absolute;z-index:2;top:12px;right:max(16px,4vw);display:flex;gap:6px}
+.seasons button{border:0;width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--bg) 70%,transparent);display:grid;place-items:center;font-size:0}
+.seasons button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seasons svg{width:18px;height:18px}
+@keyframes fall{from{transform:translate(0,-20px) rotate(0)}to{transform:translate(-30px,280px) rotate(320deg)}}
+.flake{animation:fall linear infinite}
+</style>
+<header class="hero" id="hero">
+  <svg class="scene" id="scene" viewBox="0 0 720 260" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"></svg>
+  <div class="seasons" id="seasons" role="group" aria-label="Tree season"></div>
+  <div class="wrap">
+    <div class="htxt">
+      <p id="today-date">Today</p>
+      <h1 id="hero-title">Today's sparks</h1>
+      <p id="hero-week">Opening your lesson plans...</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<style>
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0 10px}
+.bar h2{font-size:26px;margin-right:auto}
+.rhythm{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:20px;padding:12px 14px;margin-top:16px;box-shadow:0 1px 0 var(--line)}
+.rhythm .dot{width:44px;height:44px;border-radius:14px;background:var(--a-music);color:var(--tink);display:grid;place-items:center;flex:none}
+.rhythm b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px}.rhythm span{color:var(--soft);font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:760px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{position:relative;background:var(--c);color:var(--tink);border-radius:24px;display:flex;flex-direction:column;min-height:190px}
+.tile.big{grid-column:1/-1;min-height:0}
+.tile .open{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:14px 14px 12px;flex:1;border-radius:24px}
+.tile .open:focus-visible{outline:3px solid var(--tink);outline-offset:-4px}
+.tile .ic{width:42px;height:42px;border-radius:14px;background:#ffffffb3;display:grid;place-items:center}
+.tile .an{font-weight:800;font-size:13px;opacity:.8}
+.tile .tx{font-weight:700;font-size:16px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.tile.big .tx{font-family:Fredoka,sans-serif;font-weight:500;font-size:clamp(20px,3vw,26px);-webkit-line-clamp:4}
+.tile .src{font-size:13px;font-weight:700;opacity:.75;margin-top:auto}
+.tile .shuf{position:absolute;top:10px;right:10px;border:0;width:44px;height:44px;border-radius:50%;background:#ffffffb3;color:var(--tink);display:grid;place-items:center}
+.fill{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.fill span{background:#ffffffa6;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800}
+.fill em{font-style:normal;font-size:13px;font-weight:800;opacity:.7;align-self:center}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-bottom:24px}
+.note{background:var(--card);border-radius:20px;padding:14px 16px;box-shadow:0 1px 0 var(--line)}
+.note summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:center;min-height:44px}.note .nl{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px}
+.note summary::-webkit-details-marker{display:none}
+.note .nic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:var(--tink);flex:none}
+.note p{margin:8px 0 0}.note .peek{color:var(--soft);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:2px 0 0}
+.note[open] .peek{display:none}.note ul{margin:8px 0 0;padding-left:20px}
+.link{border:0;background:none;padding:8px 0;font-weight:800;color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:3px;text-underline-offset:4px;min-height:44px}
+</style>
+<section class="view wrap" id="v-today" aria-labelledby="hero-title">
+  <div class="rhythm" id="rhythm"></div>
+  <div class="bar"><h2>Pick one, follow their lead</h2><button class="chip" id="shuffle-all">Shuffle all</button></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="bar"><h2>Grown-up notes this week</h2></div>
+  <div class="notes" id="week-notes"></div>
+  <button class="link" id="open-this-week">See this whole week from your plans</button>
+</section>
+
+<style>
+.ex-areas{display:flex;gap:8px;overflow-x:auto;padding:18px 0 10px;scrollbar-width:none}
+.ex-areas .chip{flex:none;display:flex;gap:8px;align-items:center}
+.ex-areas .chip[aria-pressed=true]{background:var(--c);color:var(--tink)}
+.search{display:flex;gap:8px;align-items:center;background:var(--card);border-radius:16px;padding:0 14px;box-shadow:inset 0 0 0 1.5px var(--line);margin:6px 0 12px}
+.search input{border:0;background:none;color:inherit;font:inherit;font-size:16px;min-height:48px;flex:1;outline:0}
+.lbl{font-weight:800;font-size:14px;color:var(--soft);margin:12px 0 6px}
+.mats,.mons{display:flex;flex-wrap:wrap;gap:6px}
+.mats .chip[aria-pressed=true]{background:var(--acc);color:#fff}
+.count{font-family:Fredoka,sans-serif;font-size:22px;margin:18px 0 8px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px}
+.row{all:unset;cursor:pointer;display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:18px;padding:12px 14px;box-shadow:0 1px 0 var(--line)}
+.row:focus-visible{outline:3px solid var(--acc)}
+.row .ic{width:40px;height:40px;border-radius:13px;background:var(--c);color:var(--tink);display:grid;place-items:center;flex:none}
+.row b{font-weight:700;display:block}.row small{color:var(--soft);font-weight:700;font-size:13px}
+.empty{background:var(--card);border-radius:20px;padding:22px;text-align:center;color:var(--soft)}
+</style>
+<section class="view wrap" id="v-explore" hidden>
+  <div class="ex-areas" id="ex-areas" role="group" aria-label="Play area"></div>
+  <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="ex-q" type="search" placeholder="Search: ice, ducks, chalk, Spanish..." aria-label="Search ideas"></label>
+  <div class="lbl" id="mat-lbl">What do you have?</div>
+  <div class="mats" id="ex-mats"></div>
+  <div class="lbl">Month in your plans</div>
+  <div class="mons" id="ex-mons"></div>
+  <div class="count" id="ex-count"></div>
+  <div class="list" id="ex-list"></div>
+  <p><button class="link" id="ex-more" hidden>Show more</button></p>
+</section>
+
+<style>
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin-bottom:24px}
+.month{border-radius:24px;padding:16px;color:var(--tink);position:relative;overflow:hidden}
+.month.now{box-shadow:0 0 0 4px var(--ink)}
+.month h3{font-size:26px;display:flex;align-items:center;gap:8px}
+.month .tag{font-family:Nunito,sans-serif;font-size:12px;font-weight:800;background:#ffffffb3;border-radius:999px;padding:2px 9px}
+.month ul{margin:8px 0 10px;padding-left:18px;font-weight:700}
+.month .wks{display:flex;flex-wrap:wrap;gap:6px}.month .wks button{border:0;border-radius:999px;background:#ffffffb8;color:var(--tink);font-weight:800;padding:8px 12px;min-height:40px}
+.month .leafbg{position:absolute;right:-18px;bottom:-22px;width:110px;height:110px;opacity:.35}
+.m-winter{background:#d7e2f7}.m-spring{background:#cdebb3}.m-summer{background:#a9dfb8}.m-fall{background:#f8d58a}
+</style>
+<section class="view wrap" id="v-year" hidden>
+  <p style="margin:18px 0 14px;color:var(--soft)" id="ov-note"></p>
+  <div class="months" id="months"></div>
+</section>
+
+<style>
+.layers{display:grid;gap:10px;margin-bottom:22px}
+.layer{border-radius:24px;padding:16px;color:var(--tink)}
+.layer h3{font-size:22px}.layer .q{font-weight:800;margin:4px 0 10px}
+.letters{display:flex;flex-wrap:wrap;gap:8px}
+.letters details{background:#ffffffb3;border-radius:16px;padding:8px 12px}
+.letters summary{cursor:pointer;list-style:none;font-weight:800;min-height:28px}.letters summary::-webkit-details-marker{display:none}
+.letters summary b{font-family:Fredoka,sans-serif;font-size:22px;margin-right:6px}
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;margin-bottom:24px}
+.skill{background:var(--card);border-radius:22px;padding:16px;box-shadow:0 1px 0 var(--line)}
+.skill h3{font-size:22px}.skill .pw{color:var(--soft);font-weight:700;margin:4px 0 8px}
+.skill dl{margin:0}.skill dt{font-weight:800;font-size:13px;color:var(--soft);margin-top:8px}.skill dd{margin:2px 0 0}
+.say{background:color-mix(in srgb,var(--acc) 16%,var(--card));border-radius:14px;padding:8px 12px;margin-top:6px;font-weight:700;white-space:pre-line}
+</style>
+<section class="view wrap" id="v-calm" hidden>
+  <p style="margin:18px 0 14px;color:var(--soft)">The brain-state and skill notes that sit beside your weekly plans. Safety first, then connection, then learning.</p>
+  <div class="layers" id="layers"></div>
+  <div class="bar"><h2>Seven skills, with words to say</h2></div>
+  <div class="skills" id="skills"></div>
+</section>
+
+<section class="view wrap" id="v-saved" hidden>
+  <div class="list" id="saved-list" style="margin-top:18px"></div>
+</section>
+</main>
+
+<style>
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);box-shadow:0 -1px 0 var(--line);padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px))}
+nav.tabs div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:14px;color:var(--soft);text-decoration:none;font-weight:800;font-size:12px;min-height:52px}
+nav.tabs a[aria-current=page]{color:var(--ink);background:color-mix(in srgb,var(--acc) 20%,transparent)}
+</style>
+<nav class="tabs" aria-label="Sections"><div id="tabs"></div></nav>
+
+<style>
+dialog#sheet{border:0;padding:0;margin:auto auto 0;width:min(760px,100%);max-height:90vh;max-height:90dvh;border-radius:28px 28px 0 0;background:var(--bg);color:var(--ink);overflow:auto}
+@media(min-width:800px){dialog#sheet{margin:auto;border-radius:28px;max-height:86vh}}
+dialog#sheet::backdrop{background:#0d142680}
+.sh-top{position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center;padding:10px 12px;background:var(--bg)}
+.sh-top .sp{flex:1}
+.ib{border:0;width:44px;height:44px;border-radius:50%;background:var(--card);display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--line)}
+.ib[aria-pressed=true]{background:#f7a3c4;color:var(--tink);box-shadow:none}.ib[aria-pressed=true] path{fill:currentColor}
+.sh{padding:0 18px 28px}
+.hero-card{background:var(--c);color:var(--tink);border-radius:24px;padding:18px}
+.hero-card .an{display:flex;gap:10px;align-items:center;font-weight:800;font-size:14px}
+.hero-card .an .ic{width:40px;height:40px;border-radius:13px;background:#ffffffb3;display:grid;place-items:center}
+.hero-card h2{font-size:clamp(24px,5vw,32px);font-weight:500;margin-top:12px;overflow-wrap:anywhere}
+.hero-card .orig{font-size:13px;font-weight:700;opacity:.75;margin-top:8px}
+.sh h3{font-size:20px;margin:22px 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);border-radius:999px;padding:4px 11px;font-size:14px;font-weight:700}
+.where{display:grid;gap:8px}
+.where button{all:unset;cursor:pointer;background:var(--card);border-radius:16px;padding:10px 14px;box-shadow:0 1px 0 var(--line)}
+.where button:focus-visible{outline:3px solid var(--acc)}
+.where b{display:block}.where small{color:var(--soft);font-weight:700}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.days button{all:unset;cursor:pointer;background:var(--card);border-radius:14px;padding:8px;font-size:13px;line-height:1.3;box-shadow:inset 0 0 0 1.5px var(--line);min-height:44px}
+.days button.on{background:var(--c);color:var(--tink);box-shadow:none}
+.days button:focus-visible{outline:3px solid var(--acc)}
+.days b{display:block;font-size:12px;opacity:.7}
+.days span{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:520px){.days{grid-template-columns:minmax(0,1fr)}.days span{-webkit-line-clamp:3}}
+.tip{background:color-mix(in srgb,var(--gold) 22%,var(--card));border-radius:16px;padding:10px 14px;font-weight:600}
+.wgrid{display:grid;gap:14px}
+.warea h3{display:flex;gap:8px;align-items:center;font-size:19px;margin:0 0 8px}
+.warea h3 .ic{width:34px;height:34px;border-radius:11px;background:var(--c);color:var(--tink);display:grid;place-items:center}
+.allwk{all:unset;cursor:pointer;display:block;background:var(--c);color:var(--tink);border-radius:14px;padding:10px 12px;font-weight:700}
+.allwk small{display:block;font-weight:800;opacity:.7}
+.vers{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+</style>
+<dialog id="sheet" aria-label="Details">
+  <div class="sh-top"><button class="ib" id="sh-back" aria-label="Back" hidden><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="sp"></span><span id="sh-actions" style="display:flex;gap:8px"></span><button class="ib" id="sh-close" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="sh" id="sh-body"></div>
+</dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const linkify=s=>esc(s).replace(/https?:\/\/[^\s)<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u.length>42?u.slice(0,40)+'...':u}</a>`);
+const noUrl=s=>s.replace(/https?:\/\/\S+/g,'').replace(/\s+[:\-]\s*$/,'').trim();
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const P={
+ sensory:'<path d="M3 11h18l-2 8H5z"/><path d="M6.5 14.5c1.5 1 3 1 4.5 0s3-1 4.5 0 2.5 1 3 .4"/><path d="M12 2.5c-1.6 2.2-2.2 3.3-2.2 4.3a2.2 2.2 0 0 0 4.4 0c0-1-.6-2.1-2.2-4.3z"/>',
+ art:'<path d="M12 3a9 9 0 1 0 0 18c1.6 0 2.2-1 2.2-2 0-1.3-1.1-1.6-1.1-2.7 0-1 .9-1.5 2-1.5h1.9A4 4 0 0 0 21 10.6C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.4" r="1.2"/>',
+ table:'<path d="M4 8h4.2a2.2 2.2 0 1 1 4.2 0H16v4.2a2.2 2.2 0 1 1 0 4.2V20H4z"/>',
+ music:'<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+ outdoor:'<path d="M12 21v-7"/><path d="M12 14l-3-3M12 16l3-3"/><path d="M12 3C8 3 5.5 6 5.5 9.2c0 3 2.7 5 6.5 5s6.5-2 6.5-5C18.5 6 16 3 12 3z"/>',
+ blocks:'<rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><rect x="8" y="4" width="8" height="8" rx="1.5"/>',
+ books:'<path d="M3 5.5c3-1.2 6-1 9 .8V20c-3-1.8-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1-9 .8V20c3-1.8 6-2 9-.8z"/>',
+ pretend:'<circle cx="12" cy="13.5" r="6.5"/><circle cx="6.2" cy="6.5" r="2.4"/><circle cx="17.8" cy="6.5" r="2.4"/><path d="M10.5 16.3c1 .7 2 .7 3 0"/><circle cx="9.7" cy="12.5" r=".5"/><circle cx="14.3" cy="12.5" r=".5"/>',
+ leaf:'<path d="M12 21v-7.5"/><path d="M12 13.5c-3-.6-7.4-3-8.2-7.3 1.6-2.4 4.6-2.8 6.3-1.6.9.7 1.6 2 1.9 3.6.3-1.6 1-2.9 1.9-3.6 1.7-1.2 4.7-.8 6.3 1.6-.8 4.3-5.2 6.7-8.2 7.3z"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+ cal:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+ heart:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>',
+ calm:'<path d="M4 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 6-2"/><path d="M4 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 6-2"/><circle cx="12" cy="7" r="3.2"/>',
+ shuffle:'<path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/>',
+ hand:'<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4.5a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v8c0 4-2.5 7-6 7-2.7 0-4.2-1.3-5.6-3.5L4 14.3a1.5 1.5 0 0 1 2.5-1.6L8 15"/>',
+ link:'<path d="M9 15a4 4 0 0 1 0-6l2-2a4 4 0 0 1 6 6l-1 1"/><path d="M15 9a4 4 0 0 1 0 6l-2 2a4 4 0 0 1-6-6l1-1"/>',
+ talk:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+ people:'<circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.2-5.5 5-5.5s5 2.2 5 5.5M13.5 19.5c.3-2.6 1.6-4.3 3.4-4.3 2 0 3.6 1.8 3.6 4.8"/>',
+ bowl:'<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M9 7c0-1.5 1-2 1-3.5M13.5 7c0-1.5 1-2 1-3.5"/>',
+ make:'<path d="M14 4l6 6L9 21H3v-6z"/><path d="M12 6l6 6"/>',
+ focus:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/>'
+};
+const ic=(k,cls='i')=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[k]||''}</svg>`;
+
+const AREAS=[
+ {k:'sensory',n:'Sensory table',o:'Sensory Table',dom:['motor','science','cognitive','social/emotional']},
+ {k:'art',n:'Art',o:'Art Easel',dom:['cognitive','motor','language','science']},
+ {k:'table',n:'Table top',o:'Table Top/Provocation',dom:['sensory','fine motor','cognitive','language','math']},
+ {k:'music',n:'Music and movement',o:'Morning Meeting/Music Movement',dom:['community','cognitive','language','literacy','social emotional','math']},
+ {k:'outdoor',n:'Outside',o:'Outdoor Classroom/Gross Motor',dom:['cognitive','language','literacy','social emotional','math','science']},
+ {k:'blocks',n:'Blocks and fine motor',o:'Manipulatives/Blocks',dom:['fine motor','math','cognitive']},
+ {k:'books',n:'Books',o:'Books',dom:['literacy','social emotional','cognitive']},
+ {k:'pretend',n:'Pretend play',o:'Dramatic Play',dom:['cognitive','language','social emotional']}];
+const AR=Object.fromEntries(AREAS.map(a=>[a.k,a]));
+const col=k=>`var(--a-${k})`;
+const MONS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MFULL={Jan:'January',Feb:'February',Mar:'March',Apr:'April',May:'May',Jun:'June',Jul:'July',Aug:'August',Sep:'September',Oct:'October',Nov:'November',Dec:'December'};
+const SCHOOL=['Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug'];
+const DAYN=['Mon','Tue','Wed','Thu','Fri'];
+const SEASON_OF=m=>['Dec','Jan','Feb'].includes(m)?'winter':['Mar','Apr','May'].includes(m)?'spring':['Jun','Jul','Aug'].includes(m)?'summer':'fall';
+const RHYTHM=[['Move your body Monday','Dance to music from many places, hello song to each child'],['Tap on a drum Tuesday','Drums, coffee can pans, loud and soft'],['We are community Wednesday','Wave to each friend, blow kisses, let the bears wave hello'],['Thursday yoga','Tuck like a turtle, find your feet, happy baby pose'],['Spanish Friday, all the feels Friday','Hola, adios, La Araña Pequeñita, if you are happy and you know it']];
+const NOTE={focus:['This week\'s focus','focus','var(--a-table)'],consent:['Consent','hand','var(--a-art)'],erp:['Connection (ERP)','link','var(--a-sensory)'],literacy:['Literacy','talk','var(--a-books)'],belong:['Belonging (DEIB)','people','var(--a-blocks)'],food:['Rainbow in my tummy','bowl','var(--a-outdoor)'],todo:['Make it','make','var(--a-pretend)']};
+const MAT=[['water',/\bwater\b/,1],['sand',/\bsand\b/,1],['ice',/\bice\b|frozen|freez/,1],['oobleck',/oobleck|corn ?starch/,1],['shredded paper',/shred/,1],['tissue paper',/tissue/,1],['contact paper',/contact paper/,0],['paper',/\bpaper\b/,1],['fabric',/fabric|cloth|felt/,1],['scarves',/scar(f|ves)/,0],['mud and dirt',/\bmud\b|dirt|soil/,1],['coconut fiber',/coconut/,1],['play-doh and clay',/play-?doh|dough|clay/,1],['bubbles and soap',/bubble|soap/,1],['leaves',/\blea(f|ves)\b/,1],['flowers and herbs',/flower|herb|lavender|petal|orange peel/,1],['snow',/\bsnow/,1],['rice, beans, seeds',/\brice\b|\bbeans?\b|pasta|\boats\b|seed/,1],['shaving cream',/shaving/,1],['color in water',/colou?r(ed)? water|food colou?r|add (a )?(little )?colou?r/,0],['lights',/light|flashlight|lamp|glow/,0],['animals',/animal|sheep|dinosaur|\bcows?\b|horse/,0],['ducks and frogs',/duck|frog/,0],['baby dolls',/\bbab(y|ies)\b|doll/,0],['bears',/\bbears?\b/,0],['cars and trains',/\bcars?\b|truck|train|vehicle/,0],['boats',/boat/,0],['cups and bowls',/\bcups?\b|container|bowl|bucket|\bjars?\b/,0],['scoops and spoons',/scoop|spoon|shovel|ladle/,0],['muffin tins',/muffin/,0],['magnatiles',/magnatile|magna-?tile/,0],['blocks',/block/,0],['balls',/\bballs?\b/,0],['tongs and droppers',/tong|dropper|pipette/,0],['sponges',/sponge/,0],['tubes and funnels',/funnel|tube|pipe|pvc/,0],['nets',/\bnets?\b/,0],['paint',/paint/,0],['crayons and chalk',/crayon|chalk|marker/,0],['photos of us',/photo|pictures? of|faces/,0],['mirrors',/mirror/,0],['boxes',/\bbox/,0],['cardboard',/cardboard/,0],['pom poms and cotton',/pom|cotton/,0],['rocks and sticks',/\brocks?\b|stone|stick|pine ?cone|acorn/,0],['shakers and drums',/shaker|drum|instrument|bells?\b/,0],['hats',/\bhats?\b/,0],['puppets',/puppet/,0],['tunnels',/tunnel/,0],['brushes',/brush/,0],['Spanish',/spanish|hola|adios|español/,0]];
+
+let D,W={},IDS={},TODAY={},S={view:'today',ex:{a:'sensory',mats:[],mon:'',q:''},shuf:{},season:null,lim:60};
+let saved=new Set(store.get('gk-saved',[]));
+const skey=i=>i.a+'|'+i.t;
+
+/* ---------- tree ---------- */
+const BR=['M248 135 C230 118 214 108 194 100','M250 125 C262 105 278 92 298 86','M249 122 C247 100 246 82 244 58','M246 152 C228 144 208 141 186 133','M252 146 C270 137 292 134 314 122','M244 64 C236 52 228 46 216 40','M245 72 C254 58 263 51 274 44','M194 100 C184 92 176 89 164 86','M298 86 C310 80 320 74 330 64','M186 133 C176 130 168 128 158 126','M314 122 C324 116 332 112 342 108'];
+const TIPS=[[194,100],[298,86],[244,58],[186,133],[314,122],[216,40],[274,44],[164,86],[330,64],[158,126],[342,108],[230,112],[270,100],[246,90],[212,138],[290,138]];
+function rnd(seed){let s=seed%2147483647;if(s<=0)s+=2147483646;return()=>(s=s*16807%2147483647)/2147483647}
+function drawTree(season){
+  const r=rnd(season.length*977+31), lf=[], extra=[], fall=[];
+  const pal={winter:['#f2c14e','#e6a93a','#d99b48'],spring:['#a6d96a','#c6e88e','#8cc84b','#b8e27c'],summer:['#4caf50','#3d9a48','#66bb6a','#2f8a43'],fall:['#f6c23e','#f2a900','#ffd65a','#f7b733']}[season];
+  const n={winter:9,spring:130,summer:240,fall:210}[season], sz={winter:1.1,spring:.75,summer:1,fall:.95}[season];
+  for(let i=0;i<n;i++){
+    let x,y;
+    if(season==='winter'){const t=TIPS[i%TIPS.length];x=t[0]+(r()-.5)*14;y=t[1]+4+r()*8}
+    else{const t=TIPS[Math.floor(r()*TIPS.length)];const a=r()*6.28,d=Math.sqrt(r())*34;x=t[0]+Math.cos(a)*d;y=t[1]+Math.sin(a)*d*.8}
+    const c=pal[Math.floor(r()*pal.length)], rot=season==='winter'?150+r()*60:(r()-.5)*110, s=sz*(.7+r()*.5);
+    lf.push(`<use href="#gl" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(0)}) scale(${s.toFixed(2)})" fill="${c}"/>`);
+  }
+  if(season==='fall'||season==='winter'){
+    const cnt=season==='fall'?46:14;
+    for(let i=0;i<cnt;i++){const x=160+r()*190,y=214+r()*12;extra.push(`<use href="#gl" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(r()*360).toFixed(0)}) scale(${(.6+r()*.4).toFixed(2)})" fill="${pal[Math.floor(r()*pal.length)]}" opacity="${season==='winter'?.55:.95}"/>`)}
+  }
+  if(season==='spring'||season==='summer'){
+    for(let i=0;i<26;i++){const x=r()*720,y=226+r()*30;const c=season==='spring'?['#f7a3c4','#fff3a8','#ffffff','#c4b0f5'][i%4]:['#fff3a8','#ffffff','#ffb38a'][i%3];extra.push(`<circle cx="${(x-310).toFixed(0)}" cy="${(y-12).toFixed(0)}" r="${(2+r()*2).toFixed(1)}" fill="${c}"/>`)}
+  }
+  const snowCaps=season==='winter'?BR.map(d=>`<path d="${d}" stroke="#ffffff" stroke-width="3.2" stroke-dasharray="24 6" transform="translate(0 -2.6)"/>`).join(''):'';
+  if(season==='winter'||season==='fall'){
+    const cnt=season==='winter'?28:9;
+    for(let i=0;i<cnt;i++){const x=(r()*740).toFixed(0),d=(6+r()*8).toFixed(1),dl=(-r()*12).toFixed(1);
+      fall.push(season==='winter'?`<circle class="flake" cx="${x}" cy="0" r="${(1.4+r()*2).toFixed(1)}" fill="#ffffff" opacity=".9" style="animation-duration:${d}s;animation-delay:${dl}s"/>`
+        :`<g class="flake" style="animation-duration:${d}s;animation-delay:${dl}s"><use href="#gl" transform="translate(${x} 0) scale(.8)" fill="${pal[i%pal.length]}"/></g>`)}
+  }
+  const sun=season==='summer'?'<circle cx="690" cy="34" r="30" fill="#ffe27a"/>':season==='spring'?'<circle cx="696" cy="30" r="24" fill="#fff2b8"/>':'';
+  $('#scene').innerHTML=`<defs><path id="gl" d="M0 0V-6C-3-7-9-10-10-15Q-7-19.5-3.2-18.4-1-17.4 0-12.5Q1-17.4 3.2-18.4 7-19.5 10-15C9-10 3-7 0-6Z"/>
+   <linearGradient id="tk" x1="0" x2="1"><stop offset="0" stop-color="#7a5a43"/><stop offset=".55" stop-color="#9b7556"/><stop offset="1" stop-color="#5e4433"/></linearGradient></defs>
+   ${sun}
+   <path d="M0 196 C120 160 220 170 330 186 C450 204 560 150 720 168 V260 H0Z" fill="var(--hill2)"/>
+   <path d="M0 214 C140 192 260 200 380 210 C500 220 600 196 720 204 V260 H0Z" fill="var(--hill1)"/>
+   <path d="M0 230 C200 220 420 222 720 226 V260 H0Z" fill="var(--ground)"/>
+   <g transform="translate(372 6)">
+     <ellipse cx="250" cy="222" rx="70" ry="7" fill="#00000018"/>
+     ${season!=='winter'&&season!=='spring'?extra.join(''):''}
+     <path d="M234 224 C240 190 243 160 245 120 L255 120 C257 160 261 190 268 224 Z" fill="url(#tk)"/>
+     <g fill="none" stroke="#7a5a43" stroke-linecap="round">${BR.map((d,i)=>`<path d="${d}" stroke-width="${i<5?6:i<9?3.6:2.6}"/>`).join('')}</g>
+     ${snowCaps}
+     ${lf.join('')}
+     ${season==='winter'||season==='spring'?extra.join(''):''}
+   </g>
+   ${season==='winter'?'<path d="M0 232 C200 224 420 226 720 229" stroke="#ffffff" stroke-width="6" fill="none"/>':''}
+   <g>${fall.join('')}</g>`;
+}
+function setSeason(s){
+  document.documentElement.dataset.season=s; drawTree(s);
+  [...$('#seasons').children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===s)));
+}
+
+/* ---------- data helpers ---------- */
+function mats(t){const l=t.toLowerCase();let r=MAT.filter(m=>m[1].test(l)).map(m=>m[0]);if(r.some(m=>/ paper/.test(m)))r=r.filter(m=>m!=='paper');if(r.includes('scarves'))r=r.filter(m=>m!=='fabric'||/fabric|cloth|felt/.test(l));return r}
+function seedOf(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function order(list,seed){return list.map(i=>[seedOf(seed+'|'+i.id),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
+function wkLabel(w){return w.wk===0?`${MFULL[w.mon]}, first week`:`${MFULL[w.mon]}, week ${w.wk}`}
+
+function buildToday(){
+  const now=new Date(), mon=MONS[now.getMonth()], dow=now.getDay(), wd=dow>=1&&dow<=5?dow-1:-1;
+  const mweeks=D.weeks.filter(w=>w.mon===mon);
+  const nums=[...new Set(mweeks.map(w=>w.wk))].sort((a,b)=>a-b);
+  const want=Math.ceil(now.getDate()/7);
+  let wk=nums.filter(n=>n>0&&n<=want).pop(); if(wk===undefined)wk=nums[0];
+  const tw=mweeks.filter(w=>w.wk===wk), twIds=new Set(tw.map(w=>w.id)), mIds=new Set(mweeks.map(w=>w.id));
+  const dateKey=`${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()}`;
+  const pools={};
+  for(const a of AREAS){
+    const all=D.ideas.filter(i=>i.a===a.k);
+    const dayM=all.filter(i=>i.w.some(id=>twIds.has(id))&&(wd<0||i.d.includes('all')||i.d.includes(wd)));
+    const wkM=all.filter(i=>i.w.some(id=>twIds.has(id))&&!dayM.includes(i));
+    const mM=all.filter(i=>i.w.some(id=>mIds.has(id))&&!dayM.includes(i)&&!wkM.includes(i));
+    const rest=all.filter(i=>!dayM.includes(i)&&!wkM.includes(i)&&!mM.includes(i));
+    const lab=(list,txt)=>order(list,dateKey+a.k).map(i=>({i,why:txt}));
+    pools[a.k]=[...lab(dayM,wd>=0?`This ${['Monday','Tuesday','Wednesday','Thursday','Friday'][wd]} in your plans`:'This week in your plans'),...lab(wkM,'This week in your plans'),...lab(mM,`${MFULL[mon]} in your plans`),...lab(rest,'From another season')];
+  }
+  TODAY={now,mon,wd,wk,tw,pools};
+}
+
+/* ---------- today view ---------- */
+function renderHeroText(){
+  const {now,mon,tw}=TODAY;
+  $('#today-date').textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  const theme=(tw[0]&&tw[0].theme)||'';
+  const ov=(D.overview[mon]&&D.overview[mon].themes)||[];
+  $('#hero-week').innerHTML=`<span class="wk">${esc(MFULL[mon])} themes:</span> ${esc(ov.join(' · ')||theme)}`;
+}
+function renderRhythm(){
+  const wd=TODAY.wd, r=wd>=0?RHYTHM[wd]:['Weekend: any rhythm you like','Monday moves, Tuesday drums, Wednesday community, Thursday yoga, Friday Spanish'];
+  $('#rhythm').innerHTML=`<div class="dot">${ic('music')}</div><div><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`;
+}
+function pick(a){const p=TODAY.pools[a];return p[(S.shuf[a]||0)%p.length]}
+function tileHTML(a){
+  const A=AR[a], p=pick(a); if(!p)return '';
+  const i=p.i, big=a==='sensory';
+  let fill='';
+  if(big){const ms=mats(i.t), base=ms.filter(m=>MAT.find(x=>x[0]===m)[2]), add=ms.filter(m=>!MAT.find(x=>x[0]===m)[2]);
+    if(ms.length)fill=`<span class="fill">${base.length?`<em>Fill:</em>${base.map(m=>`<span>${esc(m)}</span>`).join('')}`:''}${add.length?`<em>Add:</em>${add.map(m=>`<span>${esc(m)}</span>`).join('')}`:''}</span>`}
+  return `<article class="tile${big?' big':''}" style="--c:${col(a)}"><button class="open" data-open="${i.id}"><span class="ic">${ic(a)}</span><span class="an">${esc(A.n)}</span><span class="tx">${esc(noUrl(i.t))}</span>${fill}<span class="src">${esc(p.why)}</span></button><button class="shuf" data-shuf="${a}" aria-label="Another ${esc(A.n.toLowerCase())} idea">${ic('shuffle')}</button></article>`;
+}
+function renderTiles(){$('#tiles').innerHTML=AREAS.map(a=>tileHTML(a.k)).join('')}
+function mergedNotes(weeks){
+  const out={};
+  for(const w of weeks)for(const [k,v] of Object.entries(w.notes||{})){
+    if(k==='todo'){out.todo=[...new Set([...(out.todo||[]),...v])]}
+    else if(!out[k])out[k]=v; else if(!out[k].includes(v))out[k]+=' '+v;
+  }
+  return out;
+}
+function notesHTML(n,open){
+  return Object.keys(NOTE).filter(k=>n[k]&&n[k].length).map(k=>{const [lab,icon,c]=NOTE[k];const body=k==='todo'?`<ul>${n[k].map(x=>`<li>${linkify(x)}</li>`).join('')}</ul>`:`<p>${linkify(n[k])}</p>`;
+    const peek=k==='todo'?n[k].join(' / '):n[k];
+    return `<details class="note"${open?' open':''}><summary><span class="nic" style="background:${c}">${ic(icon)}</span><span><span class="nl">${esc(lab)}</span><span class="peek">${esc(noUrl(peek))}</span></span></summary>${body}</details>`}).join('');
+}
+function renderToday(){
+  renderHeroText(); renderRhythm(); renderTiles();
+  const n=mergedNotes(TODAY.tw);
+  $('#week-notes').innerHTML=notesHTML(n,false)||'<div class="empty">No notes on this week\'s sheet.</div>';
+  $('#open-this-week').textContent=`See ${wkLabel(TODAY.tw[0]||{mon:TODAY.mon,wk:1})} from your plans`;
+}
+
+/* ---------- explore ---------- */
+function exFiltered(){
+  const e=S.ex, q=e.q.trim().toLowerCase();
+  return D.ideas.filter(i=>(!e.a||i.a===e.a)&&(!e.mon||i.m.includes(e.mon))&&e.mats.every(m=>i.mt.includes(m))&&(!q||i.lc.includes(q)));
+}
+function renderExplore(){
+  const e=S.ex;
+  $('#ex-areas').innerHTML=[{k:'',n:'All areas'},...AREAS].map(a=>`<button class="chip" data-exa="${a.k}" aria-pressed="${e.a===a.k}" style="--c:${a.k?col(a.k):'var(--acc)'}">${a.k?ic(a.k):''}${esc(a.n)}</button>`).join('');
+  const pool=D.ideas.filter(i=>!e.a||i.a===e.a), cnt={};
+  pool.forEach(i=>i.mt.forEach(m=>cnt[m]=(cnt[m]||0)+1));
+  const top=Object.entries(cnt).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,22).map(x=>x[0]);
+  e.mats.forEach(m=>{if(!top.includes(m))top.unshift(m)});
+  $('#mat-lbl').textContent=e.a==='sensory'?'What do you have to put in it?':'What do you have?';
+  $('#ex-mats').innerHTML=top.map(m=>`<button class="chip" data-mat="${esc(m)}" aria-pressed="${e.mats.includes(m)}">${esc(m)}<span style="opacity:.6;font-weight:600"> ${cnt[m]||0}</span></button>`).join('');
+  $('#ex-mons').innerHTML=[['','Any month'],...SCHOOL.map(m=>[m,m])].map(([m,l])=>`<button class="chip" data-mon="${m}" aria-pressed="${e.mon===m}">${l}</button>`).join('');
+  if($('#ex-q').value!==e.q)$('#ex-q').value=e.q;
+  renderExList();
+}
+function rowHTML(i){
+  const ms=SCHOOL.filter(m=>i.m.includes(m));
+  return `<button class="row" data-open="${i.id}" style="--c:${col(i.a)}"><span class="ic">${ic(i.a)}</span><span><b>${esc(noUrl(i.t))}</b><small>${esc(AR[i.a].n)} · ${esc(ms.join(', '))}${saved.has(skey(i))?' · saved':''}</small></span></button>`;
+}
+function renderExList(){
+  const list=exFiltered();
+  const a=S.ex.a?AR[S.ex.a].n.toLowerCase():'play';
+  $('#ex-count').textContent=`${list.length} ${a} idea${list.length===1?'':'s'}`;
+  $('#ex-list').innerHTML=list.length?list.slice(0,S.lim).map(rowHTML).join(''):'<div class="empty">Nothing matches all of those. Try taking one chip away.</div>';
+  const more=$('#ex-more'); more.hidden=list.length<=S.lim; more.textContent=`Show more (${list.length-S.lim} left)`;
+}
+
+/* ---------- year ---------- */
+function renderYear(){
+  $('#ov-note').textContent=(D.ovnote||[]).join(' ');
+  const cur=TODAY.mon;
+  $('#months').innerHTML=SCHOOL.map(m=>{
+    const ov=D.overview[m]||{themes:[],note:''}, ws=[...new Set(D.weeks.filter(w=>w.mon===m).map(w=>w.wk))].sort((a,b)=>a-b);
+    return `<article class="month m-${SEASON_OF(m)}${m===cur?' now':''}"><svg class="leafbg" viewBox="0 0 24 24" fill="#ffffff">${P.leaf.replace(/<path d="M12 21v-7.5"\/>/,'')}</svg>
+      <h3>${esc(MFULL[m])}${m===cur?'<span class="tag">now</span>':''}${ov.note?`<span class="tag">${esc(ov.note)}</span>`:''}</h3>
+      <ul>${ov.themes.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+      <div class="wks">${ws.map(n=>`<button data-week="${m}|${n}">${n===0?'First week':'Week '+n}</button>`).join('')}</div></article>`}).join('');
+}
+
+/* ---------- calm ---------- */
+function renderCalm(){
+  const bb=D.brain.find(b=>b.title.startsWith('Building'));
+  const desc=bb?bb.items.map(x=>x.text):[];
+  const cols=['var(--a-sensory)','var(--a-art)','var(--a-outdoor)'];
+  const states=D.brain.filter(b=>!b.title.startsWith('Building'));
+  $('#layers').innerHTML=states.map((s,ix)=>`<div class="layer" style="background:${cols[ix%3]}"><h3>${esc(s.title)} <span style="font-size:15px;opacity:.75">${esc(s.items.map(x=>x.letter).join(''))}</span></h3><div class="q">${esc(desc[ix]||'')}</div><div class="letters">${s.items.map(x=>`<details><summary><b>${esc(x.letter)}</b>${esc(x.text.split('(')[0])}</summary>${x.text.includes('(')?`<div>${esc('('+x.text.split('(').slice(1).join('('))}</div>`:''}</details>`).join('')}</div></div>`).join('')+(desc[3]?`<div class="tip">${esc(desc[3])}</div>`:'');
+  $('#skills').innerHTML=D.toolbox.map(t=>`<article class="skill"><h3>${esc(t.skill)}</h3><div class="pw">${esc(t.why)}</div><dl>
+    <dt>Power</dt><dd><b>${esc(t.power)}</b>${t.powerLine?': '+esc(t.powerLine):''}</dd>
+    <dt>Brain smart</dt><dd>${esc(t.brain)}</dd>
+    <dt>Try</dt><dd>${esc(t.try)}</dd>
+    <dt>Words to say</dt><dd>${t.say.map(s=>`<div class="say">${esc(s)}</div>`).join('')}</dd></dl></article>`).join('');
+}
+
+/* ---------- saved ---------- */
+function renderSaved(){
+  const list=D.ideas.filter(i=>saved.has(skey(i)));
+  $('#saved-list').innerHTML=list.length?list.map(rowHTML).join(''):`<div class="empty">${ic('heart')}<p>Tap the heart on any idea to keep it here.</p></div>`;
+}
+
+/* ---------- sheet ---------- */
+const sheet=$('#sheet'); let stack=[];
+function openSheet(kind,arg,push){
+  if(push!==false&&sheet.open)stack.push(cur); else if(!sheet.open)stack=[];
+  cur={kind,arg};
+  $('#sh-back').hidden=!stack.length;
+  if(kind==='idea')ideaSheet(arg); else weekSheet(arg);
+  if(!sheet.open)sheet.showModal();
+  sheet.scrollTop=0;
+}
+let cur=null;
+function ideaSheet(id){
+  const i=D.ideas[id], A=AR[i.a], k=skey(i), on=saved.has(k);
+  $('#sh-actions').innerHTML=`<button class="ib" id="sh-save" aria-pressed="${on}" aria-label="${on?'Remove from saved':'Save this idea'}">${ic('heart')}</button>`;
+  const ms=i.mt, base=ms.filter(m=>MAT.find(x=>x[0]===m)[2]), add=ms.filter(m=>!MAT.find(x=>x[0]===m)[2]);
+  const ws=i.w.map(id=>W[id]).sort((a,b)=>SCHOOL.indexOf(a.mon)-SCHOOL.indexOf(b.mon)||a.wk-b.wk);
+  const days=i.d.map(d=>d==='all'?'all week':DAYN[d]);
+  const first=ws[0], cells=first&&first.areas[i.a];
+  let week='';
+  if(cells&&cells.days){week=`<h3>How that week unfolded</h3><div class="days" style="--c:${col(i.a)}">${cells.days.map((cid,d)=>cid==null?`<button disabled style="opacity:.5"><b>${DAYN[d]}</b><span>Nothing planned</span></button>`:`<button class="${cid===i.id?'on':''}" data-open="${cid}"><b>${DAYN[d]}</b><span>${esc(noUrl(D.ideas[cid].t))}</span></button>`).join('')}</div>`}
+  const tips=[...new Set(ws.flatMap(w=>(w.tips&&w.tips[i.a])||[]))];
+  const like=D.ideas.filter(j=>j.a===i.a&&j.id!==i.id).map(j=>[j,j.mt.filter(m=>ms.includes(m)).length]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||seedOf(String(a[0].id))-seedOf(String(b[0].id))).slice(0,6).map(x=>x[0]);
+  const tags=[...new Set([...(i.g||[]),...A.dom])];
+  $('#sh-body').innerHTML=`<div class="hero-card" style="--c:${col(i.a)}"><div class="an"><span class="ic">${ic(i.a)}</span>${esc(A.n)}</div><h2>${linkify(i.t)}</h2><div class="orig">In your plans as ${esc(A.o)} · ${esc(days.join(', '))}</div></div>
+   ${ms.length?`<h3>${i.a==='sensory'?'Fill the table with':'You will need'}</h3><div class="tags">${(i.a==='sensory'?[...base,...add]:ms).map(m=>`<span>${esc(m)}</span>`).join('')}</div>`:''}
+   <h3>What it builds</h3><div class="tags">${tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+   ${tips.length?`<h3>Your side notes</h3>${tips.map(t=>`<div class="tip">${linkify(t)}</div>`).join('')}`:''}
+   ${week}
+   <h3>Where it lives in your plans</h3><div class="where">${ws.map(w=>`<button data-weekid="${w.id}"><b>${esc(wkLabel(w))}</b><small>${esc(w.theme)}</small></button>`).join('')}</div>
+   ${like.length?`<h3>More like this</h3><div class="list">${like.map(rowHTML).join('')}</div>`:''}`;
+}
+function weekSheet(arg){
+  let vers,w;
+  if(typeof arg==='string'&&arg.includes('|')){const [m,n]=arg.split('|');vers=D.weeks.filter(x=>x.mon===m&&x.wk===+n);w=vers[0]}
+  else{w=W[arg];vers=D.weeks.filter(x=>x.mon===w.mon&&x.wk===w.wk)}
+  $('#sh-actions').innerHTML='';
+  const vchips=vers.length>1?`<div class="vers" role="group" aria-label="Plan version">${vers.map((v,ix)=>`<button class="chip" data-weekid="${v.id}" aria-pressed="${v.id===w.id}">Version ${ix+1}</button>`).join('')}</div>`:'';
+  const areas=AREAS.filter(a=>w.areas[a.k]).map(a=>{const c=w.areas[a.k];
+    const inner=c.all!=null&&c.all!==undefined?`<button class="allwk" data-open="${c.all}"><small>All week</small>${esc(noUrl(D.ideas[c.all].t))}</button>`
+      :c.days?`<div class="days">${c.days.map((cid,d)=>cid==null?`<button disabled style="opacity:.45"><b>${DAYN[d]}</b><span>Nothing planned</span></button>`:`<button class="on" data-open="${cid}"><b>${DAYN[d]}</b><span>${esc(noUrl(D.ideas[cid].t))}</span></button>`).join('')}</div>`:'';
+    return `<div class="warea" style="--c:${col(a.k)}"><h3><span class="ic">${ic(a.k)}</span>${esc(a.n)}</h3>${inner}</div>`}).join('');
+  $('#sh-body').innerHTML=`<div class="hero-card" style="--c:var(--a-${SEASON_OF(w.mon)==='winter'?'sensory':SEASON_OF(w.mon)==='spring'?'outdoor':SEASON_OF(w.mon)==='summer'?'books':'blocks'})"><div class="an"><span class="ic">${ic('cal')}</span>${esc(wkLabel(w))}</div><h2>${esc(w.theme||'Week plan')}</h2>${vers.length>1?`<div class="orig">${vers.length} versions of this week in your plans</div>`:''}</div>
+   ${vchips}<div class="wgrid" style="margin-top:14px">${areas}</div>
+   <h3>Notes on this sheet</h3><div class="notes">${notesHTML(w.notes||{},true)||'<div class="empty">No notes on this sheet.</div>'}</div>`;
+}
+$('#sh-close').onclick=()=>sheet.close();
+$('#sh-back').onclick=()=>{const p=stack.pop();if(p)openSheet(p.kind,p.arg,false);$('#sh-back').hidden=!stack.length};
+sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close()});
+sheet.addEventListener('close',()=>{stack=[];if(S.view==='saved')renderSaved();if(S.view==='explore')renderExList()});
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-open],[data-shuf],[data-exa],[data-mat],[data-mon],[data-week],[data-weekid],#sh-save,#shuffle-all,#ex-more,#open-this-week,[data-season-btn]');
+  if(!t)return;
+  if(t.dataset.open!==undefined){openSheet('idea',+t.dataset.open);return}
+  if(t.dataset.shuf){S.shuf[t.dataset.shuf]=(S.shuf[t.dataset.shuf]||0)+1;renderTiles();snap();
+    const b=document.querySelector(`[data-shuf="${t.dataset.shuf}"]`);if(b)b.focus();return}
+  if(t.id==='shuffle-all'){AREAS.forEach(a=>S.shuf[a.k]=(S.shuf[a.k]||0)+1);renderTiles();snap();return}
+  if(t.dataset.exa!==undefined){S.ex.a=t.dataset.exa;S.ex.mats=[];S.lim=60;renderExplore();snap();return}
+  if(t.dataset.mat){const m=t.dataset.mat,ms=S.ex.mats;S.ex.mats=ms.includes(m)?ms.filter(x=>x!==m):[...ms,m];S.lim=60;renderExplore();snap();return}
+  if(t.dataset.mon!==undefined){S.ex.mon=t.dataset.mon;S.lim=60;renderExplore();snap();return}
+  if(t.id==='ex-more'){S.lim+=60;renderExList();return}
+  if(t.dataset.week){openSheet('week',t.dataset.week);return}
+  if(t.dataset.weekid){if(cur&&cur.kind==='week'&&t.closest('.vers')){openSheet('week',t.dataset.weekid,false)}else openSheet('week',t.dataset.weekid);return}
+  if(t.id==='open-this-week'){if(TODAY.tw[0])openSheet('week',TODAY.tw[0].id);return}
+  if(t.id==='sh-save'){const i=D.ideas[cur.arg],k=skey(i);saved.has(k)?saved.delete(k):saved.add(k);store.set('gk-saved',[...saved]);
+    t.setAttribute('aria-pressed',String(saved.has(k)));t.setAttribute('aria-label',saved.has(k)?'Remove from saved':'Save this idea');return}
+  if(t.dataset.seasonBtn){S.season=t.dataset.seasonBtn===SEASON_OF(TODAY.mon)?null:t.dataset.seasonBtn;store.set('gk-season',S.season);setSeason(t.dataset.seasonBtn);snap();return}
+});
+let qt;$('#ex-q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{S.ex.q=e.target.value;S.lim=60;renderExList();snap()},150)});
+
+/* ---------- routing ---------- */
+const VIEWS=[['today','Today','leaf'],['explore','Explore','search'],['year','Year','cal'],['calm','Calm','calm'],['saved','Saved','heart']];
+$('#tabs').innerHTML=VIEWS.map(([k,l,i])=>`<a href="#${k}" data-v="${k}">${ic(i)}${l}</a>`).join('');
+function route(){
+  const h=location.hash.slice(1), v=VIEWS.some(x=>x[0]===h)?h:'today';
+  S.view=v;
+  VIEWS.forEach(([k])=>{$('#v-'+k).hidden=k!==v});
+  document.querySelectorAll('#tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $('#hero-title').textContent={today:'Today\'s sparks',explore:'Every idea',year:'Your year of themes',calm:'Calm and connect',saved:'Saved sparks'}[v];
+  $('#hero').classList.toggle('compact',v!=='today');
+  if(D){if(v==='explore')renderExplore();if(v==='year')renderYear();if(v==='calm')renderCalm();if(v==='saved')renderSaved()}
+}
+addEventListener('hashchange',()=>{if(sheet.open)sheet.close();route();scrollTo(0,0)});
+
+/* ---------- export + hot ---------- */
+addEventListener('claude:export',e=>{if(!D)return;e.detail.setRows('#ex-list',exFiltered().map(i=>({Area:AR[i.a].n,Idea:i.t,Months:SCHOOL.filter(m=>i.m.includes(m)).join(', '),Days:i.d.map(d=>d==='all'?'All week':DAYN[d]).join(', '),Saved:saved.has(skey(i))?'yes':''})))});
+function snap(){}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({ex:S.ex,shuf:S.shuf}));
+
+/* ---------- boot ---------- */
+const seasonNames=[['winter','Winter','<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/>'],['spring','Spring',P.leaf],['summer','Summer','<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>'],['fall','Fall',P.leaf]];
+$('#seasons').innerHTML=seasonNames.map(([k,l,p])=>`<button data-season-btn="${k}" data-s="${k}" aria-label="${l} tree" title="${l}"><svg class="i" viewBox="0 0 24 24" ${k==='fall'?'style="color:#d98a12"':''}>${p}</svg></button>`).join('');
+const nowMon=MONS[new Date().getMonth()];
+S.season=store.get('gk-season',null);
+setSeason(S.season||SEASON_OF(nowMon));
+route();
+async function load(){
+  const res=await fetch('data.json'); let txt='';
+  if(res.body&&res.body.getReader){const rd=res.body.getReader(),dec=new TextDecoder();let got=0;
+    for(;;){const {done,value}=await rd.read();if(done)break;got+=value.length;txt+=dec.decode(value,{stream:true});$('#hero-week').textContent=`Opening your lesson plans... ${Math.round(got/1024)} KB`}
+    txt+=dec.decode();}
+  else txt=await res.text();
+  return JSON.parse(txt);
+}
+function start(prev){
+  load().then(j=>{
+    D=j; D.weeks.forEach(w=>W[w.id]=w);
+    D.ideas.forEach(i=>{i.m=[...new Set(i.w.map(id=>W[id].mon))];i.mt=mats(i.t);i.lc=i.t.toLowerCase()});
+    if(prev&&prev.ex)S.ex=Object.assign(S.ex,prev.ex); if(prev&&prev.shuf)S.shuf=prev.shuf;
+    buildToday(); renderToday(); route();
+  }).catch(err=>{$('#hero-week').textContent='Could not open the lesson plans. Try reloading.';console.error(err)});
+}
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
+}
+</script>
+</body>
+</html>
