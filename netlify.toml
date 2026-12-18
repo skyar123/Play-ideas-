@@ -1,0 +1,10 @@
+# Static site: no build step. Netlify serves index.html and data.json from the repo root.
+[build]
+  publish = "."
+  command = ""
+
+# Let phones re-check the lesson plans and page on each visit so updates show up right away.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
