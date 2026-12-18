@@ -90,7 +90,16 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .bar{display:flex;gap:10px;align-items:center;margin:22px 0 10px}
 .bar h2{font-size:clamp(21px,5.6vw,26px);margin-right:auto}
 .bar .chip{flex:none}
-@media(max-width:479px){#shuffle-all{width:44px;padding:0;justify-content:center}#shuffle-all span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:479px){#shuffle-all,#rx-shuf{width:44px;padding:0;justify-content:center}#shuffle-all span,#rx-shuf span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.rcards{gap:10px;padding-bottom:8px;scroll-snap-type:x proximity}
+.rcard{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:min(232px,66vw);min-height:176px;background:var(--c);color:var(--tink);border-radius:22px;padding:12px 13px 14px;display:flex;flex-direction:column;gap:6px;scroll-snap-align:start;transition:transform .12s}
+.rcard:active{transform:scale(.97)}.rcard:focus-visible{outline:3px solid var(--tink);outline-offset:-4px}
+.rcard .ic{width:42px;height:42px;border-radius:14px;background:#ffffffb3;display:grid;place-items:center}
+.rcard .an{font-weight:800;font-size:13px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rcard b{font:500 19px/1.25 Fredoka,Nunito,sans-serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.rcard small{margin-top:auto;padding-top:4px;font-size:13px;font-weight:800;opacity:.75}
+.rcard.pop b,.rcard.pop small{animation:pop .34s ease-out}
+#rx-all{display:block;margin:2px 0 4px}
 .sub{margin:-4px 0 12px;color:var(--soft);font-weight:600;font-size:15px}
 .rhythm{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:20px;padding:12px 14px;margin-top:10px;box-shadow:0 1px 0 var(--line)}
 .rhythm .dot{width:44px;height:44px;border-radius:14px;background:var(--a-music);color:var(--tink);display:grid;place-items:center;flex:none}
@@ -146,6 +155,12 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
   <div class="bar"><h2>Pick one, follow their lead</h2><button class="chip" id="shuffle-all"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg><span>Shuffle all</span></button></div>
   <p class="sub" id="tiles-sub"></p>
   <div class="tiles" id="tiles"></div>
+  <div id="rx-sec" hidden>
+    <div class="bar"><h2>Recipe cards to try</h2><button class="chip" id="rx-shuf" aria-label="Show other recipe cards"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg><span>More</span></button></div>
+    <p class="sub" id="rx-sub"></p>
+    <div class="scroller rcards" id="rx-cards" role="list"></div>
+    <button class="lnk" id="rx-all"></button>
+  </div>
   <div class="bar"><h2>Grown-up notes this week</h2></div>
   <div class="notes" id="week-notes"></div>
   <button class="cardbtn" id="open-this-week" hidden></button>
@@ -566,7 +581,11 @@ function buildToday(){
     if(a.x&&![...T[0],...T[1]].some(i=>fitOf(i)===0)){pools[a.k]=[];continue}
     pools[a.k]=T.flatMap((list,ix)=>order(list,dateKey+a.k).map(i=>[fitOf(i)?1:0,i]).sort((p,q)=>p[0]-q[0]).map(([,i])=>({i,why:why[ix]})));
   }
-  TODAY={now,mon,wd,wk,tw,pools};
+  /* recipe cards: this month's first, then the best fits for the chosen age */
+  const rc=D.ideas.filter(i=>i.card&&ageOK(i));
+  const rk=i=>(i.m.includes(mon)?0:2)+(fitOf(i)?1:0);
+  const rx=order(rc,dateKey+'rx').map(i=>[rk(i),i]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+  TODAY={now,mon,wd,wk,tw,pools,rx};
 }
 
 /* ---------- today view ---------- */
@@ -616,8 +635,19 @@ function notesHTML(n,open){
     const peek=k==='todo'?n[k].join(' / '):n[k];
     return `<details class="note"${open?' open':''}><summary><span class="nic" style="background:${c}">${ic(icon)}</span><span><span class="nl">${esc(lab)}</span><span class="peek">${esc(noUrl(peek))}</span></span></summary>${body}</details>`}).join('');
 }
+const RXN=8;
+function renderRecipes(pop){
+  const list=TODAY.rx||[], sec=$('#rx-sec');
+  sec.hidden=!list.length; if(!list.length)return;
+  const off=((S.shuf.rx||0)*RXN)%list.length, show=[...list,...list].slice(off,off+Math.min(RXN,list.length));
+  const g=curAge(), inMon=list.filter(i=>i.m.includes(TODAY.mon)).length;
+  $('#rx-sub').textContent=`Exact amounts and steps from your collection${g?`, picked for ${g[0].replace(/ old$/,'')}`:''}${inMon?`. ${MFULL[TODAY.mon]} favorites come first`:''}.`;
+  $('#rx-cards').innerHTML=show.map(i=>`<button class="rcard${pop?' pop':''}" role="listitem" data-open="${i.id}" style="--c:${col(i.a)}"><span class="ic">${ic(i.a)}</span><span class="an">${esc(AR[i.a].n)} · ${esc(cardKind(i).toLowerCase())}</span><b>${esc(i.t)}</b><small>${esc(bestFor(i))}</small></button>`).join('');
+  $('#rx-shuf').hidden=list.length<=RXN;
+  $('#rx-all').textContent=`See all ${list.length} recipe cards`;
+}
 function renderToday(){
-  renderDay(); renderHeroWeek(); renderTiles();
+  renderDay(); renderHeroWeek(); renderTiles(); renderRecipes();
   const w0=TODAY.tw[0];
   const g=curAge();
   $('#tiles-sub').textContent=`${w0?`Straight from ${DAYF[S.day]} on your ${wkLabel(w0)} plans`:'From your plans'}${g?`, picked for ${g[0].replace(/ old$/,'')}`:''}. Tap a card to see how to do it.`;
@@ -665,7 +695,8 @@ function renderExList(){
   const hid=curAge()?base.filter(i=>fitOf(i)===3).length:0, h=$('#ex-hid');
   h.hidden=!hid;
   if(hid)h.innerHTML=S.older?`Showing ${hid} that need${hid===1?'s':''} older hands. <button class="lnk" id="ex-older">Hide them</button>`:`${hid} for older children hidden. <button class="lnk" id="ex-older">Show them</button>`;
-  $('#ex-count').textContent=`${list.length} ${a} idea${list.length===1?'':'s'}`;
+  const noun=e.mats.includes('recipe cards')?`${e.a?a+' ':''}recipe card`:`${a} idea`;
+  $('#ex-count').textContent=`${list.length} ${noun}${list.length===1?'':'s'}`;
   $('#ex-clear').hidden=!(e.mats.length||e.mon||e.q.trim());
   $('#ex-qx').hidden=!e.q;
   $('#ex-list').innerHTML=list.length?list.slice(0,S.lim).map(rowHTML).join(''):`<div class="empty"><p>Nothing matches all of those. Try taking one chip away.</p>${e.a&&e.q.trim()?'<button class="chip" id="ex-all">Search every area instead</button>':''}</div>`;
@@ -930,13 +961,15 @@ addEventListener('hashchange',route);
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-open],[data-shuf],[data-exa],[data-mat],[data-mon],[data-week],[data-weekid],[data-day],[data-step],[data-say],#sh-save,#sh-copy,#sh-reset,#sh-wake,#shuffle-all,#ex-more,#ex-clear,#ex-all,#ex-qx,#ex-older,#open-this-week,#season-btn,#copy-saved,#tabs a');
+  const t=e.target.closest('[data-open],[data-shuf],[data-exa],[data-mat],[data-mon],[data-week],[data-weekid],[data-day],[data-step],[data-say],#rx-shuf,#rx-all,#sh-save,#sh-copy,#sh-reset,#sh-wake,#shuffle-all,#ex-more,#ex-clear,#ex-all,#ex-qx,#ex-older,#open-this-week,#season-btn,#copy-saved,#tabs a');
   if(!t)return;
   if(t.matches('#tabs a')){if(t.dataset.v===S.view&&!sheet.open){e.preventDefault();scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'})}return}
   if(t.id==='season-btn'){cycleSeason();return}
   if(!D)return;
   if(t.dataset.open!==undefined){nav('idea-'+t.dataset.open);return}
   if(t.dataset.shuf){const a=t.dataset.shuf;S.shuf[a]=(S.shuf[a]||0)+1;renderTiles(false,a);const b=$(`[data-shuf="${a}"]`);if(b)b.focus({preventScroll:true});return}
+  if(t.id==='rx-shuf'){S.shuf.rx=(S.shuf.rx||0)+1;renderRecipes(true);$('#rx-cards').scrollTo({left:0,behavior:reduce.matches?'auto':'smooth'});return}
+  if(t.id==='rx-all'){S.ex={a:'',mats:['recipe cards'],mon:'',q:''};S.lim=60;S.older=false;nav('explore');return}
   if(t.id==='shuffle-all'){const prev={...S.shuf};AREAS.forEach(a=>S.shuf[a.k]=(S.shuf[a.k]||0)+1);renderTiles(true);toast('New ideas on every card','Undo',()=>{S.shuf=prev;renderTiles(true)});return}
   if(t.dataset.day!==undefined){const d=+t.dataset.day;if(d===S.day)return;S.day=d;S.shuf={};buildToday();renderToday();return}
   if(t.dataset.exa!==undefined){S.ex.a=t.dataset.exa;S.ex.mats=[];S.lim=60;S.older=false;renderExplore();return}
