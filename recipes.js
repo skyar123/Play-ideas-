@@ -2035,7 +2035,8 @@ const LENS=[
 function heart(i,rx,theme){
  const card=i.card,text=card?card.t:(i.t+' '+(i.x||'')),bk=card?(card.b||rx.k):rx.k,area=card?card.a:i.a;
  const keys=meaningOf(text,bk,area,!!rx.phrase);
- const mean=keys.map(k=>({k,n:MEAN[k].n,why:MEAN[k].why}));
+ let mean=keys.map(k=>({k,n:MEAN[k].n,why:MEAN[k].why}));
+ if(card&&card.why)mean=[{k:'own',n:card.why[0],why:card.why[1]},...mean.slice(0,1)];
  const be=[];
  keys.forEach((k,ix)=>MEAN[k].be.slice(0,keys.length>1?2:3).forEach(x=>{if(!be.includes(x))be.push(x)}));
  const wk=low((theme&&theme.week)||''),ov=low(((theme&&theme.ov)||[]).join(' · '));
@@ -2151,6 +2152,7 @@ function build(i,ctx){
   for(const f of ['g','p','m','need','prep','do','say','es','safe','baby','tod','tidy'])rx[f]=card[f]!==undefined?card[f]:b[f];
   rx.n=card.t;rx.k=card.b||card.id;rx.kind=card.kind||'card';
   rx.pre=card.pre||PRE[card.b]||PREA[card.a]||'';
+  rx.tw=card.tw||'';rx.when=card.when||'';rx.reg=card.reg||'';rx.src=card.src||[];
  }else{
   ({b,how,sib,ph}=pick(i,ctx));
   for(const f of ['n','g','p','m','need','prep','do','say','es','safe','baby','tod','tidy'])rx[f]=b[f];
