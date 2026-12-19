@@ -1552,6 +1552,7 @@ function sgTips(x){
 function sgLike(x){
   return SG.list.filter(y=>y!==x).map(y=>[y.cs.filter(c=>x.cs.includes(c)).length*2+(y.rgx&&y.rgx===x.rgx?1:0)+(y.w?.5:0),seedOf(x.k+'|'+y.k),y]).filter(z=>z[0]>=2).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).map(z=>z[2]);
 }
+const waNote=x=>typeof x.wa=='string'?x.wa:'New words written for this app'+(x.t?', to the tune of '+x.t:'')+'. Change any line to fit your day.';
 function songSheet(k){
   const x=SGK[k], r=x.rgx&&REG[x.rgx];
   $('#sh-actions').innerHTML=`<button class="ib" id="sh-copy" aria-label="Copy this song">${ic('copy')}</button>`;
@@ -1559,7 +1560,7 @@ function songSheet(k){
   const like=sgLike(x).slice(0,6), tips=sgTips(x), pl=plFor(x), mv=/\b(move|hands)\b/.test(x.c)||/clap|tap|wave|stomp|jump|march|finger|hands|arms|hug|bounce|sway|spin|dance/i.test((x.mv||'')+' '+(x.nt||''));
   $('#sh-body').innerHTML=`<div class="hero-card" style="--c:var(--a-music)">${heroMedia(phSong(x),vidOfSong(x),x.n,mv?'See the moves':'Hear how it goes')}<div class="an"><span class="ic">${ic('music')}</span>${esc(x.cs.map(c=>SGCAT[c]).filter(Boolean).join(' · '))}</div><h2>${esc(x.n)}</h2>${sub?`<div class="orig">${esc(sub)}</div>`:''}${r?`<span class="best">${esc(r[0])}</span>`:''}</div>
    ${r?`<section class="why"><h3><span class="nic">${ic('heart')}</span>What it does</h3><p>${esc(r[3])}</p></section>`:''}
-   ${x.w?`<h3>Words</h3><p class="sgwords">${esc(x.w.replace(/ \/ /g,'\n'))}</p>`:''}${x.es?`<p class="sgnote">${esc(x.es)}</p>`:''}
+   ${x.w?`<h3>Words</h3><p class="sgwords">${esc(x.w.replace(/ \/ /g,'\n'))}</p>${x.wa?`<p class="sgnote">${esc(waNote(x))}</p>`:''}${x.tl?`<p class="sgnote">${esc(x.tl)}</p>`:''}`:''}${x.es?`<p class="sgnote">${esc(x.es)}</p>`:''}
    ${x.nt?`<h3>What it is</h3><p class="sgp">${esc(x.nt)}</p>`:''}
    ${x.mv?`<h3>How to sing it</h3><p class="sgp">${esc(x.mv)}</p>`:''}
    ${x.w||/\blisten\b/.test(x.c)?'':`<p class="sgsoft">${x.own?'This song belongs to the people who wrote it, so its words are not printed here. ':''}${vidOfSong(x)?'Play the video above to learn it, or':'Hear it once, or'} find the words in one tap below.</p>`}
@@ -1574,6 +1575,7 @@ function songText(x){
   const out=[x.n];
   const sub=[x.t?'To the tune of '+x.t:'',x.by?'By '+x.by:''].filter(Boolean).join(', '); if(sub)out.push(sub);
   if(x.w)out.push('',x.w.replace(/ \/ /g,'\n'));
+  if(x.w&&x.wa)out.push('',waNote(x)); if(x.tl)out.push('',x.tl);
   if(x.es)out.push('',x.es);
   if(x.nt)out.push('',x.nt);
   if(x.mv)out.push('','How to sing it: '+x.mv);
