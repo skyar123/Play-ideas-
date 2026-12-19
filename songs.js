@@ -265,13 +265,18 @@ const LISTS=[
  {id:'6x73WTeMn2ZQS2yv0MuDok',g:'age',n:'Action, Props and Bilingual Favorites',w:'1 to 2 years',ages:[3,4]},
  {id:'5dq52LwK1prqBDw5m3olo6',g:'age',n:'Community, Counting and Movement',w:'2 to 3 years',ages:[5]},
  {id:'2CcTgdluQRbFBU0e8PrdRM',g:'age',n:'Feelings, Stories and Self-Regulation',w:'3 to 5 years',ages:[6,7]},
- {id:'26S1xRFXoOG0uL4coCn4l1',g:'season',n:'Welcome, Belonging and Falling Leaves',w:'September and October',mons:['Sep','Oct']},
+ {id:'1UYTkfucmPY9vKvAe0KWL6',g:'season',n:'Welcome, Belonging and Falling Leaves',w:'September and October',mons:['Sep','Oct']},
  {id:'1YYFXJZcAjLrw0lcUdTNag',g:'season',n:'Bears, Light and Big Feelings',w:'November and December',mons:['Nov','Dec']},
- {id:'0F0jJA1XckVOKxmMgdME1v',g:'season',n:'Hibernation, Vehicles and Indoor Wiggles',w:'January and February',mons:['Jan','Feb']},
+ {id:'6zvvRX40oexF5H7QV2X7lh',g:'season',n:'Hibernation, Vehicles and Indoor Wiggles',w:'January and February',mons:['Jan','Feb']},
  {id:'2FNxo4hPIMiRQaPBtcdVcU',g:'season',n:'Growing, Water and Goodbye Rituals',w:'March to August',mons:['Mar','Apr','May','Jun','Jul','Aug']},
- {id:'7vw0P9nNix0oER7N7kwe00',g:'home',n:'Drop-Offs, Missing You and I Love You Rituals',w:'For goodbyes and hellos',c:'feel routine',rg:'org'},
+ {id:'7vw0P9nNix0oER7N7kwe00',g:'home',n:'Drop-Offs, Missing You and I Love You Rituals',w:'For goodbyes and hellos',c:'feel'},
  {id:'4WUexYMnI058kKR3555fWK',g:'home',n:'Get the Wiggles Out',w:'For cold days inside',c:'move',rg:'alert'},
  {id:'16Bt8XWAnzkiSYbFhoVJU1',g:'home',n:'Bilingual and Global Sing-Alongs',w:'Spanish and songs from around the world',c:'es world'},
- {id:'0V82zHQB5VTz2pfr9iorBQ',g:'home',n:'Bedtime and Sensory Wind-Down',w:'Gentle, with no harsh surprises',c:'calm listen',rg:'calm'}];
+ {id:'0V82zHQB5VTz2pfr9iorBQ',g:'home',n:'Bedtime and Sensory Wind-Down',w:'Gentle, with no harsh surprises',c:'calm listen',rg:'calm'},
+ {id:'6jGDXic7X4a1uc2Qcif8Ac',g:'twins',n:'Circle Time, in Order',w:'Hello to goodbye, the same order every day',c:'circle',key:'circle'},
+ {id:'3DzWGkRdvYWQyilQqNZapX',g:'twins',n:'Our Day: Routines and Transitions',w:'A song for each part of the day',c:'routine'},
+ {id:'1paatsEr9aAT1To7rHdrtt',g:'twins',n:'Tunes for Our Own Words',w:'Just the tunes, to sing your own words over',key:'tunes'},
+ {id:'3YWCNVzvMqySxH7UIHHc3Q',g:'twins',n:'Quiet Play: Music Without Words',w:'Calm but awake, for focused play',rg:'org'},
+ {id:'0OfjlHUpeGCawy8e2Ftsj4',g:'twins',n:'Bears!',w:'From wiggly to sleepy',c:'bears'}];
 return {cats:CATS,src:SRC,list:L,records:RECORDS,lists:LISTS};
 })();

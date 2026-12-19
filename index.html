@@ -289,7 +289,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .plcard b{font-weight:800;font-size:15px;line-height:1.25}.plcard small{color:var(--soft);font-weight:700;font-size:13px;line-height:1.3}
 .plcard .tag{margin-top:auto;background:color-mix(in srgb,#1ed760 24%,var(--card));border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800}
 .sgtips li:first-child{background:color-mix(in srgb,var(--a-books) 12%,var(--card));box-shadow:none;font-weight:400}
-.cbsongs{margin-top:14px}.cbsongs .nic{background:var(--a-music)}
+.cbsongs{margin-top:14px}.cbpl{margin-top:8px;color:inherit;text-decoration:none}.cbsongs .nic{background:var(--a-music)}
 #v-calm .cbsongs{margin:0 0 16px}
 </style>
 
@@ -1172,7 +1172,7 @@ function circleSheet(){
   $('#sh-body').innerHTML=`<div class="hero-card" style="--c:var(--a-music)"><div class="an"><span class="ic">${ic('music')}</span>Circle time</div><h2>${esc(r[0])}</h2><div class="orig">A short gathering for the four of you · about 10 minutes</div><span class="best">${esc(DAYF[S.day])}</span></div>
    <section class="why"><h3><span class="nic">${ic('heart')}</span>Why it matters</h3><p><b>A daily ritual of connection.</b> ${esc(CWHY)}</p>${season}</section>
    <h3>Steps</h3><ol class="csteps">${st.map(stepHTML).join('')}</ol>
-   <button class="cardbtn cbsongs" type="button" data-sgnav="c:circle"><span class="nic">${ic('music')}</span><span><b>Find a new song</b><small>${SG.list.filter(x=>/\bcircle\b/.test(x.c)).length} circle time songs, plus calm ones and wiggly ones</small></span>${ic('chev')}</button>
+   <button class="cardbtn cbsongs" type="button" data-sgnav="c:circle"><span class="nic">${ic('music')}</span><span><b>Find a new song</b><small>${SG.list.filter(x=>/\bcircle\b/.test(x.c)).length} circle time songs, plus calm ones and wiggly ones</small></span>${ic('chev')}</button>${(()=>{const p=PLS.find(x=>x.key==='circle');return p?`<a class="cardbtn cbsongs cbpl" href="${plURL(p)}" target="_blank" rel="noopener"><span class="nic sp">${ic('music')}</span><span><b>Play ${esc(p.n)}</b><small>Your Spotify playlist, ${esc(p.w.toLowerCase())}</small></span>${ic('ext')}</a>`:''})()}
    <h3>Being with them</h3><ul class="being">${[CONSENT,...CBEING].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${notes}
    ${more.length?`<h3>More circle time ideas from your plans</h3><div class="list">${more.map(rowHTML).join('')}</div><div class="more"><button class="chip" id="circle-all">See all circle time ideas</button></div>`:''}`;
   sheet.setAttribute('aria-label','Circle time');
@@ -1276,24 +1276,28 @@ const spOf=(n,by)=>'https://open.spotify.com/search/'+encodeURIComponent((n+' '+
 const PLS=SG.lists||[], plURL=x=>'https://open.spotify.com/playlist/'+x.id;
 const monNow=()=>TODAY.mon||['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][new Date().getMonth()];
 const plRow=(x,tag)=>`<a class="row" href="${plURL(x)}" target="_blank" rel="noopener"><span class="ic sp">${ic('music')}</span><span><b>${esc(x.n)}</b><small>${['Spotify',x.w,tag].filter(Boolean).map(esc).join(' · ')}</small></span></a>`;
-const plTagOf=x=>x.mons&&x.mons.includes(monNow())?'this season':x.ages&&x.ages.includes(S.age)?'their age':'';
+const hrNow=()=>new Date().getHours();
+/* morning: circle time; evening: bedtime; the rest of the day: quiet play */
+const plNow=()=>{const h=hrNow();return PLS.find(h<11?x=>x.key==='circle':h>=17?x=>x.rg==='calm':x=>x.rg==='org')};
+const plTagOf=x=>x.mons&&x.mons.includes(monNow())?'this season':x.ages&&x.ages.includes(S.age)?'their age':x===plNow()?(hrNow()<11?'this morning':hrNow()>=17?'this evening':'right now'):'';
 function plPicks(){
   const g=S.sg, out=[], add=x=>{if(x&&!out.includes(x))out.push(x)};
   if(g.rg)add(PLS.find(x=>x.rg===g.rg));
   if(g.c)add(PLS.find(x=>x.c&&x.c.split(' ').includes(g.c)));
   add(PLS.find(x=>x.mons&&x.mons.includes(monNow())));
   if(S.age>0)add(PLS.find(x=>x.ages&&x.ages.includes(S.age)));
-  if(out.length<3)add(PLS.find(x=>x.g==='home'&&x.rg==='calm'));
+  add(plNow());
   return out.slice(0,3);
 }
 /* the one playlist that best fits a song */
 function plFor(x){
   const has=c=>x.cs.includes(c), by=f=>PLS.find(f);
-  return (x.rgx==='calm'?by(p=>p.rg==='calm'):has('es')||has('world')?by(p=>p.c&&/\bes\b/.test(p.c)):x.rgx==='alert'||has('move')?by(p=>p.rg==='alert'):has('feel')||has('routine')||has('circle')?by(p=>p.rg==='org'):null)||by(p=>p.mons&&p.mons.includes(monNow()));
+  const c=k=>by(p=>p.c&&p.c.split(' ').includes(k));
+  return (x.t&&!x.by?by(p=>p.key==='tunes'):has('bears')?c('bears'):has('circle')?c('circle'):has('routine')?c('routine'):x.rgx==='calm'?by(p=>p.rg==='calm'):has('es')||has('world')?c('es'):x.rgx==='alert'||has('move')?by(p=>p.rg==='alert'):has('feel')?c('feel'):null)||by(p=>p.mons&&p.mons.includes(monNow()));
 }
 function renderSgPl(){
   const el=$('#sg-pl'); if(!PLS.length){el.innerHTML='';return}
-  const picks=plPicks(), rest=PLS.filter(x=>!picks.includes(x)), g=S.sg;
+  const GO=['twins','home','season','age'], picks=plPicks(), rest=PLS.filter(x=>!picks.includes(x)).sort((a,b)=>GO.indexOf(a.g)-GO.indexOf(b.g)), g=S.sg;
   const tag=x=>g.rg&&x.rg===g.rg?REG[g.rg][0]:plTagOf(x);
   el.innerHTML=`<div class="bar sgplh"><h3>Put on a playlist</h3><small>Your ${PLS.length} on Spotify</small></div><div class="scroller" role="group" aria-label="Your playlists">${[...picks,...rest].map(x=>`<a class="plcard" href="${plURL(x)}" target="_blank" rel="noopener"><span class="ic sp">${ic('music')}</span><b>${esc(x.n)}</b><small>${esc(x.w)}</small>${tag(x)?`<span class="tag">${esc(tag(x))}</span>`:''}</a>`).join('')}</div>`;
 }
@@ -1358,7 +1362,7 @@ function songSheet(k){
    ${x.nt?`<h3>What it is</h3><p class="sgp">${esc(x.nt)}</p>`:''}
    ${x.mv?`<h3>How to sing it</h3><p class="sgp">${esc(x.mv)}</p>`:''}
    ${x.w?'':`<p class="sgsoft">The words are not written out here. Hear it once, then sing it your way.</p>`}
-   <div class="sghear"><a class="cardbtn" href="${spOf(x.n,x.by)}" target="_blank" rel="noopener"><span class="nic sp">${ic('music')}</span><span><b>Listen on Spotify</b><small>${x.w?'A recording to sing along with':'Hear how it goes'}</small></span>${ic('ext')}</a>
+   <div class="sghear">${x.t&&!x.by?`<a class="cardbtn" href="${spOf(x.t)}" target="_blank" rel="noopener"><span class="nic sp">${ic('music')}</span><span><b>Hear the tune on Spotify</b><small>${esc(x.t)}, to sing your words over</small></span>${ic('ext')}</a>`:`<a class="cardbtn" href="${spOf(x.n,x.by)}" target="_blank" rel="noopener"><span class="nic sp">${ic('music')}</span><span><b>Listen on Spotify</b><small>${x.w?'A recording to sing along with':'Hear how it goes'}</small></span>${ic('ext')}</a>`}
    <a class="cardbtn" href="${ytOf(x.n,x.by)}" target="_blank" rel="noopener"><span class="nic yt">${ic('video')}</span><span><b>${mv?'See the moves':'Watch it sung'}</b><small>${mv?'Videos show the hand and body moves':'Videos on YouTube'}</small></span>${ic('ext')}</a></div>
    ${pl?`<h3>Put on a playlist like it</h3><div class="list">${plRow(pl,plTagOf(pl))}</div>`:''}
    ${tips.length?`<h3>Make it yours</h3><ul class="being sgtips">${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
@@ -1372,7 +1376,7 @@ function songText(x){
   if(x.es)out.push('',x.es);
   if(x.nt)out.push('',x.nt);
   if(x.mv)out.push('','How to sing it: '+x.mv);
-  out.push('','Spotify: '+spOf(x.n,x.by),'Video: '+ytOf(x.n,x.by));
+  out.push('',x.t&&!x.by?'The tune on Spotify: '+spOf(x.t):'Spotify: '+spOf(x.n,x.by),'Video: '+ytOf(x.n,x.by));
   return out.join('\n');
 }
 
