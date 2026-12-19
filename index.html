@@ -880,13 +880,14 @@ function renderExplore(){
   if($('#ex-q').value!==e.q)$('#ex-q').value=e.q;
   renderExList();
 }
+const areaOf=i=>i.card&&i.card.kind==='moment'&&i.card.when?i.card.when:AR[i.a].n;
 const KINDN={recipe:'Recipe',board:'Magnet board',moment:'Everyday moment',play:'Play card'};
 const cardKind=i=>i.card?(KINDN[i.card.kind]||'Recipe card'):'';
 function rowHTML(i,tag){
   const ms=SCHOOL.filter(m=>i.m.includes(m)), f=fitOf(i);
   const when=i.card?cardKind(i):ms.length>3?`${ms.slice(0,3).join(', ')} +${ms.length-3}`:ms.join(', ');
   const age=f===3?`Needs older hands, from ${fmtM(agOf(i).min)}`:bandOf(i);
-  return `<button class="row" data-open="${i.id}" style="--c:${col(i.a)}"><span class="ic">${ic(i.a)}</span><span><b>${esc(noUrl(i.t))}</b><small>${[AR[i.a].n,age,when,tag===undefined?plTag(i):tag].filter(Boolean).map(esc).join(' · ')}</small></span></button>`;
+  return `<button class="row" data-open="${i.id}" style="--c:${col(i.a)}"><span class="ic">${ic(i.a)}</span><span><b>${esc(noUrl(i.t))}</b><small>${[areaOf(i),age,when,tag===undefined?plTag(i):tag].filter(Boolean).map(esc).join(' · ')}</small></span></button>`;
 }
 function renderExList(){
   const base=exBase(), list=exFiltered(base), e=S.ex, a=e.a?AR[e.a].n.toLowerCase():'play';
@@ -1171,8 +1172,8 @@ function ideaSheet(id){
   const tips=[...new Set(ws.flatMap(w=>(w.tips&&w.tips[i.a])||[]))];
   const like=D.ideas.filter(j=>j.a===i.a&&j.id!==i.id&&ageOK(j)).map(j=>[j,j.mt.filter(m=>i.mt.includes(m)).length]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||seedOf(String(a[0].id))-seedOf(String(b[0].id))).slice(0,6).map(x=>x[0]);
   const tags=[...new Set([...(i.g||[]),...A.dom])];
-  const orig=i.card?({recipe:'A recipe from your collection',board:'For the magnet board',play:'A play card for the two of them',moment:`An everyday moment: ${(i.card.when||'').toLowerCase()}`}[i.card.kind]||'An activity card from your collection'):`In your plans as ${A.o}${days.length?' · '+days.join(', '):''}`;
-  $('#sh-body').innerHTML=`<div class="hero-card" style="--c:${col(i.a)}"><div class="an"><span class="ic">${ic(i.a)}</span>${esc(A.n)}</div><h2>${linkify(i.t).replace(/\s*\n\s*/g,'<br>')}</h2><div class="orig">${esc(orig)}</div>${RX?`<span class="best">${esc(bestFor(i))}</span>`:''}</div>
+  const orig=i.card?({recipe:'A recipe from your collection',board:'For the magnet board',play:'A play card for the two of them',moment:'An everyday moment'}[i.card.kind]||'An activity card from your collection'):`In your plans as ${A.o}${days.length?' · '+days.join(', '):''}`;
+  $('#sh-body').innerHTML=`<div class="hero-card" style="--c:${col(i.a)}"><div class="an"><span class="ic">${ic(i.a)}</span>${esc(areaOf(i))}</div><h2>${linkify(i.t).replace(/\s*\n\s*/g,'<br>')}</h2><div class="orig">${esc(orig)}</div>${RX?`<span class="best">${esc(bestFor(i))}</span>`:''}</div>
    ${planbarHTML(i)}
    ${fitHTML(i)}
    ${rx?howHTML(i,rx):ms.length?`<h3>${i.a==='sensory'?'Fill the table with':'You will need'}</h3><div class="tags">${(i.a==='sensory'?[...base,...add]:ms).map(m=>`<span>${esc(m)}</span>`).join('')}</div>`:''}
@@ -1207,7 +1208,7 @@ function planToggle(i,w,focusSel){
 function ideaText(i){
   const ws=i.w.map(id=>W[id]).sort((a,b)=>SCHOOL.indexOf(a.mon)-SCHOOL.indexOf(b.mon)||a.wk-b.wk), w=ws[0], rx=rxOf(i);
   const from=w?`From ${wkLabel(w)}${w.theme?' ('+w.theme+')':''}`:'';
-  const title=`${AR[i.a].n}: ${noUrl(i.t).replace(/\s*\n+\s*/g,' / ')}`;
+  const title=`${areaOf(i)}: ${noUrl(i.t).replace(/\s*\n+\s*/g,' / ')}`;
   if(!rx)return [title,i.mt.length?`You will need: ${i.mt.join(', ')}`:'',from].filter(Boolean).join('\n');
   const out=[title,[rx.when,bestFor(i),whoOf(rx.g),rx.p&&`get ready ${rx.p}`,rx.m&&`play for ${rx.m}`].filter(Boolean).join(' · ')];
   const sec=(h,arr,num)=>{if(arr&&arr.length)out.push('',h,...arr.map((x,ix)=>(num?`${ix+1}. `:'- ')+x))};
@@ -1678,6 +1679,9 @@ async function load(){
 function start(prev){
   load().then(j=>{
     D=j; D.weeks.forEach(w=>W[w.id]=w);
+    /* the year's plans began as school plans: at home, September and October are simply Welcome */
+    const home=x=>x.replace(/Welcome to school/g,'Welcome');
+    Object.values(D.overview).forEach(o=>o.themes=(o.themes||[]).map(home)); D.weeks.forEach(w=>{if(w.theme)w.theme=home(w.theme)});
     /* recipe cards from recipes.js join the ideas, after the plans so saved ideas keep their place */
     if(RX)RX.cards.forEach(c=>D.ideas.push({a:AR[c.a]?c.a:'sensory',t:c.t,g:[],w:[],d:[],id:D.ideas.length,card:c,ag:c.ag,mo:c.mo||[]}));
     D.ideas.forEach(i=>{
