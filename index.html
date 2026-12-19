@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Under the Ginkgo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ginkgo">
+<meta name="theme-color" content="#d7e3f6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#18213c" media="(prefers-color-scheme: dark)">
 <meta name="claude:search" content="A seasonal play planner for two parents and their twins at home. It turns a year of early childhood lesson plans for infants, toddlers, twos and preschoolers into daily play ideas for the sensory table, art, music, books, outdoor, pretend play, science, math and writing. Pick a weekday and the twins&#39; age, shuffle the ideas, and open any idea for a recipe-style how-to with materials, steps, Spanish words, easier and harder versions, safety notes, and why it matters: how each activity connects to the month's themes and to emotionally responsive, consent-based care. Browse every idea and recipe card by area, material or month. Pastel rainbow cards under an illustrated ginkgo tree that changes with the seasons.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -162,14 +168,21 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
   <p class="sub" id="tiles-sub"></p>
   <div class="tiles" id="tiles"></div>
   <div id="rx-sec" hidden>
-    <div class="bar"><h2>Recipe cards to try</h2><button class="chip" id="rx-shuf" aria-label="Show other recipe cards"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg><span>More</span></button></div>
+    <div class="bar"><h2>Cards to try</h2><button class="chip" id="rx-shuf" aria-label="Show other cards"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg><span>More</span></button></div>
     <p class="sub" id="rx-sub"></p>
     <div class="scroller rcards" id="rx-cards" role="list"></div>
     <button class="lnk" id="rx-all"></button>
   </div>
+  <div id="mo-sec" hidden>
+    <div class="bar"><h2>Through your day</h2></div>
+    <p class="sub" id="mo-sub"></p>
+    <div class="scroller rcards" id="mo-cards" role="list"></div>
+    <button class="lnk" id="mo-all"></button>
+  </div>
   <div class="bar"><h2>Grown-up notes this week</h2></div>
   <div class="notes" id="week-notes"></div>
   <button class="cardbtn" id="open-this-week" hidden></button>
+  <div class="a2hs" id="a2hs" hidden></div>
 </section>
 
 <style>
@@ -226,6 +239,21 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .carry p{margin:0;flex:1 1 180px;font-weight:700;line-height:1.4}
 .empty .btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .wchips{display:flex;flex-wrap:wrap;gap:6px}
+.inbox{background:color-mix(in srgb,var(--a-books) 24%,var(--card));border-radius:22px;padding:14px 16px;margin:4px 0 14px;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--a-books) 70%,transparent)}
+.inbox h3{display:flex;align-items:center;gap:10px;font-size:20px;margin:0 0 8px}.inbox .nic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--a-books);color:var(--tink);flex:none}
+.inbox ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}.inbox li{background:var(--card);border-radius:14px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}.inbox li span{color:var(--soft);font-weight:700;font-size:14px}
+.inbox .sub{margin:8px 0 0}.inbox .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip.pri{background:var(--ink);color:var(--bg);box-shadow:none}
+.a2hs{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;background:var(--card);border-radius:20px;padding:14px 16px;margin-top:18px;box-shadow:0 1px 0 var(--line)}
+.a2hs .nic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(#d7e3f6,#f7f2fc);flex:none}.a2hs .nic svg{width:26px;height:26px}
+.a2hs>span:nth-child(2){flex:1 1 200px;display:grid;gap:2px}.a2hs small{color:var(--soft);font-size:14px;font-weight:600;line-height:1.45}.a2hs .btns{display:flex;gap:8px;margin-left:auto}
+.plpaste{margin:10px 0 4px;background:var(--card);border-radius:18px;padding:4px 16px;box-shadow:0 1px 0 var(--line)}.plpaste summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.plpaste .sub{margin:0 0 10px}.pasterow{display:flex;gap:8px;padding-bottom:12px}.pasterow input{flex:1;min-height:44px;border-radius:14px;border:0;box-shadow:inset 0 0 0 1.5px var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;padding:0 12px}
+.plsend{margin:18px 0 4px}
+.twn{margin:0;background:color-mix(in srgb,var(--a-books) 16%,var(--card));border-radius:16px;padding:12px 14px}
+.srcs{color:var(--soft);font-size:14px;margin:18px 0 0}.srcs a{color:inherit}
+.cbmo{margin-bottom:10px}.cbmo .nic{background:var(--a-art)}
+#mo-sec{margin-top:6px}.plsend .nic{background:var(--a-books)}
 .planbar{background:var(--card);border-radius:20px;padding:12px 14px;margin-top:10px;box-shadow:inset 0 0 0 1.5px var(--line)}
 .planbar .pl-h{display:flex;gap:8px;align-items:center;margin-bottom:8px}.planbar .pl-h b{font:600 18px/1.2 Fredoka,Nunito,sans-serif}
 .planbar .pl-c{display:flex;flex-wrap:wrap;gap:6px}
@@ -243,6 +271,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
   <div class="scroller" id="ex-mons" role="group" aria-labelledby="mon-lbl"></div>
   <div class="cnt"><span class="count" id="ex-count" role="status"></span><button class="chip" id="ex-clear" hidden>Clear filters</button></div>
   <p class="hid" id="ex-hid" hidden></p>
+  <p class="hid" id="ex-sg" hidden></p>
   <div class="list" id="ex-list"></div>
   <div class="more"><button class="chip" id="ex-more" hidden>Show more</button></div>
 </section>
@@ -331,6 +360,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 </style>
 <section class="view wrap" id="v-calm" hidden>
   <p class="intro">The brain-state and skill notes that sit beside your weekly plans. Safety first, then connection, then learning.</p>
+  <button class="cardbtn cbmo" type="button" data-monav="1"><span class="nic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span><b>Everyday moments, done gently</b><small>Diapers, car seats, bedtime, two who want the same toy, and coming back after a hard moment.</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
   <button class="cardbtn cbsongs" type="button" data-sgnav="rg:calm"><span class="nic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span><span><b>Songs to settle down</b><small>Slow, soft songs and lullabies for winding down together</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <div class="layers" id="layers"></div>
   <div class="bar"><h2>Seven skills, with words to say</h2></div>
@@ -462,7 +492,7 @@ dialog#sheet.out::backdrop{opacity:0;transition:opacity .22s}
 .es button{cursor:pointer}.es button:focus-visible{outline:3px solid var(--acc)}.es button:active{transform:scale(.97)}
 .es b{font:600 19px/1.2 Fredoka,Nunito,sans-serif;overflow-wrap:anywhere}.es i{font-style:normal;font-weight:800;font-size:13px;letter-spacing:.02em}
 .es small{color:var(--soft);font-weight:700;font-size:13px}
-.songs{display:grid;gap:8px}.song p{margin:8px 0 0}.song .words{white-space:pre-line;font-weight:700}
+.songs{display:grid;gap:8px}.song .sgopen,.note .sgopen{margin-top:10px}.song p{margin:8px 0 0}.song .words{white-space:pre-line;font-weight:700}
 .poses{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px}
 .poses div{background:var(--card);border-radius:16px;padding:10px 14px;box-shadow:0 1px 0 var(--line)}
 .poses b{display:block;font:600 18px/1.2 Fredoka,Nunito,sans-serif}.poses small{display:block;color:var(--soft);font-weight:800;margin-top:4px}
@@ -482,6 +512,7 @@ dialog#sheet.out::backdrop{opacity:0;transition:opacity .22s}
 .csteps .cb>p{margin:4px 0 0;overflow-wrap:anywhere}
 .csteps .words{white-space:pre-line;font-weight:700;background:color-mix(in srgb,var(--a-music) 16%,var(--card));border-radius:12px;padding:8px 12px;margin:8px 0 0}
 .csteps .words small{display:block;font-weight:800;color:var(--soft);font-size:13px}
+.songs+.sgnamed{margin-top:8px}
 .csteps .songs,.csteps .poses,.csteps .list{margin-top:8px}.csteps .sub2{font-weight:800;color:var(--soft);font-size:14px;margin:10px 0 0}
 .csteps .list{grid-template-columns:1fr}.csteps .note,.csteps .poses>div{background:color-mix(in srgb,var(--a-music) 12%,var(--card));box-shadow:none}.csteps .songs .note{margin-top:0}.csteps .row{box-shadow:inset 0 0 0 1.5px var(--line)}
 .sh .note{margin-top:10px}.sh .note ul{padding-left:18px}.sh .note li+li{margin-top:6px}
@@ -493,6 +524,7 @@ dialog#sheet.out::backdrop{opacity:0;transition:opacity .22s}
 </dialog>
 
 <script src="recipes.js"></script>
+<script src="home-cards.js"></script>
 <script src="songs.js"></script>
 <script>
 {
@@ -509,6 +541,7 @@ const P={
  table:'<path d="M4 8h4.2a2.2 2.2 0 1 1 4.2 0H16v4.2a2.2 2.2 0 1 1 0 4.2V20H4z"/>',
  music:'<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
  play:'<path d="M8 5.5v13l10.5-6.5z"/>',
+ share:'<path d="M12 3.5v11M7.5 8 12 3.5 16.5 8"/><path d="M5 12.5v6A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5v-6"/>',
  video:'<rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10 9.5v5l4.5-2.5z"/>',
  ext:'<path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/>',
  outdoor:'<path d="M12 21v-7"/><path d="M12 14l-3-3M12 16l3-3"/><path d="M12 3C8 3 5.5 6 5.5 9.2c0 3 2.7 5 6.5 5s6.5-2 6.5-5C18.5 6 16 3 12 3z"/>',
@@ -732,10 +765,11 @@ function buildToday(){
     pools[a.k]=T.flatMap((list,ix)=>order(list,dateKey+a.k).map(i=>[fitOf(i)?1:0,i]).sort((p,q)=>p[0]-q[0]).map(([,i])=>({i,why:why[ix]})));
   }
   /* recipe cards: this month's first, then the best fits for the chosen age */
-  const rc=D.ideas.filter(i=>i.card&&ageOK(i));
+  const rc=D.ideas.filter(i=>i.card&&i.card.kind!=='moment'&&ageOK(i));
+  const mo=D.ideas.filter(i=>i.card&&i.card.kind==='moment'&&ageOK(i));
   const rk=i=>(i.m.includes(mon)?0:2)+(fitOf(i)?1:0);
   const rx=order(rc,dateKey+'rx').map(i=>[rk(i),i]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
-  TODAY={now,mon,wd,wk,tw,pools,rx};
+  TODAY={now,mon,wd,wk,tw,pools,rx,mo};
 }
 
 /* ---------- today view ---------- */
@@ -791,13 +825,26 @@ function renderRecipes(pop){
   sec.hidden=!list.length; if(!list.length)return;
   const off=((S.shuf.rx||0)*RXN)%list.length, show=[...list,...list].slice(off,off+Math.min(RXN,list.length));
   const g=curAge(), inMon=list.filter(i=>i.m.includes(TODAY.mon)).length;
-  $('#rx-sub').textContent=`Exact amounts and steps from your collection${g?`, picked for ${g[0].replace(/ old$/,'')}`:''}${inMon?`. ${MFULL[TODAY.mon]} favorites come first`:''}.`;
+  $('#rx-sub').textContent=`Your recipe cards, play cards and magnet board ideas, step by step${g?`, picked for ${g[0].replace(/ old$/,'')}`:''}${inMon?`. ${MFULL[TODAY.mon]} ones come first`:''}.`;
   $('#rx-cards').innerHTML=show.map(i=>`<button class="rcard${pop?' pop':''}" role="listitem" data-open="${i.id}" style="--c:${col(i.a)}"><span class="ic">${ic(i.a)}</span><span class="an">${esc(AR[i.a].n)} · ${esc(cardKind(i).toLowerCase())}</span><b>${esc(i.t)}</b><small>${esc(bestFor(i))}</small></button>`).join('');
   $('#rx-shuf').hidden=list.length<=RXN;
-  $('#rx-all').textContent=`See all ${list.length} recipe cards`;
+  $('#rx-all').textContent=`See all ${list.length} cards`;
+}
+/* everyday moments: the parts of the day you do over and over, the ones for right now first */
+const MOREG={calm:'Settling down',org:'Finding focus',alert:'Getting the wiggles out'};
+function renderMoments(){
+  const list=TODAY.mo||[], sec=$('#mo-sec'); sec.hidden=!list.length; if(!list.length)return;
+  const h=new Date().getHours(), sel=true;
+  const now=i=>(i.card.hr||[]).some(([a,b])=>h>=a&&h<b), any=i=>!(i.card.hr||[]).length;
+  const rank=i=>sel&&now(i)?0:any(i)?1:2;
+  const show=order(list,new Date().toDateString()+'mo').map(i=>[rank(i),i]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+  const part=h<5||h>=21?'tonight':h<12?'this morning':h<17?'this afternoon':'this evening';
+  $('#mo-sub').textContent=`Diapers, meals, car seats, bath and bedtime: small ways to make the parts of the day you do over and over feel connected. The ones for ${part} come first.`;
+  $('#mo-cards').innerHTML=show.map(i=>`<button class="rcard" role="listitem" data-open="${i.id}" style="--c:${col(i.a)}"><span class="ic">${ic(i.a)}</span><span class="an">${esc(i.card.when)}${sel&&now(i)?' · now':''}</span><b>${esc(i.t)}</b><small>${esc(i.card.why[0])}</small></button>`).join('');
+  $('#mo-all').textContent=`See all ${list.length} everyday moments`;
 }
 function renderToday(){
-  renderDay(); renderHeroWeek(); renderTiles(); renderRecipes(); renderPlanToday();
+  renderDay(); renderHeroWeek(); renderTiles(); renderRecipes(); renderMoments(); renderPlanToday(); renderInstall();
   const w0=TODAY.tw[0];
   const g=curAge();
   $('#tiles-sub').textContent=`${w0?`Straight from ${DAYF[S.day]} on your ${wkLabel(w0)} plans`:'From your plans'}${g?`, picked for ${g[0].replace(/ old$/,'')}`:''}. Tap a card to see how to do it.`;
@@ -821,8 +868,8 @@ function renderExplore(){
   $('#ex-areas').innerHTML=[{k:'',n:'All areas'},...AREAS].map(a=>`<button class="chip" data-exa="${a.k}" aria-pressed="${e.a===a.k}" style="--c:${a.k?col(a.k):'var(--acc)'}">${a.k?ic(a.k):''}${esc(a.n)}</button>`).join('');
   const pool=D.ideas.filter(i=>(!e.a||i.a===e.a)&&(S.older||ageOK(i))), cnt={};
   pool.forEach(i=>i.mt.forEach(m=>cnt[m]=(cnt[m]||0)+1));
-  let top=Object.entries(cnt).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,24).map(x=>x[0]);
-  const lead=['recipe cards','circle time'].filter(m=>cnt[m]); top=[...lead,...top.filter(m=>!lead.includes(m))];
+  let top=Object.entries(cnt).filter(x=>x[1]>1&&x[0]!=='all cards').sort((a,b)=>b[1]-a[1]).slice(0,24).map(x=>x[0]);
+  const lead=['recipe cards','play cards','magnet board','everyday moments','circle time'].filter(m=>cnt[m]); top=[...lead,...top.filter(m=>!lead.includes(m))];
   e.mats.forEach(m=>{if(!top.includes(m))top.unshift(m)});
   $('#mat-lbl').textContent=e.a==='sensory'?'What do you have to put in it?':'What do you have?';
   /* two balanced rows for the phone scroller; order keeps the most-used first when the rows wrap on wider screens */
@@ -833,7 +880,8 @@ function renderExplore(){
   if($('#ex-q').value!==e.q)$('#ex-q').value=e.q;
   renderExList();
 }
-const cardKind=i=>i.card?(i.card.kind==='recipe'?'Recipe':'Recipe card'):'';
+const KINDN={recipe:'Recipe',board:'Magnet board',moment:'Everyday moment',play:'Play card'};
+const cardKind=i=>i.card?(KINDN[i.card.kind]||'Recipe card'):'';
 function rowHTML(i,tag){
   const ms=SCHOOL.filter(m=>i.m.includes(m)), f=fitOf(i);
   const when=i.card?cardKind(i):ms.length>3?`${ms.slice(0,3).join(', ')} +${ms.length-3}`:ms.join(', ');
@@ -845,11 +893,14 @@ function renderExList(){
   const hid=curAge()?base.filter(i=>fitOf(i)===3).length:0, h=$('#ex-hid');
   h.hidden=!hid;
   if(hid)h.innerHTML=S.older?`Showing ${hid} that need${hid===1?'s':''} older hands. <button class="lnk" id="ex-older">Hide them</button>`:`${hid} for older children hidden. <button class="lnk" id="ex-older">Show them</button>`;
-  const noun=e.mats.includes('recipe cards')?`${e.a?a+' ':''}recipe card`:e.mats.includes('circle time')?'circle time idea':`${a} idea`;
+  const NOUN=[['recipe cards','recipe card'],['play cards','play card'],['magnet board','magnet board idea'],['everyday moments','everyday moment'],['all cards','card'],['circle time','circle time idea']].find(([m])=>e.mats.includes(m));
+  const noun=NOUN?`${e.a&&NOUN[0]!=='everyday moments'?a+' ':''}${NOUN[1]}`:`${a} idea`;
   $('#ex-count').textContent=`${list.length} ${noun}${list.length===1?'':'s'}`;
   $('#ex-clear').hidden=!(e.mats.length||e.mon||e.q.trim());
   $('#ex-qx').hidden=!e.q;
-  $('#ex-list').innerHTML=list.length?list.slice(0,S.lim).map(rowHTML).join(''):`<div class="empty"><p>Nothing matches all of those. Try taking one chip away.</p>${e.a&&e.q.trim()?'<button class="chip" id="ex-all">Search every area instead</button>':''}</div>`;
+  const q=fold(e.q.trim()), sn=q.length>1?SG.list.filter(x=>q.split(/\s+/).every(w=>x.lc.includes(w))).length:0, sp=$('#ex-sg');
+  sp.hidden=!sn; if(sn)sp.innerHTML=`${sn} song${sn===1?'':'s'} match${sn===1?'es':''} too. <button class="lnk" data-sgnav="q:${esc(e.q.trim())}">See ${sn===1?'it':'them'} in Songs</button>`;
+  $('#ex-list').innerHTML=list.length?list.slice(0,S.lim).map(i=>rowHTML(i)).join(''):`<div class="empty"><p>Nothing matches all of those. Try taking one chip away.</p>${e.a&&e.q.trim()?'<button class="chip" id="ex-all">Search every area instead</button>':''}</div>`;
   const more=$('#ex-more'); more.hidden=list.length<=S.lim; more.textContent=`Show more (${list.length-S.lim} left)`;
 }
 
@@ -898,13 +949,87 @@ function renderPlan(){
     :`<div class="empty">${ic('plan')}<p>${n<0?'Nothing was planned that week.':`Nothing planned for ${esc(wkName(w))} yet. Open any idea and tap a week under Plan it.`}</p>${n<0?'':`<div class="btns"><a class="chip" href="#explore">Find an idea</a>${later.length?`<button class="chip" data-plscroll>From Someday (${later.length})</button>`:''}</div>`}</div>`;
   const chipsFor=ws=>`<div class="wchips">${ws.map(x=>`<button class="chip" data-plweek="${x}">${esc(Math.abs(wkN(x))<2?wkRel(x):wkRange(x))}<span class="n">${plItems(x).length}</span></button>`).join('')}</div>`;
   const keys=Object.keys(PL.w).filter(x=>x!==w&&plItems(x).length), ahead=keys.filter(x=>x>=THIS).sort(), back=keys.filter(x=>x<THIS).sort().reverse();
-  $('#plan').innerHTML=`${head}${theme}
-   <div class="bar"><h2 id="pl-n">${items.length?`${items.length} idea${items.length===1?'':'s'}${dn?` · ${dn} done`:''}`:'Your plan'}</h2>${items.length?`<button class="chip" id="pl-copy">${ic('copy')}Copy</button>`:''}</div>
+  $('#plan').innerHTML=`${inboxHTML()}${head}${theme}
+   <div class="bar"><h2 id="pl-n">${items.length?`${items.length} idea${items.length===1?'':'s'}${dn?` · ${dn} done`:''}`:'Your plan'}</h2>${items.length?`<button class="chip" id="pl-copy">${ic('copy')}Copy</button>`:''}${shareCount()?`<button class="chip" id="pl-send">${ic('share')}Send</button>`:''}</div>
    ${carry}<div id="pl-list">${list}</div>
    ${ahead.length?`<div class="bar"><h2>Coming up</h2></div>${chipsFor(ahead)}`:''}
    <div class="bar" id="pl-later"><h2>Someday</h2></div><p class="sub">Ideas to keep for another time, not any week yet.</p>
    ${later.length?`<div class="plist">${later.map(([x,i])=>planItemHTML('later',x,i)).join('')}</div>`:'<div class="empty"><p>Open any idea and tap Someday to keep it here.</p></div>'}
+   ${shareCount()?`<button class="cardbtn plsend" id="pl-send2" type="button"><span class="nic">${ic('share')}</span><span><b>Send our plan to the other phone</b><small>This week, the weeks ahead and Someday. Opening the link adds them to that phone’s plan.</small></span>${ic('chev')}</button>`:''}
+   <details class="plpaste"${S.pasteOpen?' open':''}><summary>Got a plan link from the other phone?</summary><p class="sub">Tapping the link opens it for you. If the app is on your home screen, copy the link and paste it here instead.</p><div class="pasterow"><input id="pl-paste" type="url" inputmode="url" autocomplete="off" placeholder="Paste the link" aria-label="Plan link"><button class="chip" id="pl-paste-go">Open</button></div></details>
    ${back.length?`<div class="bar"><h2>Earlier weeks</h2></div>${chipsFor(back)}`:''}`;
+}
+function pastePlan(){
+  const v=($('#pl-paste')||{}).value||'', m=v.match(/share=([0-9a-z~._]+)/i), b=m&&readShare(m[1]);
+  if(!b){toast(v.trim()?'That does not look like a plan link':'Paste the link first');return}
+  S.inbox=b; S.plWk=THIS; S.pasteOpen=false; renderPlan(); scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'});
+}
+/* ---------- home screen: a short tip on Today, and the offline helper ---------- */
+let instEvt=null;
+const inFrame=(()=>{try{return window.top!==window}catch(e){return true}})();
+const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;renderInstall()});
+addEventListener('appinstalled',()=>{instEvt=null;store.set('gk-a2hs',1);renderInstall()});
+function renderInstall(){
+  const el=$('#a2hs'); if(!el)return;
+  const show=!inFrame&&!isApp()&&!store.get('gk-a2hs',0)&&(instEvt||isIOS||/Android/.test(navigator.userAgent));
+  el.hidden=!show; if(!show)return;
+  const how=instEvt?'It opens like an app and works without a signal.':isIOS?'In Safari, tap Share, then Add to Home Screen. It opens like an app and works without a signal. The home screen copy keeps its own plan, so use Send in Plan to move yours over.':'Open the browser menu, then Add to Home screen. It opens like an app and works without a signal.';
+  el.innerHTML=`<span class="nic">${$('.brand svg').outerHTML}</span><span><b>Keep it on your home screen</b><small>${how}</small></span><span class="btns">${instEvt?'<button class="chip pri" id="a2hs-go">Add it</button>':''}<button class="chip" id="a2hs-no">${instEvt?'Not now':'Got it'}</button></span>`;
+}
+if('serviceWorker' in navigator&&!inFrame&&/^https?:$/.test(location.protocol)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+/* ---------- sharing the plan between two phones, with a link and no accounts ----------
+   #share=1_20261221.abc12.~def34_s.ghi56 : version, then each week (yyyymmdd, or s for Someday)
+   with short codes for its ideas (~ marks done). The other phone looks the codes up in its own ideas. */
+const shCode=k=>seedOf(k).toString(36);
+const shWeeks=()=>Object.keys(PL.w).filter(w=>w>=THIS&&PL.w[w].length).sort();
+const shareCount=()=>shWeeks().reduce((n,w)=>n+PL.w[w].length,0)+PL.later.length;
+function sharePayload(){
+  const parts=['1'];
+  shWeeks().forEach(w=>parts.push(w.replace(/-/g,'')+'.'+PL.w[w].map(x=>(x.d?'~':'')+shCode(x.k)).join('.')));
+  if(PL.later.length)parts.push('s.'+PL.later.map(x=>shCode(x.k)).join('.'));
+  return parts.join('_');
+}
+async function sendPlan(){
+  const n=shareCount(); if(!n){toast('Plan something first, then send it');return}
+  const url=location.href.split('#')[0]+'#share='+sharePayload();
+  const text=`Our play plan: ${n} idea${n===1?'':'s'}. Open the link to add them to your plan in Under the Ginkgo.`;
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Our play plan',text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  const ok=await copyText(url);
+  toast(ok?'Link copied. Send it to the other phone.':'Copying is blocked here');
+}
+function readShare(p){
+  const parts=String(p||'').split('_'); if(parts[0]!=='1')return null;
+  const H={}; Object.keys(KEYS).forEach(k=>H[shCode(k)]=k);
+  const weeks=[]; let miss=0;
+  parts.slice(1).forEach(seg=>{
+    const [w,...ids]=seg.split('.'), wk=w==='s'?'later':/^\d{8}$/.test(w)?`${w.slice(0,4)}-${w.slice(4,6)}-${w.slice(6)}`:null;
+    if(!wk)return; const items=[];
+    ids.forEach(id=>{const d=id[0]==='~', k=H[d?id.slice(1):id]; if(k)items.push({k,d}); else if(id)miss++});
+    if(items.length)weeks.push([wk,items]);
+  });
+  return {weeks,miss};
+}
+function inboxHTML(){
+  const b=S.inbox; if(!b)return '';
+  const total=b.weeks.reduce((n,[,l])=>n+l.length,0);
+  const rows=b.weeks.map(([w,l])=>{const have=l.filter(x=>plHas(w,x.k)).length;
+    return `<li><b>${w==='later'?'Someday':esc(`${wkRel(w)} · ${wkRange(w)}`)}</b><span>${l.length} idea${l.length===1?'':'s'}${have?`, ${have===l.length?'all':have} already in yours`:''}</span></li>`}).join('');
+  return `<section class="inbox" aria-labelledby="in-h"><h3 id="in-h"><span class="nic">${ic('share')}</span>A plan from the other phone</h3>
+   ${total?`<ul>${rows}</ul><p class="sub">Adding never takes anything out of your plan.</p>`:'<p>There was nothing in it this app could find.</p>'}
+   ${b.miss?`<p class="sub">${b.miss} idea${b.miss===1?'':'s'} could not be found here. Open the app on both phones so each has the newest version, then send it again.</p>`:''}
+   <div class="btns">${total?'<button class="chip pri" id="pl-in-add">Add to my plan</button>':''}<button class="chip" id="pl-in-no">${total?'No thanks':'Close'}</button></div></section>`;
+}
+function takeShare(){
+  const b=S.inbox; if(!b)return; const added=[];
+  b.weeks.forEach(([w,l])=>l.forEach(x=>{
+    if(w==='later'&&(plHas('later',x.k)||plWeeks(x.k).some(v=>v>=THIS)))return;
+    if(!plHas(w,x.k)){plAdd(w,x.k);added.push([w,x.k])}
+    if(x.d)plDone(w,x.k,true);
+  }));
+  S.inbox=null; renderPlan(); renderPlanToday();
+  toast(added.length?`Added ${added.length} idea${added.length===1?'':'s'} to your plan`:'Your plan already had all of these',added.length?'Undo':'',()=>{added.forEach(([w,k])=>plDel(w,k));renderPlan();renderPlanToday()});
 }
 function planText(w){
   const items=plItems(w), {tw}=plansFor(kdate(w)), w0=tw[0];
@@ -1004,7 +1129,7 @@ function howHTML(i,rx){
   const c=col(i.a), dn=doneOf(i), a=agOf(i), g=curAge(), mine=lvOf(g), h=heartOf(i,rx);
   const H=(t,b)=>b?`<h3>${t}</h3>${b}`:'';
   const ph=rx.phrase?`<div class="phrase" style="--c:${c}"><small>Say it in Spanish</small><b lang="es">${esc(rx.phrase[1])}</b><span class="pr">${esc(rx.phrase[2])}</span><em>${esc(rx.phrase[0])}</em>${canSpeak?`<button class="chip" data-say="${esc(rx.phrase[1])}">${ic('speak')}Hear it</button>`:''}</div>`:'';
-  const meta=[['Who',whoOf(rx.g)],['Get ready',rx.p],['Play for',rx.m]].filter(x=>x[1]).map(([l,v])=>`<span><small>${l}</small>${esc(v)}</span>`).join('');
+  const meta=[['When',rx.when],['Who',whoOf(rx.g)],['Get ready',rx.p],['Play for',rx.m],['Good for',rx.reg&&MOREG[rx.reg]]].filter(x=>x[1]).map(([l,v])=>`<span><small>${l}</small>${esc(v)}</span>`).join('');
   const same=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,'');
   const notes=(rx.plan&&same(rx.plan)!==same(i.t)?`<div class="plan"><small>From your plan</small>${linkify(rx.plan)}</div>`:'')
     +(rx.note?`<div class="hint">Your plan names the idea only, so this follows ${rx.note.label?esc(rx.note.label)+'’s':'this week’s'} activity: “${esc(noUrl(rx.note.t).replace(/\s+/g,' '))}”</div>`:'')
@@ -1013,7 +1138,8 @@ function howHTML(i,rx){
   const prep=rx.prep.length?`<ul class="plain">${rx.prep.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
   const steps=rx.do.length?`<div class="hrow"><h3>Steps</h3><button class="lnk" id="sh-reset"${dn.n.length||dn.s.length?'':' hidden'}>Clear ticks</button></div><ol class="steps" style="--c:${c}">${rx.do.map((x,ix)=>`<li><button data-step="${ix}" aria-pressed="${dn.s.includes(ix)}"><span class="num" aria-hidden="true">${ix+1}</span><span class="txt">${esc(x)}</span></button></li>`).join('')}</ol>`:'';
   const cards=RX&&!i.card?D.ideas.filter(j=>j.card&&j.card.b===rx.k&&ageOK(j)).slice(0,3):[];
-  const songs=rx.songs.length?`<div class="songs">${rx.songs.map(songHTML).join('')}</div>`:'';
+  const named=sgNamed(i,rx.songs.map(x=>SGR[x.k]).filter(Boolean));
+  const songs=(rx.songs.length?`<div class="songs">${rx.songs.map(songHTML).join('')}</div>`:'')+(named.length?`<div class="list sgnamed">${named.map(sgRow).join('')}</div>`:'');
   const poses=rx.poses.length?`<div class="poses">${rx.poses.map(x=>`<div><b>${esc(x.n)}</b>${esc(x.how)}<small lang="es">${esc(x.es[1])}</small></div>`).join('')}</div>`:'';
   const books=rx.books.map(b=>`<div class="tip">${b.n?`<b>${esc(b.n)}:</b> `:''}${esc(b.tip)}</div>`).join('');
   const say=rx.say.length?`<div class="saylist">${rx.say.map(x=>`<div class="say">${esc(x)}</div>`).join('')}</div>`:'';
@@ -1022,13 +1148,15 @@ function howHTML(i,rx){
   const lv=LV.filter(([k,,cap])=>rx.lv[k]&&(k==='pre'||a.min<cap)).map(([k,n])=>`<div${k===mine?' class="me"':''}><b>${n}${k===mine?'<span class="you">Your twins</span>':''}</b><p>${esc(rx.lv[k])}</p></div>`).join('');
   return `${ph}${notes}${whyHTML(h)}<div class="meta">${meta}</div>${'wakeLock' in navigator?`<button class="chip wake" id="sh-wake" aria-pressed="${wantWake}">${ic('sun')}Keep the screen on</button>`:''}
    ${H('You will need',need)}${H('Before you start',prep)}${steps}
+   ${H('With both twins',rx.tw?`<p class="twn">${esc(rx.tw)}</p>`:'')}
    ${beingHTML(h)}
-   ${cards.length?`<h3>The full recipe</h3><div class="list">${cards.map(rowHTML).join('')}</div>`:''}
+   ${cards.length?`<h3>The full recipe</h3><div class="list">${cards.map(i=>rowHTML(i)).join('')}</div>`:''}
    ${H('Songs to sing',songs)}${H('Poses to try',poses)}${H('Reading it together',books)}
    ${H('Words to try',say)}${H(rx.phrase?'More Spanish':'Spanish words',es)}
    ${H('Make it easier or harder',lv?`<div class="lv">${lv}</div>`:'')}
    ${H('Keep it safe',rx.safe.length?`<ul class="safe">${rx.safe.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')}
    ${H('Clean up',rx.tidy?`<p class="tidy">${esc(rx.tidy)}</p>`:'')}
+   ${rx.src&&rx.src.length?`<p class="srcs">Where it comes from: ${rx.src.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(', ')}. Shaped for the two of them here.</p>`:''}
    ${rx.body?`<details class="note"><summary><span class="nic" style="background:var(--a-books)">${ic('heart')}</span><span><span class="nl">Every body is different</span><span class="peek">Small changes for children who need more, or less</span></span></summary><ul>${rx.body.map(([t,x])=>`<li><b>${esc(t)}:</b> ${esc(x)}</li>`).join('')}</ul></details>`:''}`;
 }
 function ideaSheet(id){
@@ -1043,7 +1171,7 @@ function ideaSheet(id){
   const tips=[...new Set(ws.flatMap(w=>(w.tips&&w.tips[i.a])||[]))];
   const like=D.ideas.filter(j=>j.a===i.a&&j.id!==i.id&&ageOK(j)).map(j=>[j,j.mt.filter(m=>i.mt.includes(m)).length]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||seedOf(String(a[0].id))-seedOf(String(b[0].id))).slice(0,6).map(x=>x[0]);
   const tags=[...new Set([...(i.g||[]),...A.dom])];
-  const orig=i.card?(i.card.kind==='recipe'?'A recipe from your collection':'An activity card from your collection'):`In your plans as ${A.o}${days.length?' · '+days.join(', '):''}`;
+  const orig=i.card?({recipe:'A recipe from your collection',board:'For the magnet board',play:'A play card for the two of them',moment:`An everyday moment: ${(i.card.when||'').toLowerCase()}`}[i.card.kind]||'An activity card from your collection'):`In your plans as ${A.o}${days.length?' · '+days.join(', '):''}`;
   $('#sh-body').innerHTML=`<div class="hero-card" style="--c:${col(i.a)}"><div class="an"><span class="ic">${ic(i.a)}</span>${esc(A.n)}</div><h2>${linkify(i.t).replace(/\s*\n\s*/g,'<br>')}</h2><div class="orig">${esc(orig)}</div>${RX?`<span class="best">${esc(bestFor(i))}</span>`:''}</div>
    ${planbarHTML(i)}
    ${fitHTML(i)}
@@ -1052,7 +1180,7 @@ function ideaSheet(id){
    ${tips.length?`<h3>Your side notes</h3>${tips.map(t=>`<div class="tip">${linkify(t)}</div>`).join('')}`:''}
    ${week}
    ${ws.length?`<h3>Where it lives in your plans</h3><div class="where">${ws.map(w=>`<button data-weekid="${w.id}"><b>${esc(wkLabel(w))}</b><small>${esc([w.room,w.theme].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>`:''}
-   ${like.length?`<h3>More like this</h3><div class="list">${like.map(rowHTML).join('')}</div>`:''}`;
+   ${like.length?`<h3>More like this</h3><div class="list">${like.map(i=>rowHTML(i)).join('')}</div>`:''}`;
   sheet.setAttribute('aria-label',`${A.n} idea`);
 }
 function planBtnHTML(i){const on=plHas(THIS,skey(i));return `<button class="ib" id="sh-plan" aria-pressed="${on}" aria-label="${on?'Take it off this week':'Add to this week'}">${ic(on?'plan':'planadd')}</button>`}
@@ -1081,13 +1209,14 @@ function ideaText(i){
   const from=w?`From ${wkLabel(w)}${w.theme?' ('+w.theme+')':''}`:'';
   const title=`${AR[i.a].n}: ${noUrl(i.t).replace(/\s*\n+\s*/g,' / ')}`;
   if(!rx)return [title,i.mt.length?`You will need: ${i.mt.join(', ')}`:'',from].filter(Boolean).join('\n');
-  const out=[title,[bestFor(i),whoOf(rx.g),rx.p&&`get ready ${rx.p}`,rx.m&&`play for ${rx.m}`].filter(Boolean).join(' · ')];
+  const out=[title,[rx.when,bestFor(i),whoOf(rx.g),rx.p&&`get ready ${rx.p}`,rx.m&&`play for ${rx.m}`].filter(Boolean).join(' · ')];
   const sec=(h,arr,num)=>{if(arr&&arr.length)out.push('',h,...arr.map((x,ix)=>(num?`${ix+1}. `:'- ')+x))};
   if(rx.plan)out.push('','From your plan: '+rx.plan);
   if(rx.phrase)out.push('',`Spanish: ${rx.phrase[1]} (${rx.phrase[2]}), ${rx.phrase[0]}`);
   const h=heartOf(i,rx);
   if(h&&h.mean.length){out.push('','Why it matters',...h.mean.map(m=>`${m.n}. ${m.why}`));if(h.lens.length)out.push(`${MFULL[h.mon]} themes: ${h.ov.join(', ')}`,...h.lens.map(l=>`${l.n}. ${l.line}`))}
   sec('You will need',rx.need);sec('Before you start',rx.prep);sec('Steps',rx.do,1);
+  if(rx.tw)out.push('','With both twins: '+rx.tw);
   if(h)sec('Being with them',[CONSENT,...h.be]);
   rx.songs.forEach(s=>{out.push('',`Song: ${s.n}`);if(s.w)out.push(s.w.replace(/ \/ /g,'\n'));if(s.mv)out.push('Moves: '+s.mv)});
   sec('Poses',rx.poses.map(p=>`${p.n}: ${p.how}`));
@@ -1119,7 +1248,7 @@ function weekSheet(id){
 }
 /* ---------- circle time: the daily gathering from the plans, at home ---------- */
 const CIRC=/hello|good ?morning|circle|wish(ing)? (you |them |absent |any )?(friends )?well|greet|who (has come|is here)|name song|schedule|deep breath|bears at|come on over|goodbye song/i;
-const songHTML=x=>`<details class="note"><summary><span class="nic" style="background:var(--a-music)">${ic('music')}</span><span><span class="nl">${esc(x.n)}</span><span class="peek">${x.w?'Words and moves':'Moves'}</span></span></summary>${x.w?`<p class="words">${esc(x.w.replace(/ \/ /g,'\n'))}</p>`:''}${x.mv?`<p><b>Moves:</b> ${esc(x.mv)}</p>`:''}${x.es?`<p>${esc(x.es)}</p>`:''}</details>`;
+const songHTML=x=>`<details class="note"><summary><span class="nic" style="background:var(--a-music)">${ic('music')}</span><span><span class="nl">${esc(x.n)}</span><span class="peek">${x.w?'Words and moves':'Moves'}</span></span></summary>${x.w?`<p class="words">${esc(x.w.replace(/ \/ /g,'\n'))}</p>`:''}${x.mv?`<p><b>Moves:</b> ${esc(x.mv)}</p>`:''}${x.es?`<p>${esc(x.es)}</p>`:''}${SGR[x.k]?`<button class="chip sgopen" data-song="${SGR[x.k]}">${ic('play')}Hear it, see the moves</button>`:''}</details>`;
 /* each weekday's song from the plans' weekly rhythm */
 const CDAY=[
  {songs:['headsh'],tip:'Then put on music from somewhere new and dance together. Freeze when the music stops.'},
@@ -1174,7 +1303,7 @@ function circleSheet(){
    <h3>Steps</h3><ol class="csteps">${st.map(stepHTML).join('')}</ol>
    <button class="cardbtn cbsongs" type="button" data-sgnav="c:circle"><span class="nic">${ic('music')}</span><span><b>Find a new song</b><small>${SG.list.filter(x=>/\bcircle\b/.test(x.c)).length} circle time songs, plus calm ones and wiggly ones</small></span>${ic('chev')}</button>${(()=>{const p=PLS.find(x=>x.key==='circle');return p?`<a class="cardbtn cbsongs cbpl" href="${plURL(p)}" target="_blank" rel="noopener"><span class="nic sp">${ic('music')}</span><span><b>Play ${esc(p.n)}</b><small>Your Spotify playlist, ${esc(p.w.toLowerCase())}</small></span>${ic('ext')}</a>`:''})()}
    <h3>Being with them</h3><ul class="being">${[CONSENT,...CBEING].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${notes}
-   ${more.length?`<h3>More circle time ideas from your plans</h3><div class="list">${more.map(rowHTML).join('')}</div><div class="more"><button class="chip" id="circle-all">See all circle time ideas</button></div>`:''}`;
+   ${more.length?`<h3>More circle time ideas from your plans</h3><div class="list">${more.map(i=>rowHTML(i)).join('')}</div><div class="more"><button class="chip" id="circle-all">See all circle time ideas</button></div>`:''}`;
   sheet.setAttribute('aria-label','Circle time');
 }
 function circleText(){
@@ -1260,14 +1389,23 @@ const SGTIP={
 /* the song of the day leans toward the month's themes */
 const SGMON={Jan:/snow|winter|cold|sleep|hibernat|night|star|bear|moon/i,Feb:/love|heart|friend|hug|feel|together|kiss|family/i,Mar:/wind|rain|grow|garden|seed|frog|duck|kite/i,Apr:/rain|garden|flower|bug|bee|spider|frog|duck|egg|bunny|chick|pollito/i,May:/garden|flower|bee|butterfl|grow|farm|sun|bird|mama/i,Jun:/sun|sea|fish|swim|boat|row|bubble|duck/i,Jul:/sun|sea|fish|swim|boat|row|picnic|bubble|ant|star/i,Aug:/sun|water|fish|train|bus|wheels|truck|going/i,Sep:/hello|friend|apple|name|together|bus|morning|buenos/i,Oct:/leaf|leaves|pumpkin|apple|owl|moon|night|bear|cave/i,Nov:/thank|family|together|leaf|leaves|bread|farm|gracias|bear/i,Dec:/bear|star|light|snow|sleep|night|bell|winter|moon|cave/i};
 S.sg={c:'',rg:'',q:'',lim:60,shuf:0};
+const SGR={};
 function sgInit(){
   const R={};((window.GKRX&&GKRX.songs)||[]).forEach(x=>R[x.k]=x);
   SG.list.forEach(x=>{
     const r=x.r&&R[x.r]; if(r)['w','mv','es'].forEach(f=>{if(!x[f]&&r[f])x[f]=r[f]});
     x.rgx=rgOf(x); x.cs=x.c.split(' '); x.th=fold([x.n,x.w,x.nt,x.mv].filter(Boolean).join(' '));
     x.lc=fold([x.n,x.t,x.by,x.w,x.nt,x.mv,x.es,x.cs.map(c=>SGCAT[c]).join(' '),x.rgx&&REG[x.rgx][0]].filter(Boolean).join(' '));
-    SGK[x.k]=x;
+    SGK[x.k]=x; if(x.r&&!SGR[x.r])SGR[x.r]=x.k;
   });
+}
+/* songs an idea names, like "sing Five Little Ducks": whole names of two words or more */
+const nameN=s=>' '+fold(s).replace(/\([^)]*\)/g,' ').replace(/[^a-z0-9ñ]+/g,' ').trim()+' ';
+let SGN=null;
+function sgNamed(i,skip){
+  if(!SGN)SGN=SG.list.map(x=>[x,[...new Set([x.n,...(x.n.includes('/')?x.n.split('/'):[])].map(nameN).map(n=>n.split(' ').length>5?n.replace(/^ (the|a) /,' '):n))].filter(n=>n.trim().length>=8&&n.trim().split(' ').length>=2)]);
+  const t=nameN(i.t);
+  return SGN.filter(([x,ns])=>!skip.includes(x.k)&&ns.some(n=>t.includes(n))).map(([x])=>x).slice(0,4);
 }
 const PLACE=/^(Hopi tradition|Botswana|Brazil|Puerto Rico)$/, artist=by=>by&&!PLACE.test(by)?by:'';
 const ytOf=(n,by)=>'https://www.youtube.com/results?search_query='+encodeURIComponent(n+' '+(by||'song for kids'));
@@ -1407,6 +1545,7 @@ function showView(v){
 function route(){
   const h=location.hash.slice(1), p=parse(h), wasPush=pushing, wasRep=replacing; pushing=replacing=false;
   clearTimeout(leaving); leaving=0;
+  if(h.startsWith('share=')){if(!D){showView('plan');return}S.inbox=readShare(h.slice(6));S.plWk=THIS;sst=[];hideSheet();S.scroll.plan=0;nav('plan',true);if(S.view==='plan')renderPlan();return}
   if(!p.k){sst=[];hideSheet();showView(p.v);return}
   if(p.k==='song'&&!SGK[p.a]){sst=[];nav(S.view,true);return}
   if(!D&&p.k!=='song')return;
@@ -1420,14 +1559,14 @@ addEventListener('hashchange',route);
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-open],[data-shuf],[data-exa],[data-mat],[data-mon],[data-week],[data-weekid],[data-day],[data-step],[data-say],#rx-shuf,#rx-all,[data-circle],#circle-all,#sh-plan,[data-pladd],[data-pldone],[data-pldel],[data-plto],[data-plgo],[data-plweek],[data-plscroll],#pl-carry,#pl-copy,#sh-copy,#sh-reset,#sh-wake,#shuffle-all,[data-song],[data-sgc],[data-sgrg],[data-sgnav],#sg-shuf,#sg-more,#sg-clear,#sg-qx,#ex-more,#ex-clear,#ex-all,#ex-qx,#ex-older,#open-this-week,#season-btn,#tabs a');
+  const t=e.target.closest('[data-open],[data-shuf],[data-exa],[data-mat],[data-mon],[data-week],[data-weekid],[data-day],[data-step],[data-say],#rx-shuf,#rx-all,#mo-all,[data-monav],[data-circle],#circle-all,#sh-plan,[data-pladd],[data-pldone],[data-pldel],[data-plto],[data-plgo],[data-plweek],[data-plscroll],#pl-carry,#pl-copy,#pl-send,#pl-send2,#pl-in-add,#pl-in-no,#pl-paste-go,#a2hs-go,#a2hs-no,#sh-copy,#sh-reset,#sh-wake,#shuffle-all,[data-song],[data-sgc],[data-sgrg],[data-sgnav],#sg-shuf,#sg-more,#sg-clear,#sg-qx,#ex-more,#ex-clear,#ex-all,#ex-qx,#ex-older,#open-this-week,#season-btn,#tabs a');
   if(!t)return;
   if(t.matches('#tabs a')){if(t.dataset.v===S.view&&!sheet.open){e.preventDefault();scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'})}return}
   if(t.id==='season-btn'){cycleSeason();return}
   if(t.dataset.song){nav('song-'+t.dataset.song);return}
   if(t.dataset.sgc!==undefined){const c=t.dataset.sgc;S.sg.c=S.sg.c===c&&c?'':c;S.sg.lim=60;renderSongs();const b=$(`[data-sgc="${S.sg.c}"]`);if(b)b.focus({preventScroll:true});return}
   if(t.dataset.sgrg){const r=t.dataset.sgrg;S.sg.rg=S.sg.rg===r?'':r;S.sg.lim=60;renderSongs();const b=$(`[data-sgrg="${r}"]`);if(b)b.focus({preventScroll:true});return}
-  if(t.dataset.sgnav){const [f,v]=t.dataset.sgnav.split(':');S.sg={c:'',rg:'',q:'',lim:60,shuf:S.sg.shuf};S.sg[f]=v;S.scroll.songs=0;if(S.view==='songs'&&!sheet.open){renderSongs();scrollTo(0,0)}else nav('songs');return}
+  if(t.dataset.sgnav){const sx=t.dataset.sgnav.indexOf(':'),f=t.dataset.sgnav.slice(0,sx),v=t.dataset.sgnav.slice(sx+1);S.sg={c:'',rg:'',q:'',lim:60,shuf:S.sg.shuf};S.sg[f]=v;S.scroll.songs=0;if(S.view==='songs'&&!sheet.open){renderSongs();scrollTo(0,0)}else nav('songs');return}
   if(t.id==='sg-shuf'){S.sg.shuf++;renderSgDay();const b=$('#sg-shuf');if(b)b.focus({preventScroll:true});$('#sh-live').textContent='';return}
   if(t.id==='sg-more'){S.sg.lim+=60;renderSgList();return}
   if(t.id==='sg-clear'){S.sg.c='';S.sg.rg='';S.sg.q='';S.sg.lim=60;renderSongs();return}
@@ -1440,7 +1579,8 @@ document.addEventListener('click',e=>{
   if(t.id==='rx-shuf'){S.shuf.rx=(S.shuf.rx||0)+1;renderRecipes(true);$('#rx-cards').scrollTo({left:0,behavior:reduce.matches?'auto':'smooth'});return}
   if(t.dataset.circle!==undefined){nav('circle');return}
   if(t.id==='circle-all'){S.ex={a:'',mats:['circle time'],mon:'',q:''};S.lim=60;S.older=false;nav('explore');return}
-  if(t.id==='rx-all'){S.ex={a:'',mats:['recipe cards'],mon:'',q:''};S.lim=60;S.older=false;nav('explore');return}
+  if(t.id==='mo-all'||t.dataset.monav){S.ex={a:'',mats:['everyday moments'],mon:'',q:''};S.lim=60;S.older=false;nav('explore');return}
+  if(t.id==='rx-all'){S.ex={a:'',mats:['all cards'],mon:'',q:''};S.lim=60;S.older=false;nav('explore');return}
   if(t.id==='shuffle-all'){const prev={...S.shuf};AREAS.forEach(a=>S.shuf[a.k]=(S.shuf[a.k]||0)+1);renderTiles(true);toast('New ideas on every card','Undo',()=>{S.shuf=prev;renderTiles(true)});return}
   if(t.dataset.day!==undefined){const d=+t.dataset.day;if(d===S.day)return;S.day=d;S.shuf={};buildToday();renderToday();return}
   if(t.dataset.exa!==undefined){S.ex.a=t.dataset.exa;S.ex.mats=[];S.lim=60;S.older=false;renderExplore();return}
@@ -1468,6 +1608,12 @@ document.addEventListener('click',e=>{
   if(t.dataset.plto){const [w,id]=t.dataset.plto.split('|');plAdd(w,skey(D.ideas[+id]));renderPlan();toast(`Added to ${wkName(w)}`);return}
   if(t.id==='pl-carry'){const lw=addW(THIS,-1),left=plItems(lw).filter(([x])=>!x.d&&!plHas(THIS,x.k)).map(([x])=>x.k);left.forEach(k=>{plDel(lw,k);plAdd(THIS,k)});renderPlan();
     toast(`Brought ${left.length} to this week`,'Undo',()=>{left.forEach(k=>{plDel(THIS,k);plAdd(lw,k)});renderPlan()});return}
+  if(t.id==='pl-send'||t.id==='pl-send2'){sendPlan();return}
+  if(t.id==='pl-in-add'){takeShare();return}
+  if(t.id==='pl-paste-go'){pastePlan();return}
+  if(t.id==='a2hs-go'){if(instEvt){instEvt.prompt();instEvt.userChoice.then(c=>{if(c&&c.outcome==='accepted')store.set('gk-a2hs',1);instEvt=null;renderInstall()}).catch(()=>{})}return}
+  if(t.id==='a2hs-no'){store.set('gk-a2hs',1);renderInstall();return}
+  if(t.id==='pl-in-no'){S.inbox=null;renderPlan();return}
   if(t.id==='pl-copy'){const w=S.plWk||THIS;copyText(planText(w)).then(ok=>toast(ok?`Copied ${wkName(w)}`:'Copying is blocked here'));return}
   if(t.id==='sh-copy'){const p=parse(location.hash.slice(1));if(p.k!=='idea'&&p.k!=='circle')return;copyText(p.k==='circle'?circleText():ideaText(D.ideas[p.a])).then(ok=>{
     $('#sh-live').textContent=ok?'Copied':'Copying is blocked here';if(!ok)return;t.classList.add('done');t.innerHTML=ic('check');setTimeout(()=>{t.classList.remove('done');t.innerHTML=ic('copy')},1600)});return}
@@ -1492,6 +1638,8 @@ $('#ex-q').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
 let sgt;
 $('#sg-q').addEventListener('input',e=>{$('#sg-qx').hidden=!e.target.value;clearTimeout(sgt);sgt=setTimeout(()=>{S.sg.q=e.target.value;S.sg.lim=60;renderSgList()},150)});
 $('#sg-q').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pl-paste'){e.preventDefault();pastePlan()}});
+document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('plpaste'))S.pasteOpen=e.target.open},true);
 const moreIO=new IntersectionObserver(es=>{if(D&&S.view==='explore'&&!$('#ex-more').hidden&&es.some(x=>x.isIntersecting)){S.lim+=60;renderExList()}},{rootMargin:'500px 0px'});
 moreIO.observe($('#ex-more'));
 /* a wide, short header shows the whole tree (hills run on to the left) instead of cropping it to the trunk */
@@ -1535,7 +1683,8 @@ function start(prev){
     D.ideas.forEach(i=>{
       i.m=i.card?SCHOOL.filter(m=>i.mo.includes(m)):[...new Set(i.w.map(id=>W[id].mon))];
       i.mt=mats(i.t); i.lc=i.t.toLowerCase();
-      if(i.card){i.mt.unshift('recipe cards');i.lc+=' recipe '+(i.card.need||[]).join(' ').toLowerCase()}
+      if(i.card){const c=i.card, k=c.kind, tag=k==='moment'?['everyday moments']:['all cards',k==='board'?'magnet board':k==='play'?'play cards':'recipe cards'];
+        i.mt.unshift(...tag);i.lc+=' '+tag.join(' ')+' '+[...(c.need||[]),c.when||'',c.th||'',c.tw||''].join(' ').toLowerCase()}
       if(i.a==='music'&&CIRC.test(i.t)){i.circle=1;i.mt.unshift('circle time');i.lc+=' circle time'}
     });
     KEYS={}; D.ideas.forEach(i=>{const k=skey(i);if(!KEYS[k])KEYS[k]=i});
