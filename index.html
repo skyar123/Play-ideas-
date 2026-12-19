@@ -11,9 +11,14 @@
 <meta name="apple-mobile-web-app-title" content="Ginkgo">
 <meta name="theme-color" content="#d7e3f6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#18213c" media="(prefers-color-scheme: dark)">
 <meta name="claude:search" content="A seasonal play planner for two parents and their twins at home. It turns a year of early childhood lesson plans for infants, toddlers, twos and preschoolers into daily play ideas for the sensory table, art, music, books, outdoor, pretend play, science, math and writing. Pick a weekday and the twins&#39; age, shuffle the ideas, and open any idea for a recipe-style how-to with materials, steps, Spanish words, easier and harder versions, safety notes, and why it matters: how each activity connects to the month's themes and to emotionally responsive, consent-based care. Browse every idea and recipe card by area, material or month. Pastel rainbow cards under an illustrated ginkgo tree that changes with the seasons.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* the two fonts live in the app (SIL Open Font License, see fonts/), so nothing loads from another site */
+@font-face{font-family:Nunito;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/nunito-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Nunito;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/nunito-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Fredoka;font-style:normal;font-weight:500 600;font-stretch:100%;font-display:swap;src:url(fonts/fredoka-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Fredoka;font-style:normal;font-weight:500 600;font-stretch:100%;font-display:swap;src:url(fonts/fredoka-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{color-scheme:light dark;--ink:light-dark(#22304a,#eef2fb);--soft:light-dark(#56627a,#b9c3da);--card:light-dark(#ffffff,#1e2640);--line:light-dark(#e2e7f1,#323c5c);--tink:#1f2a3a;--gold:#f2b93b;
 --a-sensory:#8ccff2;--a-art:#f7a3c4;--a-table:#c4b0f5;--a-music:#ffb38a;--a-outdoor:#b4dc77;--a-blocks:#ffd86b;--a-books:#93ddb4;--a-pretend:#f7c19b;--a-science:#7fd9d0;--a-math:#a9b8f7;--a-writing:#e7b0ee;
 --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
@@ -23,6 +28,8 @@
 [data-season=spring]{--bg:light-dark(#f5fbee,#121d16);--sky1:light-dark(#dcf2d6,#15281f);--sky2:light-dark(#fff3f1,#26303a);--hill1:light-dark(#bde3a5,#22422c);--hill2:light-dark(#d9efc6,#2c4d36);--ground:light-dark(#a8d98a,#3d6b3b);--acc:#ee7fa6}
 [data-season=summer]{--bg:light-dark(#f0faf5,#0f1d19);--sky1:light-dark(#c6ebf8,#102a36);--sky2:light-dark(#fff6d8,#23343a);--hill1:light-dark(#8fd19e,#1f4a35);--hill2:light-dark(#b8e4c0,#285a40);--ground:light-dark(#7cc576,#2f6a3a);--acc:#2fa36b}
 [data-season=fall]{--bg:light-dark(#fff8ea,#1f170e);--sky1:light-dark(#ffe3ae,#2e2010);--sky2:light-dark(#fff5e9,#3a2a1c);--hill1:light-dark(#f1c784,#5a3d1b);--hill2:light-dark(#f8dcae,#6b4a22);--ground:light-dark(#ecc35e,#8a6420);--acc:#e08a1e}
+/* the same colors for phones that cannot read light-dark() */
+@supports not (color:light-dark(#000,#fff)){:root{--ink:#22304a;--soft:#56627a;--card:#ffffff;--line:#e2e7f1}[data-season=winter]{--bg:#f2f5fc;--sky1:#d7e3f6;--sky2:#f7f2fc;--hill1:#c6d4ee;--hill2:#dfe7f7;--ground:#fbfdff}[data-season=spring]{--bg:#f5fbee;--sky1:#dcf2d6;--sky2:#fff3f1;--hill1:#bde3a5;--hill2:#d9efc6;--ground:#a8d98a}[data-season=summer]{--bg:#f0faf5;--sky1:#c6ebf8;--sky2:#fff6d8;--hill1:#8fd19e;--hill2:#b8e4c0;--ground:#7cc576}[data-season=fall]{--bg:#fff8ea;--sky1:#ffe3ae;--sky2:#fff5e9;--hill1:#f1c784;--hill2:#f8dcae;--ground:#ecc35e}@media (prefers-color-scheme:dark){:root{--ink:#eef2fb;--soft:#b9c3da;--card:#1e2640;--line:#323c5c}[data-season=winter]{--bg:#141a2c;--sky1:#18213c;--sky2:#2b2d54;--hill1:#26335a;--hill2:#30406a;--ground:#c9d4ea}[data-season=spring]{--bg:#121d16;--sky1:#15281f;--sky2:#26303a;--hill1:#22422c;--hill2:#2c4d36;--ground:#3d6b3b}[data-season=summer]{--bg:#0f1d19;--sky1:#102a36;--sky2:#23343a;--hill1:#1f4a35;--hill2:#285a40;--ground:#2f6a3a}[data-season=fall]{--bg:#1f170e;--sky1:#2e2010;--sky2:#3a2a1c;--hill1:#5a3d1b;--hill2:#6b4a22;--ground:#8a6420}}}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scrollbar-gutter:stable}
 html:has(#sheet[open]){overflow:hidden}
@@ -103,8 +110,29 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .rcard .ic{width:42px;height:42px;border-radius:14px;background:#ffffffb3;display:grid;place-items:center}
 .rcard .an{font-weight:800;font-size:13px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rcard b{font:500 19px/1.25 Fredoka,Nunito,sans-serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.rcard small{margin-top:auto;padding-top:4px;font-size:13px;font-weight:800;opacity:.75}
+.rcard small{margin-top:auto;padding-top:4px;font-size:13px;font-weight:800;opacity:.85}
 .rcard.pop b,.rcard.pop small{animation:pop .34s ease-out}
+/* photos and videos */
+.ph{position:relative;flex:none;overflow:hidden;display:block;background:#ffffff80}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph>svg{position:absolute;right:5px;bottom:5px;width:20px;height:20px;padding:4px;border-radius:50%;background:#fff;color:#1d2340;fill:currentColor;stroke:none;box-shadow:0 1px 4px #0003}
+.rcard .ph{margin:-12px -13px 4px;width:calc(100% + 26px);height:112px;border-radius:22px 22px 0 0}
+.row .ph{width:54px;height:54px;border-radius:15px;background:var(--c)}
+.row .ph>svg{width:16px;height:16px;padding:3px;right:3px;bottom:3px}
+.tile .ph{width:56px;height:56px;border-radius:16px}
+.tile.big .ph{width:calc(100% + 26px);height:150px;margin:-12px -13px 4px;border-radius:22px 22px 0 0}
+.tile.big .shuf{background:#ffffffe6}
+.hero-card .hm{position:relative;margin:-18px -18px 16px;aspect-ratio:16/10;border-radius:24px 24px 0 0;overflow:hidden;background:#00000014}
+.hm>img,.hm .vbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hm .vbox{all:unset;box-sizing:border-box;position:absolute;inset:0;cursor:pointer;display:block}
+.hm .vbox:focus-visible{outline:3px solid var(--tink);outline-offset:-4px}
+.hm .pl{position:absolute;inset:0;margin:auto;width:66px;height:66px;border-radius:50%;background:#ffffffeb;display:grid;place-items:center;box-shadow:0 6px 20px #0005}
+.hm .pl svg{width:28px;height:28px;fill:#1d2340;stroke:none;margin-left:4px}
+.hm .vl{position:absolute;left:10px;top:10px;background:#fff;color:#1d2340;border-radius:999px;padding:5px 12px;font-weight:800;font-size:14px;box-shadow:0 2px 8px #0003}
+.hm .cr{position:absolute;right:8px;bottom:8px;background:#0009;color:#fff;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;text-decoration:none}
+.hm iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.month .mph{display:block;margin:-16px -16px 12px;height:128px;overflow:hidden}
+.month .mph img{width:100%;height:100%;object-fit:cover;display:block}
 #rx-all{display:block;margin:2px 0 4px}
 .sub{margin:-4px 0 12px;color:var(--soft);font-weight:600;font-size:15px}
 .rhythm{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:20px;padding:12px 14px;margin-top:10px;box-shadow:0 1px 0 var(--line);border:0;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .12s;-webkit-tap-highlight-color:transparent}
@@ -131,7 +159,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .tile .an{font-weight:800;font-size:13px;opacity:.85}
 .tile .tx{font-weight:700;font-size:16px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .tile.big .tx{font-family:Fredoka,sans-serif;font-weight:500;font-size:clamp(21px,3vw,26px);line-height:1.25;-webkit-line-clamp:4}
-.tile .src{font-size:13px;font-weight:800;opacity:.72;margin-top:auto;padding-top:4px}
+.tile .src{font-size:13px;font-weight:800;opacity:.85;margin-top:auto;padding-top:4px}
 .tile .shuf{position:absolute;top:9px;right:9px;border:0;width:44px;height:44px;border-radius:50%;background:#ffffffb3;color:var(--tink);display:grid;place-items:center;transition:transform .12s}
 .tile .shuf:active{transform:scale(.88)}
 .tile.pop .tx,.tile.pop .fill,.tile.pop .src{animation:pop .34s ease-out}
@@ -142,7 +170,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .tile.sk .bar2+.bar2{width:58%}
 @keyframes sk{50%{opacity:.45}}
 .fill{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.fill span{background:#ffffffa6;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800}
-.fill em{font-style:normal;font-size:13px;font-weight:800;opacity:.7;align-self:center}
+.fill em{font-style:normal;font-size:13px;font-weight:800;opacity:.85;align-self:center}
 .notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin-bottom:16px}
 .note{background:var(--card);border-radius:20px;padding:12px 16px;box-shadow:0 1px 0 var(--line)}
 .note summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;min-height:44px}.note .nl{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px}
@@ -170,13 +198,13 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
   <div id="rx-sec" hidden>
     <div class="bar"><h2>Cards to try</h2><button class="chip" id="rx-shuf" aria-label="Show other cards"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg><span>More</span></button></div>
     <p class="sub" id="rx-sub"></p>
-    <div class="scroller rcards" id="rx-cards" role="list"></div>
+    <div class="scroller rcards" id="rx-cards"></div>
     <button class="lnk" id="rx-all"></button>
   </div>
   <div id="mo-sec" hidden>
     <div class="bar"><h2>Through your day</h2></div>
     <p class="sub" id="mo-sub"></p>
-    <div class="scroller rcards" id="mo-cards" role="list"></div>
+    <div class="scroller rcards" id="mo-cards"></div>
     <button class="lnk" id="mo-all"></button>
   </div>
   <div class="bar"><h2>Grown-up notes this week</h2></div>
@@ -195,7 +223,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .lbl{font-weight:800;font-size:14px;color:var(--soft);margin:14px 0 4px}
 .mats{display:flex;flex-wrap:wrap;gap:6px}
 .mats .chip[aria-pressed=true]{background:var(--acc);color:#fff}
-.chip .n{opacity:.6;font-weight:600}
+.chip .n{opacity:.8;font-weight:600}
 .mats .mrow{display:contents}
 @media(max-width:700px){
   .mats{flex-direction:column;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(-1 * var(--gl)) calc(-1 * var(--gr));padding:4px var(--gr) 6px var(--gl);-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--gl),#000 calc(100% - var(--gr)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--gl),#000 calc(100% - var(--gr)),transparent)}
@@ -301,8 +329,8 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .sgneed .chip{border-radius:16px;justify-content:center;text-align:center;line-height:1.2;padding:8px 10px;min-height:56px;gap:6px}
 @media (max-width:380px){.sgneed .chip{font-size:14px;padding:8px 6px;flex-direction:column;gap:4px}}
 .sgneed .chip .dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
-#sg-cats .chip .n,.sgneed .chip .n{font-size:13px;opacity:.7}
-#sg-recs h3{font-size:20px;margin:22px 0 4px}#sg-recs p{margin:0 0 10px;color:var(--soft);font-weight:700}
+#sg-cats .chip .n,.sgneed .chip .n{font-size:13px;opacity:.8}
+#sg-recs h2{font-size:20px;margin:22px 0 4px}#sg-recs p{margin:0 0 10px;color:var(--soft);font-weight:700}
 .sgfoot{color:var(--soft);font-weight:700;font-size:14px;line-height:1.45;margin:18px 0 8px}
 .sgwords{white-space:pre-line;font-weight:700;font-size:18px;line-height:1.55;background:color-mix(in srgb,var(--a-music) 16%,var(--card));border-radius:16px;padding:12px 16px;margin:0}
 .sgnote{background:var(--card);border-radius:16px;padding:10px 14px;margin:10px 0 0;box-shadow:0 1px 0 var(--line);font-weight:700}
@@ -311,7 +339,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .sh .sghear{display:grid;gap:10px;margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .sh .sghear .cardbtn{color:inherit;text-decoration:none}
 .nic.sp,.row .ic.sp,.plcard .ic.sp{background:#1ed760;color:#0b1f12}.nic.yt{background:#ffb0a6;color:var(--tink)}
-#sg-pl .sgplh{display:flex;align-items:baseline;gap:10px;margin:20px 0 4px}#sg-pl h3{font-size:20px;margin:0}#sg-pl .sgplh small{color:var(--soft);font-weight:700;font-size:13px}
+#sg-pl .sgplh{display:flex;align-items:baseline;gap:10px;margin:20px 0 4px}#sg-pl h2{font-size:20px;margin:0}#sg-pl .sgplh small{color:var(--soft);font-weight:700;font-size:13px}
 .plcard{flex:none;width:176px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:var(--card);border-radius:18px;padding:12px 14px;box-shadow:0 1px 0 var(--line);color:inherit;text-decoration:none;transition:transform .12s}
 .plcard:active{transform:scale(.97)}.plcard:focus-visible{outline:3px solid var(--acc)}
 .plcard .ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center}.plcard .ic .i{width:20px;height:20px}
@@ -328,7 +356,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .month{border-radius:24px;padding:16px;color:var(--tink);position:relative;overflow:hidden;scroll-margin-top:calc(var(--sat) + 12px)}
 .month>*:not(.leafbg){position:relative}
 .month.now{box-shadow:0 0 0 4px var(--ink)}
-.month h3{font-size:26px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.month h2{font-size:26px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .month .tag{font-family:Nunito,sans-serif;font-size:13px;font-weight:800;background:#ffffffb3;border-radius:999px;padding:2px 10px}
 .month ul{margin:8px 0 10px;padding-left:18px;font-weight:700}
 .month .wks{display:flex;flex-wrap:wrap;gap:6px}.month .wks button{border:0;border-radius:999px;background:#ffffffb8;color:var(--tink);font-weight:800;padding:8px 14px;min-height:44px;transition:transform .12s}
@@ -345,7 +373,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <style>
 .layers{display:grid;gap:10px;margin-bottom:22px}
 .layer{border-radius:24px;padding:16px;color:var(--tink)}
-.layer h3{font-size:22px}.layer .q{font-weight:800;margin:4px 0 10px}
+.layer h2{font-size:22px}.layer .q{font-weight:800;margin:4px 0 10px}
 .letters{display:flex;flex-wrap:wrap;gap:8px}
 .letters details{background:#ffffffb3;border-radius:16px;padding:8px 12px}
 .letters summary{cursor:pointer;list-style:none;font-weight:800;min-height:28px}.letters summary::-webkit-details-marker{display:none}
@@ -526,13 +554,15 @@ dialog#sheet.out::backdrop{opacity:0;transition:opacity .22s}
 <script src="recipes.js"></script>
 <script src="home-cards.js"></script>
 <script src="songs.js"></script>
+<script src="media.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const linkify=s=>esc(s).replace(/https?:\/\/[^\s)<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u.length>42?u.slice(0,40)+'...':u}</a>`);
 const noUrl=s=>s.replace(/https?:\/\/\S+/g,'').replace(/\s+[:\-]\s*$/,'').trim();
-const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* saved on this phone only; if the phone will not save (storage full or switched off), say so once instead of failing quietly */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){if(!store.warned){store.warned=1;setTimeout(()=>toast('This phone is not saving changes right now. Its storage may be full or switched off.'),300)}return false}}};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 
 const P={
@@ -646,13 +676,22 @@ const wkN=k=>Math.round((kdate(k)-kdate(THIS))/6048e5);
 function wkRange(k){const a=kdate(k),b=kdate(k);b.setDate(a.getDate()+4);return `${MONS[a.getMonth()]} ${a.getDate()} to ${a.getMonth()===b.getMonth()?'':MONS[b.getMonth()]+' '}${b.getDate()}`}
 function wkRel(k){const n=wkN(k);return n===0?'This week':n===1?'Next week':n===-1?'Last week':n>1?`In ${n} weeks`:`${-n} weeks ago`}
 const wkName=k=>k==='later'?'someday':{0:'this week',1:'next week','-1':'last week'}[wkN(k)]||'the week of '+wkRange(k);
-let PL=store.get('gk-plan',null), KEYS={};
+/* a damaged save can never stop the app from opening: keep every entry that still makes sense */
+const cleanList=l=>Array.isArray(l)?l.filter(x=>x&&typeof x==='object'&&typeof x.k==='string').map(x=>x.d?{k:x.k,d:1}:{k:x.k}):[];
+function cleanPlan(p){
+  if(!p||typeof p!=='object'||!p.w||typeof p.w!=='object'||Array.isArray(p.w)||!Array.isArray(p.later))return null;
+  const w={}; for(const k in p.w)if(/^\d{4}-\d{2}-\d{2}$/.test(k)){const l=cleanList(p.w[k]);if(l.length)w[k]=l}
+  return {w,later:cleanList(p.later)};
+}
+let PL=cleanPlan(store.get('gk-plan',null)), KEYS={};
 /* ideas saved before the plan existed move to Someday, so nothing is lost */
-if(!PL||!PL.w||typeof PL.w!=='object'||!Array.isArray(PL.later)){PL={w:{},later:store.get('gk-saved',[]).filter(k=>typeof k==='string').map(k=>({k}))};store.set('gk-plan',PL)}
+if(!PL){const old=store.get('gk-saved',[]);PL={w:{},later:(Array.isArray(old)?old:[]).filter(k=>typeof k==='string').map(k=>({k}))};store.set('gk-plan',PL)}
 const plOf=w=>w==='later'?PL.later:(PL.w[w]||[]);
 const plHas=(w,k)=>plOf(w).some(x=>x.k===k);
 const plWeeks=k=>Object.keys(PL.w).filter(w=>PL.w[w].some(x=>x.k===k)).sort();
-function plSave(){for(const w in PL.w)if(!PL.w[w].length)delete PL.w[w];store.set('gk-plan',PL);badge()}
+function plSave(){for(const w in PL.w)if(!PL.w[w].length)delete PL.w[w];if(store.set('gk-plan',PL))keepSafe();badge()}
+/* ask the phone to keep the plan even when it runs low on space */
+function keepSafe(){if(keepSafe.asked||!navigator.storage||!navigator.storage.persist)return;keepSafe.asked=1;navigator.storage.persisted().then(p=>p||navigator.storage.persist()).catch(()=>{})}
 function plAdd(w,k,at){
   if(plHas(w,k))return;
   const list=w==='later'?PL.later:(PL.w[w]=PL.w[w]||[]), x={k};
@@ -796,7 +835,7 @@ function fillHTML(i){
 function tileHTML(a,pop){
   const A=AR[a], p=pick(a); if(!p)return '';
   const i=p.i, big=a==='sensory';
-  return `<article class="tile${big?' big':''}${pop?' pop':''}" style="--c:${col(a)}"><button class="open" data-open="${i.id}"><span class="ic">${ic(a)}</span><span class="an">${esc(A.n)}</span><span class="tx">${esc(noUrl(i.t))}</span>${big?fillHTML(i):''}${p.why?`<span class="src">${esc(p.why)}</span>`:''}</button><button class="shuf" data-shuf="${a}" aria-label="Another ${esc(A.n.toLowerCase())} idea">${ic('shuffle')}</button></article>`;
+  return `<article class="tile${big?' big':''}${pop?' pop':''}" style="--c:${col(a)}"><button class="open" data-open="${i.id}">${phHTML(phOf(i),big,!!vidOfCard(i))||`<span class="ic">${ic(a)}</span>`}<span class="an">${esc(A.n)}</span><span class="tx">${esc(noUrl(i.t))}</span>${big?fillHTML(i):''}${p.why?`<span class="src">${esc(p.why)}</span>`:''}</button><button class="shuf" data-shuf="${a}" aria-label="Another ${esc(A.n.toLowerCase())} idea">${ic('shuffle')}</button></article>`;
 }
 function renderTiles(popAll,popOne){
   $('#tiles').innerHTML=AREAS.map(a=>tileHTML(a.k,popAll||popOne===a.k)).join('')||'<div class="empty">No ideas for this age yet. Try another age.</div>';
@@ -826,7 +865,7 @@ function renderRecipes(pop){
   const off=((S.shuf.rx||0)*RXN)%list.length, show=[...list,...list].slice(off,off+Math.min(RXN,list.length));
   const g=curAge(), inMon=list.filter(i=>i.m.includes(TODAY.mon)).length;
   $('#rx-sub').textContent=`Your recipe cards, play cards and magnet board ideas, step by step${g?`, picked for ${g[0].replace(/ old$/,'')}`:''}${inMon?`. ${MFULL[TODAY.mon]} ones come first`:''}.`;
-  $('#rx-cards').innerHTML=show.map(i=>`<button class="rcard${pop?' pop':''}" role="listitem" data-open="${i.id}" style="--c:${col(i.a)}"><span class="ic">${ic(i.a)}</span><span class="an">${esc(AR[i.a].n)} · ${esc(cardKind(i).toLowerCase())}</span><b>${esc(i.t)}</b><small>${esc(bestFor(i))}</small></button>`).join('');
+  $('#rx-cards').innerHTML=show.map(i=>`<button class="rcard${pop?' pop':''}" data-open="${i.id}" style="--c:${col(i.a)}">${thumbHTML(i)}<span class="an">${esc(AR[i.a].n)} · ${esc(cardKind(i).toLowerCase())}</span><b>${esc(i.t)}</b><small>${esc(bestFor(i))}</small></button>`).join('');
   $('#rx-shuf').hidden=list.length<=RXN;
   $('#rx-all').textContent=`See all ${list.length} cards`;
 }
@@ -840,7 +879,7 @@ function renderMoments(){
   const show=order(list,new Date().toDateString()+'mo').map(i=>[rank(i),i]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
   const part=h<5||h>=21?'tonight':h<12?'this morning':h<17?'this afternoon':'this evening';
   $('#mo-sub').textContent=`Diapers, meals, car seats, bath and bedtime: small ways to make the parts of the day you do over and over feel connected. The ones for ${part} come first.`;
-  $('#mo-cards').innerHTML=show.map(i=>`<button class="rcard" role="listitem" data-open="${i.id}" style="--c:${col(i.a)}"><span class="ic">${ic(i.a)}</span><span class="an">${esc(i.card.when)}${sel&&now(i)?' · now':''}</span><b>${esc(i.t)}</b><small>${esc(i.card.why[0])}</small></button>`).join('');
+  $('#mo-cards').innerHTML=show.map(i=>`<button class="rcard" data-open="${i.id}" style="--c:${col(i.a)}">${thumbHTML(i)}<span class="an">${esc(i.card.when)}${sel&&now(i)?' · now':''}</span><b>${esc(i.t)}</b><small>${esc(i.card.why[0])}</small></button>`).join('');
   $('#mo-all').textContent=`See all ${list.length} everyday moments`;
 }
 function renderToday(){
@@ -880,6 +919,37 @@ function renderExplore(){
   if($('#ex-q').value!==e.q)$('#ex-q').value=e.q;
   renderExList();
 }
+/* real photos (Pexels, checked by hand) for every idea, card, song and month, and short YouTube videos for some cards and songs */
+const MD=Object.assign({p:[],cr:{},i:'',c:{},s:{},a:{},m:{},v:{c:{},s:{}}},window.GKMEDIA||{});
+const B36='0123456789abcdefghijklmnopqrstuvwxyz';
+const vidOfCard=i=>i&&i.card&&MD.v.c[i.card.id]||null, vidOfSong=x=>x&&MD.v.s[x.k]||null;
+function phOf(i){
+  if(!i)return null; let n=null;
+  if(i.card)n=MD.c[i.card.id]; else if(i.id*2+1<MD.i.length)n=B36.indexOf(MD.i[i.id*2])*36+B36.indexOf(MD.i[i.id*2+1]);
+  if(n==null||n<0){const a=MD.a[i.a];n=a&&a.length?a[i.id%a.length]:null}
+  return n==null?null:MD.p[n]||null;
+}
+const phSong=x=>x&&MD.s[x.k]!=null?MD.p[MD.s[x.k]]:null, phMon=m=>MD.m[m]!=null?MD.p[MD.m[m]]:null;
+const tURL=p=>`img/t/${p}.webp`, hURL=p=>`img/h/${p}.webp`, crURL=p=>`https://www.pexels.com/photo/${MD.cr[p]||'photo'}-${p}/`;
+const ytImg=id=>`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
+/* a small photo for lists and tiles; big=true uses the wide photo */
+const phHTML=(p,big,play)=>p?`<span class="ph"><img src="${big?hURL(p):tURL(p)}" alt="" loading="lazy" decoding="async">${play?PLAY:''}</span>`:'';
+/* the big picture at the top of a page: the video when there is one, the photo when not */
+function heroMedia(p,v,what,label){
+  if(v){const [id,by,len,st]=v;
+    return `<div class="hm"><button class="vbox" type="button" data-yt="${id}" data-yst="${st||0}" data-ytt="${esc(what)}" aria-label="Play the video: ${esc(label)}${len?', '+esc(len):''}"><img src="${ytImg(id)}"${p?` data-fb="${hURL(p)}"`:''} alt="" loading="lazy" referrerpolicy="no-referrer"><span class="pl">${PLAY}</span><span class="vl">${esc(label)}${len?' · '+esc(len):''}</span></button>${by?`<span class="cr">${esc(by)} on YouTube</span>`:''}</div>`}
+  return p?`<div class="hm"><img src="${hURL(p)}" alt="" decoding="async"><a class="cr" href="${crURL(p)}" target="_blank" rel="noopener">Photo: Pexels</a></div>`:'';
+}
+const thumbHTML=i=>phHTML(phOf(i),true,!!vidOfCard(i))||`<span class="ic">${ic(i.a)}</span>`;
+function playVid(b){
+  if(!navigator.onLine){toast('Videos need a connection. The steps below work offline.');return}
+  const f=document.createElement('iframe');
+  f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&playsinline=1&rel=0&modestbranding=1${+b.dataset.yst?'&start='+b.dataset.yst:''}`;
+  f.title=b.dataset.ytt||'Video'; f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true; f.referrerPolicy='strict-origin-when-cross-origin';
+  const cr=b.parentNode&&b.parentNode.querySelector('.cr'); if(cr)cr.remove();
+  b.replaceWith(f);
+}
 const areaOf=i=>i.card&&i.card.kind==='moment'&&i.card.when?i.card.when:AR[i.a].n;
 const KINDN={recipe:'Recipe',board:'Magnet board',moment:'Everyday moment',play:'Play card'};
 const cardKind=i=>i.card?(KINDN[i.card.kind]||'Recipe card'):'';
@@ -887,7 +957,7 @@ function rowHTML(i,tag){
   const ms=SCHOOL.filter(m=>i.m.includes(m)), f=fitOf(i);
   const when=i.card?cardKind(i):ms.length>3?`${ms.slice(0,3).join(', ')} +${ms.length-3}`:ms.join(', ');
   const age=f===3?`Needs older hands, from ${fmtM(agOf(i).min)}`:bandOf(i);
-  return `<button class="row" data-open="${i.id}" style="--c:${col(i.a)}"><span class="ic">${ic(i.a)}</span><span><b>${esc(noUrl(i.t))}</b><small>${[areaOf(i),age,when,tag===undefined?plTag(i):tag].filter(Boolean).map(esc).join(' · ')}</small></span></button>`;
+  return `<button class="row" data-open="${i.id}" style="--c:${col(i.a)}">${phHTML(phOf(i),false,!!vidOfCard(i))||`<span class="ic">${ic(i.a)}</span>`}<span><b>${esc(noUrl(i.t))}</b><small>${[areaOf(i),age,when,tag===undefined?plTag(i):tag].filter(Boolean).map(esc).join(' · ')}</small></span></button>`;
 }
 function renderExList(){
   const base=exBase(), list=exFiltered(base), e=S.ex, a=e.a?AR[e.a].n.toLowerCase():'play';
@@ -911,8 +981,9 @@ function renderYear(){
   const cur=TODAY.mon;
   $('#months').innerHTML=SCHOOL.map(m=>{
     const ov=D.overview[m]||{themes:[],note:''}, ws=[...new Set(D.weeks.filter(w=>w.mon===m).map(w=>w.wk))].sort((a,b)=>a-b);
-    return `<article class="month m-${SEASON_OF(m)}${m===cur?' now':''}"><svg class="leafbg" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">${P.leaf.replace(/<path d="M12 21v-7.5"\/>/,'')}</svg>
-      <h3>${esc(MFULL[m])}${m===cur?'<span class="tag">now</span>':''}${ov.note?`<span class="tag">${esc(ov.note)}</span>`:''}</h3>
+    const mp=phMon(m);
+    return `<article class="month m-${SEASON_OF(m)}${m===cur?' now':''}">${mp?`<span class="mph"><img src="${hURL(mp)}" alt="" loading="lazy" decoding="async"></span>`:''}<svg class="leafbg" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">${P.leaf.replace(/<path d="M12 21v-7.5"\/>/,'')}</svg>
+      <h2>${esc(MFULL[m])}${m===cur?'<span class="tag">now</span>':''}${ov.note?`<span class="tag">${esc(ov.note)}</span>`:''}</h2>
       <ul>${ov.themes.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
       <div class="wks">${ws.map(n=>`<button data-week="${m}|${n}"${m===cur&&n===TODAY.wk?' class="cw" aria-current="date"':''}>${n===0?'First week':'Week '+n}</button>`).join('')}</div></article>`}).join('');
 }
@@ -923,7 +994,7 @@ function renderCalm(){
   const desc=bb?bb.items.map(x=>x.text):[];
   const cols=['var(--a-sensory)','var(--a-art)','var(--a-outdoor)'];
   const states=D.brain.filter(b=>!b.title.startsWith('Building'));
-  $('#layers').innerHTML=states.map((s,ix)=>`<div class="layer" style="background:${cols[ix%3]}"><h3>${esc(s.title)} <span style="font-size:15px;opacity:.75">${esc(s.items.map(x=>x.letter).join(''))}</span></h3><div class="q">${esc(desc[ix]||'')}</div><div class="letters">${s.items.map(x=>`<details><summary><b>${esc(x.letter)}</b>${esc(x.text.split('(')[0])}</summary>${x.text.includes('(')?`<div>${esc('('+x.text.split('(').slice(1).join('('))}</div>`:''}</details>`).join('')}</div></div>`).join('')+(desc[3]?`<div class="tip">${esc(desc[3])}</div>`:'');
+  $('#layers').innerHTML=states.map((s,ix)=>`<div class="layer" style="background:${cols[ix%3]}"><h2>${esc(s.title)} <span style="font-size:15px;opacity:.85">${esc(s.items.map(x=>x.letter).join(''))}</span></h2><div class="q">${esc(desc[ix]||'')}</div><div class="letters">${s.items.map(x=>`<details><summary><b>${esc(x.letter)}</b>${esc(x.text.split('(')[0])}</summary>${x.text.includes('(')?`<div>${esc('('+x.text.split('(').slice(1).join('('))}</div>`:''}</details>`).join('')}</div></div>`).join('')+(desc[3]?`<div class="tip">${esc(desc[3])}</div>`:'');
   $('#skills').innerHTML=D.toolbox.map(t=>`<article class="skill"><h3>${esc(t.skill)}</h3><div class="pw">${esc(t.why)}</div><dl>
     <dt>Power</dt><dd><b>${esc(t.power)}</b>${t.powerLine?': '+esc(t.powerLine):''}</dd>
     <dt>Brain smart</dt><dd>${esc(t.brain)}</dd>
@@ -979,7 +1050,11 @@ function renderInstall(){
   const how=instEvt?'It opens like an app and works without a signal.':isIOS?'In Safari, tap Share, then Add to Home Screen. It opens like an app and works without a signal. The home screen copy keeps its own plan, so use Send in Plan to move yours over.':'Open the browser menu, then Add to Home screen. It opens like an app and works without a signal.';
   el.innerHTML=`<span class="nic">${$('.brand svg').outerHTML}</span><span><b>Keep it on your home screen</b><small>${how}</small></span><span class="btns">${instEvt?'<button class="chip pri" id="a2hs-go">Add it</button>':''}<button class="chip" id="a2hs-no">${instEvt?'Not now':'Got it'}</button></span>`;
 }
-if('serviceWorker' in navigator&&!inFrame&&/^https?:$/.test(location.protocol)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+if('serviceWorker' in navigator&&!inFrame&&/^https?:$/.test(location.protocol)){try{navigator.serviceWorker.register('sw.js').catch(()=>{});
+  /* once the app is installed for offline use, save the small photos too, so lists keep their pictures without a signal */
+  navigator.serviceWorker.ready.then(r=>{if(r.active&&navigator.onLine)setTimeout(()=>r.active.postMessage('warm'),4000)}).catch(()=>{})}catch(e){}}
+/* a photo that cannot load (no signal yet) hides quietly instead of showing a broken picture */
+document.addEventListener('error',e=>{const t=e.target; if(!t||t.tagName!=='IMG')return; if(t.dataset.fb){t.src=t.dataset.fb;t.removeAttribute('data-fb');return} const box=t.closest('.hm,.mph'); if(box&&!box.querySelector('.vbox'))box.remove(); else t.style.visibility='hidden'},true);
 /* ---------- sharing the plan between two phones, with a link and no accounts ----------
    #share=1_20261221.abc12.~def34_s.ghi56 : version, then each week (yyyymmdd, or s for Someday)
    with short codes for its ideas (~ marks done). The other phone looks the codes up in its own ideas. */
@@ -1063,7 +1138,8 @@ const sheet=$('#sheet');
 /* ticks on the shopping list and steps, kept per idea on this device */
 let done=store.get('gk-done',{});
 if(!done||typeof done!=='object'||Array.isArray(done))done={};
-const doneOf=i=>{const d=done[skey(i)];return{n:(d&&d.n)||[],s:(d&&d.s)||[]}};
+for(const k in done)if(!done[k]||typeof done[k]!=='object')delete done[k];
+const doneOf=i=>{const d=done[skey(i)],ok=a=>Array.isArray(a)?a.filter(Number.isInteger):[];return{n:ok(d&&d.n),s:ok(d&&d.s)}};
 function setDone(i,kind,ix,on){
   const k=skey(i), d=doneOf(i);
   d[kind]=on?[...new Set([...d[kind],ix])]:d[kind].filter(x=>x!==ix);
@@ -1173,7 +1249,7 @@ function ideaSheet(id){
   const like=D.ideas.filter(j=>j.a===i.a&&j.id!==i.id&&ageOK(j)).map(j=>[j,j.mt.filter(m=>i.mt.includes(m)).length]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||seedOf(String(a[0].id))-seedOf(String(b[0].id))).slice(0,6).map(x=>x[0]);
   const tags=[...new Set([...(i.g||[]),...A.dom])];
   const orig=i.card?({recipe:'A recipe from your collection',board:'For the magnet board',play:'A play card for the two of them',moment:'An everyday moment'}[i.card.kind]||'An activity card from your collection'):`In your plans as ${A.o}${days.length?' · '+days.join(', '):''}`;
-  $('#sh-body').innerHTML=`<div class="hero-card" style="--c:${col(i.a)}"><div class="an"><span class="ic">${ic(i.a)}</span>${esc(areaOf(i))}</div><h2>${linkify(i.t).replace(/\s*\n\s*/g,'<br>')}</h2><div class="orig">${esc(orig)}</div>${RX?`<span class="best">${esc(bestFor(i))}</span>`:''}</div>
+  $('#sh-body').innerHTML=`<div class="hero-card" style="--c:${col(i.a)}">${heroMedia(phOf(i),vidOfCard(i),i.t,'See it done')}<div class="an"><span class="ic">${ic(i.a)}</span>${esc(areaOf(i))}</div><h2>${linkify(i.t).replace(/\s*\n\s*/g,'<br>')}</h2><div class="orig">${esc(orig)}</div>${RX?`<span class="best">${esc(bestFor(i))}</span>`:''}</div>
    ${planbarHTML(i)}
    ${fitHTML(i)}
    ${rx?howHTML(i,rx):ms.length?`<h3>${i.a==='sensory'?'Fill the table with':'You will need'}</h3><div class="tags">${(i.a==='sensory'?[...base,...add]:ms).map(m=>`<span>${esc(m)}</span>`).join('')}</div>`:''}
@@ -1242,7 +1318,7 @@ function weekSheet(id){
   const areas=AREAS.map(a=>[a,[w.areas[a.k],...(w.more||[]).filter(m=>m.a===a.k)].filter(Boolean)]).filter(x=>x[1].length).map(([a,rows])=>
     `<div class="warea" style="--c:${col(a.k)}"><h3><span class="ic">${ic(a.k)}</span>${esc(a.n)}</h3><div class="wrows">${rows.map(cellHTML).join('')}</div></div>`).join('');
   const sc={winter:'sensory',spring:'outdoor',summer:'books',fall:'blocks'}[SEASON_OF(w.mon)];
-  $('#sh-body').innerHTML=`<div class="hero-card" style="--c:var(--a-${sc})"><div class="an"><span class="ic">${ic('cal')}</span>${esc(wkLabel(w))}</div><h2>${esc(w.theme||'Week plan')}</h2><div class="orig">${esc(w.room||'')}${vers.length>1?`${w.room?' · ':''}${vers.length} plans for this week`:''}</div></div>
+  $('#sh-body').innerHTML=`<div class="hero-card" style="--c:var(--a-${sc})">${heroMedia(phMon(w.mon),null)}<div class="an"><span class="ic">${ic('cal')}</span>${esc(wkLabel(w))}</div><h2>${esc(w.theme||'Week plan')}</h2><div class="orig">${esc(w.room||'')}${vers.length>1?`${w.room?' · ':''}${vers.length} plans for this week`:''}</div></div>
    ${vchips}<div class="wgrid" style="margin-top:14px">${areas}</div>
    <h3>Notes on this sheet</h3><div class="notes">${notesHTML(w.notes||{},true)||'<div class="empty">No notes on this sheet.</div>'}</div>`;
   sheet.setAttribute('aria-label',`Week plan, ${wkLabel(w)}`);
@@ -1299,7 +1375,7 @@ function circleSheet(){
   const w0=TODAY.tw[0], n=(w0&&w0.notes)||{}, keep={}; ['erp','belong','consent'].forEach(k=>{if(n[k])keep[k]=n[k]});
   const notes=Object.keys(keep).length?`<div class="plannotes"><small>From your plan, ${esc(wkLabel(w0))}${w0.room?' · '+esc(w0.room):''}</small>${notesHTML(keep)}</div>`:'';
   const more=circleIdeas().slice(0,6);
-  $('#sh-body').innerHTML=`<div class="hero-card" style="--c:var(--a-music)"><div class="an"><span class="ic">${ic('music')}</span>Circle time</div><h2>${esc(r[0])}</h2><div class="orig">A short gathering for the four of you · about 10 minutes</div><span class="best">${esc(DAYF[S.day])}</span></div>
+  $('#sh-body').innerHTML=`<div class="hero-card" style="--c:var(--a-music)">${heroMedia(MD.p[(MD.a.music||[])[0]],null)}<div class="an"><span class="ic">${ic('music')}</span>Circle time</div><h2>${esc(r[0])}</h2><div class="orig">A short gathering for the four of you · about 10 minutes</div><span class="best">${esc(DAYF[S.day])}</span></div>
    <section class="why"><h3><span class="nic">${ic('heart')}</span>Why it matters</h3><p><b>A daily ritual of connection.</b> ${esc(CWHY)}</p>${season}</section>
    <h3>Steps</h3><ol class="csteps">${st.map(stepHTML).join('')}</ol>
    <button class="cardbtn cbsongs" type="button" data-sgnav="c:circle"><span class="nic">${ic('music')}</span><span><b>Find a new song</b><small>${SG.list.filter(x=>/\bcircle\b/.test(x.c)).length} circle time songs, plus calm ones and wiggly ones</small></span>${ic('chev')}</button>${(()=>{const p=PLS.find(x=>x.key==='circle');return p?`<a class="cardbtn cbsongs cbpl" href="${plURL(p)}" target="_blank" rel="noopener"><span class="nic sp">${ic('music')}</span><span><b>Play ${esc(p.n)}</b><small>Your Spotify playlist, ${esc(p.w.toLowerCase())}</small></span>${ic('ext')}</a>`:''})()}
@@ -1333,6 +1409,8 @@ function finishClose(){
   sheet.classList.remove('out'); sheet.style.transform=''; sheet.style.transition='';
   if(sheet.open)sheet.close();
   if(wantWake)setWake(false);
+  /* stop a video or a spoken word when its page closes */
+  $$('#sh-body iframe').forEach(f=>f.remove()); if(canSpeak)try{speechSynthesis.cancel()}catch(e){}
 }
 function hideSheet(){
   if(!sheet.open||sheet.classList.contains('out'))return;
@@ -1410,6 +1488,7 @@ function sgNamed(i,skip){
 }
 const PLACE=/^(Hopi tradition|Botswana|Brazil|Puerto Rico)$/, artist=by=>by&&!PLACE.test(by)?by:'';
 const ytOf=(n,by)=>'https://www.youtube.com/results?search_query='+encodeURIComponent(n+' '+(by||'song for kids'));
+const wordsOf=x=>'https://www.google.com/search?q='+encodeURIComponent(`"${x.n.replace(/\s*\(.*?\)/g,'')}" ${x.es&&/^es\b|\bes\b/.test(x.c)?'letra':'song words'}`);
 const spOf=(n,by)=>'https://open.spotify.com/search/'+encodeURIComponent((n+' '+artist(by)).trim());
 /* your Spotify playlists */
 const PLS=SG.lists||[], plURL=x=>'https://open.spotify.com/playlist/'+x.id;
@@ -1438,12 +1517,13 @@ function renderSgPl(){
   const el=$('#sg-pl'); if(!PLS.length){el.innerHTML='';return}
   const GO=['twins','home','season','age'], picks=plPicks(), rest=PLS.filter(x=>!picks.includes(x)).sort((a,b)=>GO.indexOf(a.g)-GO.indexOf(b.g)), g=S.sg;
   const tag=x=>g.rg&&x.rg===g.rg?REG[g.rg][0]:plTagOf(x);
-  el.innerHTML=`<div class="bar sgplh"><h3>Put on a playlist</h3><small>Your ${PLS.length} on Spotify</small></div><div class="scroller" role="group" aria-label="Your playlists">${[...picks,...rest].map(x=>`<a class="plcard" href="${plURL(x)}" target="_blank" rel="noopener"><span class="ic sp">${ic('music')}</span><b>${esc(x.n)}</b><small>${esc(x.w)}</small>${tag(x)?`<span class="tag">${esc(tag(x))}</span>`:''}</a>`).join('')}</div>`;
+  el.innerHTML=`<div class="bar sgplh"><h2>Put on a playlist</h2><small>Your ${PLS.length} on Spotify</small></div><div class="scroller" role="group" aria-label="Your playlists">${[...picks,...rest].map(x=>`<a class="plcard" href="${plURL(x)}" target="_blank" rel="noopener"><span class="ic sp">${ic('music')}</span><b>${esc(x.n)}</b><small>${esc(x.w)}</small>${tag(x)?`<span class="tag">${esc(tag(x))}</span>`:''}</a>`).join('')}</div>`;
 }
 function sgRow(x){
   const c=x.cs.find(c=>c!==S.sg.c)||x.cs[0];
   const meta=[SGCAT[c],x.t?'Tune: '+x.t:x.by||'',x.w?'with words':''].filter(Boolean);
-  return `<button class="row" data-song="${x.k}" style="--c:var(--a-music)"><span class="ic">${ic('music')}</span><span><b>${esc(x.n)}</b><small>${meta.map(esc).join(' · ')}</small></span></button>`;
+  const v=vidOfSong(x), p=phSong(x);
+  return `<button class="row" data-song="${x.k}" style="--c:var(--a-music)">${v?`<span class="ph"><img src="${ytImg(v[0]).replace('hqdefault','mqdefault')}"${p?` data-fb="${tURL(p)}"`:''} alt="" loading="lazy" referrerpolicy="no-referrer">${PLAY}</span>`:phHTML(p)||`<span class="ic">${ic('music')}</span>`}<span><b>${esc(x.n)}</b><small>${meta.map(esc).join(' · ')}</small></span></button>`;
 }
 function sgDayList(){
   const dk=`${TODAY.now?TODAY.now.toDateString():new Date().toDateString()}song`, mon=TODAY.mon||SCHOOL[0], re=SGMON[mon];
@@ -1478,7 +1558,7 @@ function renderSgList(){
   $('#sg-list').innerHTML=l.length?l.slice(0,g.lim).map(sgRow).join(''):`<div class="empty"><p>No songs match all of those. Try taking one away.</p></div>`;
   $('#sg-more').hidden=l.length<=g.lim;
   const recs=g.c==='listen'&&!g.rg?SG.records.filter(([a,b])=>!g.q.trim()||fold(a+' '+b).includes(fold(g.q.trim()))):[];
-  $('#sg-recs').innerHTML=recs.length?`<h3>Whole records to put on</h3><p>From your music guide. Tap one to find it on Spotify.</p><div class="list">${recs.map(([a,b])=>`<a class="row" href="${spOf(a,b)}" target="_blank" rel="noopener"><span class="ic sp">${ic('music')}</span><span><b>${esc(a)}</b><small>${esc(b)} · Spotify</small></span></a>`).join('')}</div>`:'';
+  $('#sg-recs').innerHTML=recs.length?`<h2>Whole records to put on</h2><p>From your music guide. Tap one to find it on Spotify.</p><div class="list">${recs.map(([a,b])=>`<a class="row" href="${spOf(a,b)}" target="_blank" rel="noopener"><span class="ic sp">${ic('music')}</span><span><b>${esc(a)}</b><small>${esc(b)} · Spotify</small></span></a>`).join('')}</div>`:'';
 }
 function sgTips(x){
   const t=[];
@@ -1490,19 +1570,20 @@ function sgTips(x){
 function sgLike(x){
   return SG.list.filter(y=>y!==x).map(y=>[y.cs.filter(c=>x.cs.includes(c)).length*2+(y.rgx&&y.rgx===x.rgx?1:0)+(y.w?.5:0),seedOf(x.k+'|'+y.k),y]).filter(z=>z[0]>=2).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).map(z=>z[2]);
 }
+const waNote=x=>typeof x.wa=='string'?x.wa:'New words written for this app'+(x.t?', to the tune of '+x.t:'')+'. Change any line to fit your day.';
 function songSheet(k){
   const x=SGK[k], r=x.rgx&&REG[x.rgx];
   $('#sh-actions').innerHTML=`<button class="ib" id="sh-copy" aria-label="Copy this song">${ic('copy')}</button>`;
   const sub=[x.t?'To the tune of '+x.t:'',x.by?'By '+x.by:'',SG.src[x.s]||''].filter(Boolean).join(' · ');
   const like=sgLike(x).slice(0,6), tips=sgTips(x), pl=plFor(x), mv=/\b(move|hands)\b/.test(x.c)||/clap|tap|wave|stomp|jump|march|finger|hands|arms|hug|bounce|sway|spin|dance/i.test((x.mv||'')+' '+(x.nt||''));
-  $('#sh-body').innerHTML=`<div class="hero-card" style="--c:var(--a-music)"><div class="an"><span class="ic">${ic('music')}</span>${esc(x.cs.map(c=>SGCAT[c]).filter(Boolean).join(' · '))}</div><h2>${esc(x.n)}</h2>${sub?`<div class="orig">${esc(sub)}</div>`:''}${r?`<span class="best">${esc(r[0])}</span>`:''}</div>
+  $('#sh-body').innerHTML=`<div class="hero-card" style="--c:var(--a-music)">${heroMedia(phSong(x),vidOfSong(x),x.n,mv?'See the moves':'Hear how it goes')}<div class="an"><span class="ic">${ic('music')}</span>${esc(x.cs.map(c=>SGCAT[c]).filter(Boolean).join(' · '))}</div><h2>${esc(x.n)}</h2>${sub?`<div class="orig">${esc(sub)}</div>`:''}${r?`<span class="best">${esc(r[0])}</span>`:''}</div>
    ${r?`<section class="why"><h3><span class="nic">${ic('heart')}</span>What it does</h3><p>${esc(r[3])}</p></section>`:''}
-   ${x.w?`<h3>Words</h3><p class="sgwords">${esc(x.w.replace(/ \/ /g,'\n'))}</p>`:''}${x.es?`<p class="sgnote">${esc(x.es)}</p>`:''}
+   ${x.w?`<h3>Words</h3><p class="sgwords">${esc(x.w.replace(/ \/ /g,'\n'))}</p>${x.wa?`<p class="sgnote">${esc(waNote(x))}</p>`:''}${x.tl?`<p class="sgnote">${esc(x.tl)}</p>`:''}`:''}${x.es?`<p class="sgnote">${esc(x.es)}</p>`:''}
    ${x.nt?`<h3>What it is</h3><p class="sgp">${esc(x.nt)}</p>`:''}
    ${x.mv?`<h3>How to sing it</h3><p class="sgp">${esc(x.mv)}</p>`:''}
-   ${x.w?'':`<p class="sgsoft">The words are not written out here. Hear it once, then sing it your way.</p>`}
+   ${x.w||/\blisten\b/.test(x.c)?'':`<p class="sgsoft">${x.own?'This song belongs to the people who wrote it, so its words are not printed here. ':''}${vidOfSong(x)?'Play the video above to learn it, or':'Hear it once, or'} find the words in one tap below.</p>`}
    <div class="sghear">${x.t&&!x.by?`<a class="cardbtn" href="${spOf(x.t)}" target="_blank" rel="noopener"><span class="nic sp">${ic('music')}</span><span><b>Hear the tune on Spotify</b><small>${esc(x.t)}, to sing your words over</small></span>${ic('ext')}</a>`:`<a class="cardbtn" href="${spOf(x.n,x.by)}" target="_blank" rel="noopener"><span class="nic sp">${ic('music')}</span><span><b>Listen on Spotify</b><small>${x.w?'A recording to sing along with':'Hear how it goes'}</small></span>${ic('ext')}</a>`}
-   <a class="cardbtn" href="${ytOf(x.n,x.by)}" target="_blank" rel="noopener"><span class="nic yt">${ic('video')}</span><span><b>${mv?'See the moves':'Watch it sung'}</b><small>${mv?'Videos show the hand and body moves':'Videos on YouTube'}</small></span>${ic('ext')}</a></div>
+   <a class="cardbtn" href="${ytOf(x.n,x.by)}" target="_blank" rel="noopener"><span class="nic yt">${ic('video')}</span><span><b>${vidOfSong(x)?'More videos':mv?'See the moves':'Watch it sung'}</b><small>${vidOfSong(x)?'Other ways people sing it, on YouTube':mv?'Videos show the hand and body moves':'Videos on YouTube'}</small></span>${ic('ext')}</a>${x.w||/\blisten\b/.test(x.c)?'':`<a class="cardbtn" href="${wordsOf(x)}" target="_blank" rel="noopener"><span class="nic">${ic('search')}</span><span><b>Find the words</b><small>A web search for the words to ${esc(x.n)}</small></span>${ic('ext')}</a>`}</div>
    ${pl?`<h3>Put on a playlist like it</h3><div class="list">${plRow(pl,plTagOf(pl))}</div>`:''}
    ${tips.length?`<h3>Make it yours</h3><ul class="being sgtips">${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
    ${like.length?`<h3>More songs like this</h3><div class="list">${like.map(sgRow).join('')}</div>`:''}`;
@@ -1512,6 +1593,7 @@ function songText(x){
   const out=[x.n];
   const sub=[x.t?'To the tune of '+x.t:'',x.by?'By '+x.by:''].filter(Boolean).join(', '); if(sub)out.push(sub);
   if(x.w)out.push('',x.w.replace(/ \/ /g,'\n'));
+  if(x.w&&x.wa)out.push('',waNote(x)); if(x.tl)out.push('',x.tl);
   if(x.es)out.push('',x.es);
   if(x.nt)out.push('',x.nt);
   if(x.mv)out.push('','How to sing it: '+x.mv);
@@ -1560,8 +1642,10 @@ addEventListener('hashchange',route);
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-open],[data-shuf],[data-exa],[data-mat],[data-mon],[data-week],[data-weekid],[data-day],[data-step],[data-say],#rx-shuf,#rx-all,#mo-all,[data-monav],[data-circle],#circle-all,#sh-plan,[data-pladd],[data-pldone],[data-pldel],[data-plto],[data-plgo],[data-plweek],[data-plscroll],#pl-carry,#pl-copy,#pl-send,#pl-send2,#pl-in-add,#pl-in-no,#pl-paste-go,#a2hs-go,#a2hs-no,#sh-copy,#sh-reset,#sh-wake,#shuffle-all,[data-song],[data-sgc],[data-sgrg],[data-sgnav],#sg-shuf,#sg-more,#sg-clear,#sg-qx,#ex-more,#ex-clear,#ex-all,#ex-qx,#ex-older,#open-this-week,#season-btn,#tabs a');
+  const t=e.target.closest('[data-yt],[data-retry],[data-open],[data-shuf],[data-exa],[data-mat],[data-mon],[data-week],[data-weekid],[data-day],[data-step],[data-say],#rx-shuf,#rx-all,#mo-all,[data-monav],[data-circle],#circle-all,#sh-plan,[data-pladd],[data-pldone],[data-pldel],[data-plto],[data-plgo],[data-plweek],[data-plscroll],#pl-carry,#pl-copy,#pl-send,#pl-send2,#pl-in-add,#pl-in-no,#pl-paste-go,#a2hs-go,#a2hs-no,#sh-copy,#sh-reset,#sh-wake,#shuffle-all,[data-song],[data-sgc],[data-sgrg],[data-sgnav],#sg-shuf,#sg-more,#sg-clear,#sg-qx,#ex-more,#ex-clear,#ex-all,#ex-qx,#ex-older,#open-this-week,#season-btn,#tabs a');
   if(!t)return;
+  if(t.dataset.retry!==undefined){retry();return}
+  if(t.dataset.yt){playVid(t);return}
   if(t.matches('#tabs a')){if(t.dataset.v===S.view&&!sheet.open){e.preventDefault();scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'})}return}
   if(t.id==='season-btn'){cycleSeason();return}
   if(t.dataset.song){nav('song-'+t.dataset.song);return}
@@ -1639,6 +1723,8 @@ $('#ex-q').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
 let sgt;
 $('#sg-q').addEventListener('input',e=>{$('#sg-qx').hidden=!e.target.value;clearTimeout(sgt);sgt=setTimeout(()=>{S.sg.q=e.target.value;S.sg.lim=60;renderSgList()},150)});
 $('#sg-q').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
+/* on Android, closing the keyboard with Back leaves the search box focused and the tab bar hidden: let go of the box */
+if(window.visualViewport){let vh=visualViewport.height;visualViewport.addEventListener('resize',()=>{const h=visualViewport.height,a=document.activeElement;if(h>vh+120&&a&&(a.id==='ex-q'||a.id==='sg-q'))a.blur();vh=h})}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pl-paste'){e.preventDefault();pastePlan()}});
 document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('plpaste'))S.pasteOpen=e.target.open},true);
 const moreIO=new IntersectionObserver(es=>{if(D&&S.view==='explore'&&!$('#ex-more').hidden&&es.some(x=>x.isIntersecting)){S.lim+=60;renderExList()}},{rootMargin:'500px 0px'});
@@ -1658,10 +1744,41 @@ addEventListener('claude:export',e=>{if(!D)return;
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({ex:S.ex,shuf:S.shuf,day:S.day,plWk:S.plWk,sg:S.sg}));
 
+/* ---------- the app open twice: keep both copies in step instead of one undoing the other ---------- */
+addEventListener('storage',e=>{
+  if(e.storageArea&&e.storageArea!==localStorage)return;
+  if(e.key==='gk-plan'||e.key===null){PL=cleanPlan(store.get('gk-plan',null))||{w:{},later:[]};
+    if(D){badge();renderPlanToday();if(S.view==='plan')renderPlan();const p=parse(location.hash.slice(1));if(sheet.open&&p.k==='idea')planRefresh(D.ideas[p.a])}}
+  if(e.key==='gk-done'||e.key===null){const d=store.get('gk-done',{});done=d&&typeof d==='object'&&!Array.isArray(d)?d:{}}
+  if(e.key==='gk-age'){const a=store.get('gk-age',0);if(Number.isInteger(a)&&a!==S.age)setAge(a)}
+});
+/* ---------- a new day, a new version ----------
+   a phone can keep the app open for days: on a new day it starts fresh, and after a long break it picks up a new version */
+const BOOT=dkey(new Date()), hadSW=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
+const partOf=()=>{const h=new Date().getHours();return h<5||h>=21?0:h<12?1:h<17?2:3};
+let awayAt=0,newVer=false,checked=Date.now(),part=partOf();
+if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadSW)newVer=true});
+function wake(){
+  if(document.hidden){awayAt=Date.now();return}
+  const typing=document.activeElement&&/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName);
+  if(!typing&&(dkey(new Date())!==BOOT||(newVer&&awayAt&&Date.now()-awayAt>18e5))){location.reload();return}
+  if(D&&part!==partOf()){part=partOf();renderMoments()}
+  if(navigator.serviceWorker&&Date.now()-checked>36e5){checked=Date.now();navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})}
+}
+document.addEventListener('visibilitychange',wake);
+addEventListener('pageshow',e=>{if(e.persisted)wake()});
+addEventListener('focus',wake);
+setInterval(()=>{if(!document.hidden&&!sheet.open&&dkey(new Date())!==BOOT)wake()},6e4);
+/* if something breaks, offer a way out instead of a stuck screen */
+let oops=0;
+const ours=x=>!x||String(x).includes(location.origin);
+addEventListener('error',e=>{if(e.target===window&&ours(e.filename)&&!oops++)toast('Something went wrong on this screen','Reload',()=>location.reload())});
+addEventListener('unhandledrejection',e=>{const r=e.reason;if(r&&r.stack&&ours(r.stack)&&!oops++)toast('Something went wrong on this screen','Reload',()=>location.reload())});
+
 /* ---------- boot ---------- */
 $('#tabs').innerHTML=VIEWS.map(([k,l,i])=>`<a href="#${k}" data-v="${k}">${ic(i)}<span>${l}</span>${k==='plan'?'<span class="bd" id="plan-badge" hidden></span>':''}</a>`).join('');
 S.day=WK.todayIdx>=0?WK.todayIdx:0;
-S.season=store.get('gk-season',null);
+{const s=store.get('gk-season',null);S.season=SEAS.includes(s)?s:null}
 $$('.age-sel').forEach(s=>s.innerHTML=AGES.map((a,ix)=>`<option value="${ix}">${a[0]}</option>`).join(''));
 syncAge();
 setSeason(S.season||calSeason());
@@ -1694,8 +1811,16 @@ function start(prev){
     KEYS={}; D.ideas.forEach(i=>{const k=skey(i);if(!KEYS[k])KEYS[k]=i});
     if(prev&&prev.ex)S.ex=Object.assign(S.ex,prev.ex); if(prev&&prev.shuf)S.shuf=prev.shuf; if(prev&&prev.day>=0&&prev.day<5)S.day=prev.day; if(prev&&typeof prev.plWk==='string')S.plWk=prev.plWk; if(prev&&prev.sg)S.sg=Object.assign(S.sg,prev.sg);
     buildToday(); renderToday(); badge(); if(S.view==='songs')renderSgDay(); route();
-  }).catch(err=>{$('#hero-week').textContent='Could not open the lesson plans. Try reloading.';console.error(err)});
+  }).catch(err=>{console.error(err);loadFail()});
 }
+/* no signal the very first time: say so, offer to try again, and try again by itself when the signal comes back */
+function loadFail(){
+  if(D){toast('Something went wrong on this screen','Reload',()=>location.reload());return}
+  $('#hero-week').innerHTML=`Could not open your plans${navigator.onLine?'':' without a signal'}. <button class="lnk" data-retry>Try again</button>`;
+  $('#tiles').innerHTML=`<div class="empty" style="grid-column:1/-1"><p>The ideas show up here once your plans load. After that, they work without a signal too.</p><button class="chip" data-retry>Try again</button></div>`;
+  addEventListener('online',retry);
+}
+function retry(){removeEventListener('online',retry);if(D)return;$('#hero-week').textContent='Loading your plans';renderSkeleton();start({})}
 if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
 }
 </script>
