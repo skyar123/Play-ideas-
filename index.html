@@ -247,6 +247,52 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
   <div class="more"><button class="chip" id="ex-more" hidden>Show more</button></div>
 </section>
 
+<section class="view wrap" id="v-songs" hidden>
+  <div id="sg-day"></div>
+  <div id="sg-pl"></div>
+  <label class="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="sg-q" type="search" placeholder="Search: bear, sleep, clap" aria-label="Search songs" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button type="button" class="clr" id="sg-qx" aria-label="Clear search" hidden><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></label>
+  <div class="lbl" id="sg-need-lbl">What do they need?</div>
+  <div class="sgneed" id="sg-need" role="group" aria-labelledby="sg-need-lbl"></div>
+  <div class="lbl" id="sg-cat-lbl">Kind of song</div>
+  <div class="scroller" id="sg-cats" role="group" aria-labelledby="sg-cat-lbl"></div>
+  <div class="cnt"><span class="count" id="sg-count" role="status"></span><button class="chip" id="sg-clear" hidden>Clear filters</button></div>
+  <div class="list" id="sg-list"></div>
+  <div class="more"><button class="chip" id="sg-more" hidden>Show more</button></div>
+  <div id="sg-recs"></div>
+  <p class="sgfoot">Words are here for the old songs that belong to everyone. For songs someone wrote and owns, you get what the song is about and a quick way to hear it.</p>
+</section>
+<style>
+.sgday{background:color-mix(in srgb,var(--a-music) 28%,var(--card));border-radius:24px;padding:16px 18px;margin-top:14px}
+.sgdh{display:flex;align-items:center;gap:8px;margin:-6px -8px 0 0}.sgdh small{flex:1;font-weight:800;font-size:13px;color:var(--soft)}.sgdh .ib{background:color-mix(in srgb,var(--card) 70%,transparent);box-shadow:none}
+.sgday b{display:block;font:600 22px/1.2 Fredoka,Nunito,sans-serif;margin-top:2px;overflow-wrap:anywhere}
+.sgday .words{white-space:pre-line;font-weight:700;margin:8px 0 0;line-height:1.5}
+.sgday .sgbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sgday .sgbtns .chip:first-child{background:var(--ink);color:var(--bg);box-shadow:none}
+.sgneed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:560px}
+.sgneed .chip{border-radius:16px;justify-content:center;text-align:center;line-height:1.2;padding:8px 10px;min-height:56px;gap:6px}
+@media (max-width:380px){.sgneed .chip{font-size:14px;padding:8px 6px;flex-direction:column;gap:4px}}
+.sgneed .chip .dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+#sg-cats .chip .n,.sgneed .chip .n{font-size:13px;opacity:.7}
+#sg-recs h3{font-size:20px;margin:22px 0 4px}#sg-recs p{margin:0 0 10px;color:var(--soft);font-weight:700}
+.sgfoot{color:var(--soft);font-weight:700;font-size:14px;line-height:1.45;margin:18px 0 8px}
+.sgwords{white-space:pre-line;font-weight:700;font-size:18px;line-height:1.55;background:color-mix(in srgb,var(--a-music) 16%,var(--card));border-radius:16px;padding:12px 16px;margin:0}
+.sgnote{background:var(--card);border-radius:16px;padding:10px 14px;margin:10px 0 0;box-shadow:0 1px 0 var(--line);font-weight:700}
+.sh .sgp{margin:0;line-height:1.55}.sh .sgp+.sgp{margin-top:8px}
+.sh .sgsoft{color:var(--soft);font-weight:700;font-size:14px;margin:10px 0 0}
+.sh .sghear{display:grid;gap:10px;margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.sh .sghear .cardbtn{color:inherit;text-decoration:none}
+.nic.sp,.row .ic.sp,.plcard .ic.sp{background:#1ed760;color:#0b1f12}.nic.yt{background:#ffb0a6;color:var(--tink)}
+#sg-pl .sgplh{display:flex;align-items:baseline;gap:10px;margin:20px 0 4px}#sg-pl h3{font-size:20px;margin:0}#sg-pl .sgplh small{color:var(--soft);font-weight:700;font-size:13px}
+.plcard{flex:none;width:176px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:var(--card);border-radius:18px;padding:12px 14px;box-shadow:0 1px 0 var(--line);color:inherit;text-decoration:none;transition:transform .12s}
+.plcard:active{transform:scale(.97)}.plcard:focus-visible{outline:3px solid var(--acc)}
+.plcard .ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center}.plcard .ic .i{width:20px;height:20px}
+.plcard b{font-weight:800;font-size:15px;line-height:1.25}.plcard small{color:var(--soft);font-weight:700;font-size:13px;line-height:1.3}
+.plcard .tag{margin-top:auto;background:color-mix(in srgb,#1ed760 24%,var(--card));border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800}
+.sgtips li:first-child{background:color-mix(in srgb,var(--a-books) 12%,var(--card));box-shadow:none;font-weight:400}
+.cbsongs{margin-top:14px}.cbsongs .nic{background:var(--a-music)}
+#v-calm .cbsongs{margin:0 0 16px}
+</style>
+
 <style>
 .intro{margin:18px 0 14px;color:var(--soft)}
 .months{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin-bottom:24px}
@@ -285,6 +331,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 </style>
 <section class="view wrap" id="v-calm" hidden>
   <p class="intro">The brain-state and skill notes that sit beside your weekly plans. Safety first, then connection, then learning.</p>
+  <button class="cardbtn cbsongs" type="button" data-sgnav="rg:calm"><span class="nic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span><span><b>Songs to settle down</b><small>Slow, soft songs and lullabies for winding down together</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <div class="layers" id="layers"></div>
   <div class="bar"><h2>Seven skills, with words to say</h2></div>
   <div class="skills" id="skills"></div>
@@ -297,8 +344,9 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 
 <style>
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--card) 96%,transparent);box-shadow:0 -1px 0 var(--line);padding:6px max(8px,var(--sar)) max(8px,var(--sab)) max(8px,var(--sal));transition:transform .2s}
-body:has(#ex-q:focus) nav.tabs{transform:translateY(110%)}
-nav.tabs div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+body:has(#ex-q:focus) nav.tabs,body:has(#sg-q:focus) nav.tabs{transform:translateY(110%)}
+nav.tabs div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+@media (max-width:380px){nav.tabs a{font-size:11px;padding:6px 0}}
 nav.tabs a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px;border-radius:16px;color:var(--soft);text-decoration:none;font-weight:800;font-size:12px;min-height:54px;transition:transform .12s}
 nav.tabs a:active{transform:scale(.92)}
 nav.tabs a[aria-current=page]{color:var(--ink);background:color-mix(in srgb,var(--acc) 22%,transparent)}
@@ -445,6 +493,7 @@ dialog#sheet.out::backdrop{opacity:0;transition:opacity .22s}
 </dialog>
 
 <script src="recipes.js"></script>
+<script src="songs.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -459,6 +508,9 @@ const P={
  art:'<path d="M12 3a9 9 0 1 0 0 18c1.6 0 2.2-1 2.2-2 0-1.3-1.1-1.6-1.1-2.7 0-1 .9-1.5 2-1.5h1.9A4 4 0 0 0 21 10.6C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.4" r="1.2"/>',
  table:'<path d="M4 8h4.2a2.2 2.2 0 1 1 4.2 0H16v4.2a2.2 2.2 0 1 1 0 4.2V20H4z"/>',
  music:'<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+ play:'<path d="M8 5.5v13l10.5-6.5z"/>',
+ video:'<rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10 9.5v5l4.5-2.5z"/>',
+ ext:'<path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/>',
  outdoor:'<path d="M12 21v-7"/><path d="M12 14l-3-3M12 16l3-3"/><path d="M12 3C8 3 5.5 6 5.5 9.2c0 3 2.7 5 6.5 5s6.5-2 6.5-5C18.5 6 16 3 12 3z"/>',
  blocks:'<rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><rect x="8" y="4" width="8" height="8" rx="1.5"/>',
  books:'<path d="M3 5.5c3-1.2 6-1 9 .8V20c-3-1.8-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1-9 .8V20c3-1.8 6-2 9-.8z"/>',
@@ -1120,6 +1172,7 @@ function circleSheet(){
   $('#sh-body').innerHTML=`<div class="hero-card" style="--c:var(--a-music)"><div class="an"><span class="ic">${ic('music')}</span>Circle time</div><h2>${esc(r[0])}</h2><div class="orig">A short gathering for the four of you · about 10 minutes</div><span class="best">${esc(DAYF[S.day])}</span></div>
    <section class="why"><h3><span class="nic">${ic('heart')}</span>Why it matters</h3><p><b>A daily ritual of connection.</b> ${esc(CWHY)}</p>${season}</section>
    <h3>Steps</h3><ol class="csteps">${st.map(stepHTML).join('')}</ol>
+   <button class="cardbtn cbsongs" type="button" data-sgnav="c:circle"><span class="nic">${ic('music')}</span><span><b>Find a new song</b><small>${SG.list.filter(x=>/\bcircle\b/.test(x.c)).length} circle time songs, plus calm ones and wiggly ones</small></span>${ic('chev')}</button>
    <h3>Being with them</h3><ul class="being">${[CONSENT,...CBEING].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${notes}
    ${more.length?`<h3>More circle time ideas from your plans</h3><div class="list">${more.map(rowHTML).join('')}</div><div class="more"><button class="chip" id="circle-all">See all circle time ideas</button></div>`:''}`;
   sheet.setAttribute('aria-label','Circle time');
@@ -1141,7 +1194,7 @@ function circleText(){
 let closeT=0;
 function showSheet(p){
   clearTimeout(closeT); sheet.classList.remove('out'); sheet.style.transform='';
-  if(p.k==='idea')ideaSheet(p.a); else if(p.k==='circle')circleSheet(); else weekSheet(p.a);
+  if(p.k==='idea')ideaSheet(p.a); else if(p.k==='circle')circleSheet(); else if(p.k==='song')songSheet(p.a); else weekSheet(p.a);
   $('#sh-back').hidden=!(sst.length>1&&sst[sst.length-1].p);
   if(!sheet.open)sheet.showModal();
   sheet.scrollTop=0;
@@ -1182,15 +1235,156 @@ sheet.addEventListener('close',()=>{
   top.addEventListener('pointerup',end); top.addEventListener('pointercancel',end);
 }
 
+/* ---------- songs: the library from your songbooks, bear songs, plans and music guide ---------- */
+const SG=window.GKSONGS||{cats:[],src:{},list:[],records:[]}, SGK={}, SGCAT=Object.fromEntries(SG.cats);
+const fold=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+/* what a song does for their bodies, in the words of the plans' brain-state notes */
+const REG={
+ calm:['Settle down','dot','var(--a-sensory)','Slow, soft and close. Good for winding down, for bedtime, and for the quiet after a big feeling. Sing it slower each time through and let your own breathing slow with it.'],
+ org:['Find their focus','dot','var(--a-outdoor)','A steady beat, busy hands and a pattern to follow. Good for gathering together, and for moving from one thing to the next.'],
+ alert:['Get the wiggles out','dot','var(--a-art)','Big moves and a quick beat. Good for a slow morning, a long wait, or after sitting still a while. Finish with something slower so their bodies can come back down.']};
+const rgOf=x=>x.rg||(/\bcalm\b/.test(x.c)?'calm':/\bmove\b/.test(x.c)?'alert':/\b(hands|count|circle|routine)\b/.test(x.c)?'org':'');
+const SGTIP={
+ circle:'Sing it at the same point in circle time every day, so the song tells them what comes next.',
+ calm:'Sing it a little slower and softer each time through. Rock or sway together while you sing.',
+ move:'Do the moves big, then tiny, then fast, then slow. Freeze when the singing stops.',
+ hands:'Go slowly enough for little fingers to follow. Do the moves on their hands, feet or tummies if they would like.',
+ bears:'Let a teddy do the moves, or give each bear a turn to sing along.',
+ feel:'Make up a verse about how someone feels today and what helps: “When you feel sad, you can have a hug.”',
+ count:'Count on your fingers as you sing, and let them hold up the number too.',
+ routine:'Sing it every time you do this job, so the song itself becomes the signal.',
+ es:'Sing it in Spanish and in English. Both count, and the tune helps the words stick.',
+ world:'Tell them where the song comes from, and find that place on a map or globe.',
+ book:'Sing it while you turn the pages, and let them fill in the last word of each line.',
+ listen:'Put it on and just listen together. Sway, rock, or lie on the floor and look at the ceiling.'};
+/* the song of the day leans toward the month's themes */
+const SGMON={Jan:/snow|winter|cold|sleep|hibernat|night|star|bear|moon/i,Feb:/love|heart|friend|hug|feel|together|kiss|family/i,Mar:/wind|rain|grow|garden|seed|frog|duck|kite/i,Apr:/rain|garden|flower|bug|bee|spider|frog|duck|egg|bunny|chick|pollito/i,May:/garden|flower|bee|butterfl|grow|farm|sun|bird|mama/i,Jun:/sun|sea|fish|swim|boat|row|bubble|duck/i,Jul:/sun|sea|fish|swim|boat|row|picnic|bubble|ant|star/i,Aug:/sun|water|fish|train|bus|wheels|truck|going/i,Sep:/hello|friend|apple|name|together|bus|morning|buenos/i,Oct:/leaf|leaves|pumpkin|apple|owl|moon|night|bear|cave/i,Nov:/thank|family|together|leaf|leaves|bread|farm|gracias|bear/i,Dec:/bear|star|light|snow|sleep|night|bell|winter|moon|cave/i};
+S.sg={c:'',rg:'',q:'',lim:60,shuf:0};
+function sgInit(){
+  const R={};((window.GKRX&&GKRX.songs)||[]).forEach(x=>R[x.k]=x);
+  SG.list.forEach(x=>{
+    const r=x.r&&R[x.r]; if(r)['w','mv','es'].forEach(f=>{if(!x[f]&&r[f])x[f]=r[f]});
+    x.rgx=rgOf(x); x.cs=x.c.split(' '); x.th=fold([x.n,x.w,x.nt,x.mv].filter(Boolean).join(' '));
+    x.lc=fold([x.n,x.t,x.by,x.w,x.nt,x.mv,x.es,x.cs.map(c=>SGCAT[c]).join(' '),x.rgx&&REG[x.rgx][0]].filter(Boolean).join(' '));
+    SGK[x.k]=x;
+  });
+}
+const PLACE=/^(Hopi tradition|Botswana|Brazil|Puerto Rico)$/, artist=by=>by&&!PLACE.test(by)?by:'';
+const ytOf=(n,by)=>'https://www.youtube.com/results?search_query='+encodeURIComponent(n+' '+(by||'song for kids'));
+const spOf=(n,by)=>'https://open.spotify.com/search/'+encodeURIComponent((n+' '+artist(by)).trim());
+/* your Spotify playlists */
+const PLS=SG.lists||[], plURL=x=>'https://open.spotify.com/playlist/'+x.id;
+const monNow=()=>TODAY.mon||['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][new Date().getMonth()];
+const plRow=(x,tag)=>`<a class="row" href="${plURL(x)}" target="_blank" rel="noopener"><span class="ic sp">${ic('music')}</span><span><b>${esc(x.n)}</b><small>${['Spotify',x.w,tag].filter(Boolean).map(esc).join(' · ')}</small></span></a>`;
+const plTagOf=x=>x.mons&&x.mons.includes(monNow())?'this season':x.ages&&x.ages.includes(S.age)?'their age':'';
+function plPicks(){
+  const g=S.sg, out=[], add=x=>{if(x&&!out.includes(x))out.push(x)};
+  if(g.rg)add(PLS.find(x=>x.rg===g.rg));
+  if(g.c)add(PLS.find(x=>x.c&&x.c.split(' ').includes(g.c)));
+  add(PLS.find(x=>x.mons&&x.mons.includes(monNow())));
+  if(S.age>0)add(PLS.find(x=>x.ages&&x.ages.includes(S.age)));
+  if(out.length<3)add(PLS.find(x=>x.g==='home'&&x.rg==='calm'));
+  return out.slice(0,3);
+}
+/* the one playlist that best fits a song */
+function plFor(x){
+  const has=c=>x.cs.includes(c), by=f=>PLS.find(f);
+  return (x.rgx==='calm'?by(p=>p.rg==='calm'):has('es')||has('world')?by(p=>p.c&&/\bes\b/.test(p.c)):x.rgx==='alert'||has('move')?by(p=>p.rg==='alert'):has('feel')||has('routine')||has('circle')?by(p=>p.rg==='org'):null)||by(p=>p.mons&&p.mons.includes(monNow()));
+}
+function renderSgPl(){
+  const el=$('#sg-pl'); if(!PLS.length){el.innerHTML='';return}
+  const picks=plPicks(), rest=PLS.filter(x=>!picks.includes(x)), g=S.sg;
+  const tag=x=>g.rg&&x.rg===g.rg?REG[g.rg][0]:plTagOf(x);
+  el.innerHTML=`<div class="bar sgplh"><h3>Put on a playlist</h3><small>Your ${PLS.length} on Spotify</small></div><div class="scroller" role="group" aria-label="Your playlists">${[...picks,...rest].map(x=>`<a class="plcard" href="${plURL(x)}" target="_blank" rel="noopener"><span class="ic sp">${ic('music')}</span><b>${esc(x.n)}</b><small>${esc(x.w)}</small>${tag(x)?`<span class="tag">${esc(tag(x))}</span>`:''}</a>`).join('')}</div>`;
+}
+function sgRow(x){
+  const c=x.cs.find(c=>c!==S.sg.c)||x.cs[0];
+  const meta=[SGCAT[c],x.t?'Tune: '+x.t:x.by||'',x.w?'with words':''].filter(Boolean);
+  return `<button class="row" data-song="${x.k}" style="--c:var(--a-music)"><span class="ic">${ic('music')}</span><span><b>${esc(x.n)}</b><small>${meta.map(esc).join(' · ')}</small></span></button>`;
+}
+function sgDayList(){
+  const dk=`${TODAY.now?TODAY.now.toDateString():new Date().toDateString()}song`, mon=TODAY.mon||SCHOOL[0], re=SGMON[mon];
+  const sung=SG.list.filter(x=>x.w&&!/\blisten\b/.test(x.c)).map(x=>[seedOf(dk+'|'+x.k),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  return [...sung.filter(x=>re&&re.test(x.th)),...sung.filter(x=>!(re&&re.test(x.th)))];
+}
+function renderSgDay(){
+  const l=sgDayList(); if(!l.length){$('#sg-day').innerHTML='';return}
+  const x=l[S.sg.shuf%l.length], lines=x.w.split(' / '), mon=TODAY.mon?MFULL[TODAY.mon]:'';
+  $('#sg-day').innerHTML=`<div class="sgday"><div class="sgdh"><small>A song for today${mon?' · '+esc(mon):''}</small><button class="ib" id="sg-shuf" aria-label="Another song">${ic('shuffle')}</button></div><b>${esc(x.n)}</b><p class="words">${esc(lines.slice(0,2).join('\n'))}${lines.length>2?' …':''}</p><div class="sgbtns"><button class="chip" data-song="${x.k}">${ic('music')}Words and how to sing it</button></div></div>`;
+}
+function sgFiltered(){
+  const g=S.sg, q=fold(g.q.trim());
+  const l=SG.list.filter(x=>(!g.c||x.cs.includes(g.c))&&(!g.rg||x.rgx===g.rg)&&(!q||q.split(/\s+/).every(w=>x.lc.includes(w))));
+  if(q)l.sort((a,b)=>(fold(b.n).includes(q)?1:0)-(fold(a.n).includes(q)?1:0));
+  return l;
+}
+function renderSongs(){
+  const g=S.sg;
+  renderSgDay(); renderSgPl();
+  $('#sg-need').innerHTML=Object.entries(REG).map(([k,r])=>`<button class="chip" data-sgrg="${k}" aria-pressed="${g.rg===k}" style="--c:${r[2]}"><span class="dot" aria-hidden="true"></span>${esc(r[0])}</button>`).join('');
+  const base=SG.list.filter(x=>!g.rg||x.rgx===g.rg), cnt={}; base.forEach(x=>x.cs.forEach(c=>cnt[c]=(cnt[c]||0)+1));
+  $('#sg-cats').innerHTML=[['','All songs'],...SG.cats].filter(([c])=>!c||cnt[c]||g.c===c).map(([c,n])=>`<button class="chip" data-sgc="${c}" aria-pressed="${g.c===c}">${esc(n)}${c?`<span class="n">${cnt[c]||0}</span>`:''}</button>`).join('');
+  if($('#sg-q').value!==g.q)$('#sg-q').value=g.q;
+  renderSgList();
+}
+function renderSgList(){
+  const g=S.sg, l=sgFiltered();
+  $('#sg-count').textContent=`${l.length} song${l.length===1?'':'s'}`;
+  $('#sg-clear').hidden=!(g.c||g.rg||g.q.trim());
+  $('#sg-qx').hidden=!g.q;
+  $('#sg-list').innerHTML=l.length?l.slice(0,g.lim).map(sgRow).join(''):`<div class="empty"><p>No songs match all of those. Try taking one away.</p></div>`;
+  $('#sg-more').hidden=l.length<=g.lim;
+  const recs=g.c==='listen'&&!g.rg?SG.records.filter(([a,b])=>!g.q.trim()||fold(a+' '+b).includes(fold(g.q.trim()))):[];
+  $('#sg-recs').innerHTML=recs.length?`<h3>Whole records to put on</h3><p>From your music guide. Tap one to find it on Spotify.</p><div class="list">${recs.map(([a,b])=>`<a class="row" href="${spOf(a,b)}" target="_blank" rel="noopener"><span class="ic sp">${ic('music')}</span><span><b>${esc(a)}</b><small>${esc(b)} · Spotify</small></span></a>`).join('')}</div>`:'';
+}
+function sgTips(x){
+  const t=[];
+  if(/\b(circle|feel|hands|move|routine|bears)\b/.test(x.c))t.push('Put in each twin’s name, or the name of someone they love.');
+  x.cs.forEach(c=>{if(SGTIP[c]&&t.length<3&&!(c==='calm'&&x.rgx!=='calm'))t.push(SGTIP[c])});
+  if(x.w&&t.length<4&&!/\blisten\b/.test(x.c))t.push('Once they know it, stop before the last word of a line and let them fill it in, with a sound, a sign or a word.');
+  return t;
+}
+function sgLike(x){
+  return SG.list.filter(y=>y!==x).map(y=>[y.cs.filter(c=>x.cs.includes(c)).length*2+(y.rgx&&y.rgx===x.rgx?1:0)+(y.w?.5:0),seedOf(x.k+'|'+y.k),y]).filter(z=>z[0]>=2).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).map(z=>z[2]);
+}
+function songSheet(k){
+  const x=SGK[k], r=x.rgx&&REG[x.rgx];
+  $('#sh-actions').innerHTML=`<button class="ib" id="sh-copy" aria-label="Copy this song">${ic('copy')}</button>`;
+  const sub=[x.t?'To the tune of '+x.t:'',x.by?'By '+x.by:'',SG.src[x.s]||''].filter(Boolean).join(' · ');
+  const like=sgLike(x).slice(0,6), tips=sgTips(x), pl=plFor(x), mv=/\b(move|hands)\b/.test(x.c)||/clap|tap|wave|stomp|jump|march|finger|hands|arms|hug|bounce|sway|spin|dance/i.test((x.mv||'')+' '+(x.nt||''));
+  $('#sh-body').innerHTML=`<div class="hero-card" style="--c:var(--a-music)"><div class="an"><span class="ic">${ic('music')}</span>${esc(x.cs.map(c=>SGCAT[c]).filter(Boolean).join(' · '))}</div><h2>${esc(x.n)}</h2>${sub?`<div class="orig">${esc(sub)}</div>`:''}${r?`<span class="best">${esc(r[0])}</span>`:''}</div>
+   ${r?`<section class="why"><h3><span class="nic">${ic('heart')}</span>What it does</h3><p>${esc(r[3])}</p></section>`:''}
+   ${x.w?`<h3>Words</h3><p class="sgwords">${esc(x.w.replace(/ \/ /g,'\n'))}</p>`:''}${x.es?`<p class="sgnote">${esc(x.es)}</p>`:''}
+   ${x.nt?`<h3>What it is</h3><p class="sgp">${esc(x.nt)}</p>`:''}
+   ${x.mv?`<h3>How to sing it</h3><p class="sgp">${esc(x.mv)}</p>`:''}
+   ${x.w?'':`<p class="sgsoft">The words are not written out here. Hear it once, then sing it your way.</p>`}
+   <div class="sghear"><a class="cardbtn" href="${spOf(x.n,x.by)}" target="_blank" rel="noopener"><span class="nic sp">${ic('music')}</span><span><b>Listen on Spotify</b><small>${x.w?'A recording to sing along with':'Hear how it goes'}</small></span>${ic('ext')}</a>
+   <a class="cardbtn" href="${ytOf(x.n,x.by)}" target="_blank" rel="noopener"><span class="nic yt">${ic('video')}</span><span><b>${mv?'See the moves':'Watch it sung'}</b><small>${mv?'Videos show the hand and body moves':'Videos on YouTube'}</small></span>${ic('ext')}</a></div>
+   ${pl?`<h3>Put on a playlist like it</h3><div class="list">${plRow(pl,plTagOf(pl))}</div>`:''}
+   ${tips.length?`<h3>Make it yours</h3><ul class="being sgtips">${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
+   ${like.length?`<h3>More songs like this</h3><div class="list">${like.map(sgRow).join('')}</div>`:''}`;
+  sheet.setAttribute('aria-label',x.n);
+}
+function songText(x){
+  const out=[x.n];
+  const sub=[x.t?'To the tune of '+x.t:'',x.by?'By '+x.by:''].filter(Boolean).join(', '); if(sub)out.push(sub);
+  if(x.w)out.push('',x.w.replace(/ \/ /g,'\n'));
+  if(x.es)out.push('',x.es);
+  if(x.nt)out.push('',x.nt);
+  if(x.mv)out.push('','How to sing it: '+x.mv);
+  out.push('','Spotify: '+spOf(x.n,x.by),'Video: '+ytOf(x.n,x.by));
+  return out.join('\n');
+}
+
 /* ---------- routing ---------- */
-const VIEWS=[['today','Today','leaf'],['explore','Explore','search'],['year','Year','cal'],['calm','Calm','calm'],['plan','Plan','plan']];
-const TITLES={explore:'Find an idea',year:'The year in themes',calm:'Calm and connect',plan:'Plan the week'};
+const VIEWS=[['today','Today','leaf'],['explore','Explore','search'],['songs','Songs','music'],['year','Year','cal'],['calm','Calm','calm'],['plan','Plan','plan']];
+const TITLES={explore:'Find an idea',songs:'Songs to sing',year:'The year in themes',calm:'Calm and connect',plan:'Plan the week'};
 let sst=[],pushing=false,replacing=false;
 function nav(h,replace){
   if(location.hash.slice(1)===h)return;
   if(replace){replacing=true;location.replace('#'+h)}else{pushing=true;location.hash=h}
 }
-function parse(h){let m;if(h==='circle')return{k:'circle'};if((m=/^idea-(\d+)$/.exec(h)))return{k:'idea',a:+m[1]};if((m=/^week-([0-9a-z]+)$/i.exec(h)))return{k:'week',a:m[1]};return{v:VIEWS.some(x=>x[0]===h)?h:h==='saved'?'plan':'today'}}
+function parse(h){let m;if(h==='circle')return{k:'circle'};if((m=/^song-([a-z0-9]+)$/.exec(h)))return{k:'song',a:m[1]};if((m=/^idea-(\d+)$/.exec(h)))return{k:'idea',a:+m[1]};if((m=/^week-([0-9a-z]+)$/i.exec(h)))return{k:'week',a:m[1]};return{v:VIEWS.some(x=>x[0]===h)?h:h==='saved'?'plan':'today'}}
 function setTitle(){$('#hero-title').textContent=S.view==='today'?DAYF[S.day]:TITLES[S.view]}
 function showView(v){
   const prev=S.view, moved=prev!==v;
@@ -1199,6 +1393,7 @@ function showView(v){
   VIEWS.forEach(([k])=>{$('#v-'+k).hidden=k!==v});
   $$('#tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   setTitle(); $('#hero').classList.toggle('compact',v!=='today');
+  if(v==='songs')renderSongs();
   if(D){if(v==='explore')renderExplore();if(v==='year')renderYear();if(v==='calm')renderCalm();if(v==='plan')renderPlan();if(v==='today')renderPlanToday()}
   if(moved){
     if(v==='year'&&S.scroll.year==null&&D){const n=$('.month.now');if(n){n.scrollIntoView({block:'start'});return}}
@@ -1209,8 +1404,9 @@ function route(){
   const h=location.hash.slice(1), p=parse(h), wasPush=pushing, wasRep=replacing; pushing=replacing=false;
   clearTimeout(leaving); leaving=0;
   if(!p.k){sst=[];hideSheet();showView(p.v);return}
-  if(!D)return;
-  if((p.k==='idea'&&!D.ideas[p.a])||(p.k==='week'&&!W[p.a])){sst=[];nav(S.view,true);return}
+  if(p.k==='song'&&!SGK[p.a]){sst=[];nav(S.view,true);return}
+  if(!D&&p.k!=='song')return;
+  if(D&&((p.k==='idea'&&!D.ideas[p.a])||(p.k==='week'&&!W[p.a]))){sst=[];nav(S.view,true);return}
   if(wasRep&&sst.length)sst[sst.length-1].h=h;
   else if(wasPush)sst.push({h,p:true});
   else{const i=sst.map(x=>x.h).lastIndexOf(h);if(i>=0)sst.length=i+1;else sst.push({h,p:false})}
@@ -1220,10 +1416,20 @@ addEventListener('hashchange',route);
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-open],[data-shuf],[data-exa],[data-mat],[data-mon],[data-week],[data-weekid],[data-day],[data-step],[data-say],#rx-shuf,#rx-all,[data-circle],#circle-all,#sh-plan,[data-pladd],[data-pldone],[data-pldel],[data-plto],[data-plgo],[data-plweek],[data-plscroll],#pl-carry,#pl-copy,#sh-copy,#sh-reset,#sh-wake,#shuffle-all,#ex-more,#ex-clear,#ex-all,#ex-qx,#ex-older,#open-this-week,#season-btn,#tabs a');
+  const t=e.target.closest('[data-open],[data-shuf],[data-exa],[data-mat],[data-mon],[data-week],[data-weekid],[data-day],[data-step],[data-say],#rx-shuf,#rx-all,[data-circle],#circle-all,#sh-plan,[data-pladd],[data-pldone],[data-pldel],[data-plto],[data-plgo],[data-plweek],[data-plscroll],#pl-carry,#pl-copy,#sh-copy,#sh-reset,#sh-wake,#shuffle-all,[data-song],[data-sgc],[data-sgrg],[data-sgnav],#sg-shuf,#sg-more,#sg-clear,#sg-qx,#ex-more,#ex-clear,#ex-all,#ex-qx,#ex-older,#open-this-week,#season-btn,#tabs a');
   if(!t)return;
   if(t.matches('#tabs a')){if(t.dataset.v===S.view&&!sheet.open){e.preventDefault();scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'})}return}
   if(t.id==='season-btn'){cycleSeason();return}
+  if(t.dataset.song){nav('song-'+t.dataset.song);return}
+  if(t.dataset.sgc!==undefined){const c=t.dataset.sgc;S.sg.c=S.sg.c===c&&c?'':c;S.sg.lim=60;renderSongs();const b=$(`[data-sgc="${S.sg.c}"]`);if(b)b.focus({preventScroll:true});return}
+  if(t.dataset.sgrg){const r=t.dataset.sgrg;S.sg.rg=S.sg.rg===r?'':r;S.sg.lim=60;renderSongs();const b=$(`[data-sgrg="${r}"]`);if(b)b.focus({preventScroll:true});return}
+  if(t.dataset.sgnav){const [f,v]=t.dataset.sgnav.split(':');S.sg={c:'',rg:'',q:'',lim:60,shuf:S.sg.shuf};S.sg[f]=v;S.scroll.songs=0;if(S.view==='songs'&&!sheet.open){renderSongs();scrollTo(0,0)}else nav('songs');return}
+  if(t.id==='sg-shuf'){S.sg.shuf++;renderSgDay();const b=$('#sg-shuf');if(b)b.focus({preventScroll:true});$('#sh-live').textContent='';return}
+  if(t.id==='sg-more'){S.sg.lim+=60;renderSgList();return}
+  if(t.id==='sg-clear'){S.sg.c='';S.sg.rg='';S.sg.q='';S.sg.lim=60;renderSongs();return}
+  if(t.id==='sg-qx'){S.sg.q='';$('#sg-q').value='';S.sg.lim=60;renderSgList();$('#sg-q').focus();return}
+  if(t.id==='sh-copy'&&parse(location.hash.slice(1)).k==='song'){const x=SGK[parse(location.hash.slice(1)).a];copyText(songText(x)).then(ok=>{
+    $('#sh-live').textContent=ok?'Copied':'Copying is blocked here';if(!ok)return;t.classList.add('done');t.innerHTML=ic('check');setTimeout(()=>{t.classList.remove('done');t.innerHTML=ic('copy')},1600)});return}
   if(!D)return;
   if(t.dataset.open!==undefined){nav('idea-'+t.dataset.open);return}
   if(t.dataset.shuf){const a=t.dataset.shuf;S.shuf[a]=(S.shuf[a]||0)+1;renderTiles(false,a);const b=$(`[data-shuf="${a}"]`);if(b)b.focus({preventScroll:true});return}
@@ -1279,6 +1485,9 @@ function setAge(v){
 let qt;
 $('#ex-q').addEventListener('input',e=>{$('#ex-qx').hidden=!e.target.value;clearTimeout(qt);qt=setTimeout(()=>{S.ex.q=e.target.value;S.lim=60;renderExList()},150)});
 $('#ex-q').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
+let sgt;
+$('#sg-q').addEventListener('input',e=>{$('#sg-qx').hidden=!e.target.value;clearTimeout(sgt);sgt=setTimeout(()=>{S.sg.q=e.target.value;S.sg.lim=60;renderSgList()},150)});
+$('#sg-q').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
 const moreIO=new IntersectionObserver(es=>{if(D&&S.view==='explore'&&!$('#ex-more').hidden&&es.some(x=>x.isIntersecting)){S.lim+=60;renderExList()}},{rootMargin:'500px 0px'});
 moreIO.observe($('#ex-more'));
 /* a wide, short header shows the whole tree (hills run on to the left) instead of cropping it to the trunk */
@@ -1294,7 +1503,7 @@ addEventListener('claude:export',e=>{if(!D)return;
   try{e.detail.setRows('#pl-list',plItems(S.plWk||THIS).map(([,i])=>rowOf(i)))}catch(err){}
 });
 const hot=window.claude&&window.claude.hot;
-if(hot&&hot.snapshot)hot.snapshot(()=>({ex:S.ex,shuf:S.shuf,day:S.day,plWk:S.plWk}));
+if(hot&&hot.snapshot)hot.snapshot(()=>({ex:S.ex,shuf:S.shuf,day:S.day,plWk:S.plWk,sg:S.sg}));
 
 /* ---------- boot ---------- */
 $('#tabs').innerHTML=VIEWS.map(([k,l,i])=>`<a href="#${k}" data-v="${k}">${ic(i)}<span>${l}</span>${k==='plan'?'<span class="bd" id="plan-badge" hidden></span>':''}</a>`).join('');
@@ -1303,7 +1512,7 @@ S.season=store.get('gk-season',null);
 $$('.age-sel').forEach(s=>s.innerHTML=AGES.map((a,ix)=>`<option value="${ix}">${a[0]}</option>`).join(''));
 syncAge();
 setSeason(S.season||calSeason());
-renderSkeleton(); renderDay(); badge();
+renderSkeleton(); renderDay(); badge(); sgInit();
 route();
 async function load(){
   const res=await fetch('data.json'); if(!res.ok)throw new Error('HTTP '+res.status);
@@ -1326,8 +1535,8 @@ function start(prev){
       if(i.a==='music'&&CIRC.test(i.t)){i.circle=1;i.mt.unshift('circle time');i.lc+=' circle time'}
     });
     KEYS={}; D.ideas.forEach(i=>{const k=skey(i);if(!KEYS[k])KEYS[k]=i});
-    if(prev&&prev.ex)S.ex=Object.assign(S.ex,prev.ex); if(prev&&prev.shuf)S.shuf=prev.shuf; if(prev&&prev.day>=0&&prev.day<5)S.day=prev.day; if(prev&&typeof prev.plWk==='string')S.plWk=prev.plWk;
-    buildToday(); renderToday(); badge(); route();
+    if(prev&&prev.ex)S.ex=Object.assign(S.ex,prev.ex); if(prev&&prev.shuf)S.shuf=prev.shuf; if(prev&&prev.day>=0&&prev.day<5)S.day=prev.day; if(prev&&typeof prev.plWk==='string')S.plWk=prev.plWk; if(prev&&prev.sg)S.sg=Object.assign(S.sg,prev.sg);
+    buildToday(); renderToday(); badge(); if(S.view==='songs')renderSgDay(); route();
   }).catch(err=>{$('#hero-week').textContent='Could not open the lesson plans. Try reloading.';console.error(err)});
 }
 if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
