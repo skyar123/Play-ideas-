@@ -105,6 +105,29 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .rcard b{font:500 19px/1.25 Fredoka,Nunito,sans-serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .rcard small{margin-top:auto;padding-top:4px;font-size:13px;font-weight:800;opacity:.75}
 .rcard.pop b,.rcard.pop small{animation:pop .34s ease-out}
+/* photos and videos */
+.ph{position:relative;flex:none;overflow:hidden;display:block;background:#ffffff80}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph>svg{position:absolute;right:5px;bottom:5px;width:20px;height:20px;padding:4px;border-radius:50%;background:#fff;color:#1d2340;fill:currentColor;stroke:none;box-shadow:0 1px 4px #0003}
+.rcard .ph{margin:-12px -13px 4px;width:calc(100% + 26px);height:112px;border-radius:22px 22px 0 0}
+.row .ph{width:54px;height:54px;border-radius:15px;background:var(--c)}
+.row .ph>svg{width:16px;height:16px;padding:3px;right:3px;bottom:3px}
+.tile .ph{width:56px;height:56px;border-radius:16px}
+.tile.big .ph{width:calc(100% + 26px);height:150px;margin:-12px -13px 4px;border-radius:22px 22px 0 0}
+.tile.big .shuf{background:#ffffffe6}
+.hero-card .hm{position:relative;margin:-18px -18px 16px;aspect-ratio:16/10;border-radius:24px 24px 0 0;overflow:hidden;background:#00000014}
+.hm>img,.hm .vbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hm .vbox{all:unset;box-sizing:border-box;position:absolute;inset:0;cursor:pointer;display:block}
+.hm .vbox:focus-visible{outline:3px solid var(--tink);outline-offset:-4px}
+.hm .pl{position:absolute;inset:0;margin:auto;width:66px;height:66px;border-radius:50%;background:#ffffffeb;display:grid;place-items:center;box-shadow:0 6px 20px #0005}
+.hm .pl svg{width:28px;height:28px;fill:#1d2340;stroke:none;margin-left:4px}
+.hm .vl{position:absolute;left:10px;top:10px;background:#fff;color:#1d2340;border-radius:999px;padding:5px 12px;font-weight:800;font-size:14px;box-shadow:0 2px 8px #0003}
+.hm .cr{position:absolute;right:8px;bottom:8px;background:#0009;color:#fff;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;text-decoration:none}
+.hm iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.month .mph{display:block;margin:-16px -16px 12px;height:128px;overflow:hidden}
+.month .mph img{width:100%;height:100%;object-fit:cover;display:block}
+.vid figcaption{display:flex;gap:8px;align-items:baseline;justify-content:space-between;padding:10px 14px 12px;font-size:14px}
+.vid figcaption b{font-weight:800}.vid figcaption small{color:var(--muted);font-weight:700;text-align:right}
 #rx-all{display:block;margin:2px 0 4px}
 .sub{margin:-4px 0 12px;color:var(--soft);font-weight:600;font-size:15px}
 .rhythm{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:20px;padding:12px 14px;margin-top:10px;box-shadow:0 1px 0 var(--line);border:0;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .12s;-webkit-tap-highlight-color:transparent}
@@ -526,6 +549,7 @@ dialog#sheet.out::backdrop{opacity:0;transition:opacity .22s}
 <script src="recipes.js"></script>
 <script src="home-cards.js"></script>
 <script src="songs.js"></script>
+<script src="media.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -796,7 +820,7 @@ function fillHTML(i){
 function tileHTML(a,pop){
   const A=AR[a], p=pick(a); if(!p)return '';
   const i=p.i, big=a==='sensory';
-  return `<article class="tile${big?' big':''}${pop?' pop':''}" style="--c:${col(a)}"><button class="open" data-open="${i.id}"><span class="ic">${ic(a)}</span><span class="an">${esc(A.n)}</span><span class="tx">${esc(noUrl(i.t))}</span>${big?fillHTML(i):''}${p.why?`<span class="src">${esc(p.why)}</span>`:''}</button><button class="shuf" data-shuf="${a}" aria-label="Another ${esc(A.n.toLowerCase())} idea">${ic('shuffle')}</button></article>`;
+  return `<article class="tile${big?' big':''}${pop?' pop':''}" style="--c:${col(a)}"><button class="open" data-open="${i.id}">${phHTML(phOf(i),big,!!vidOfCard(i))||`<span class="ic">${ic(a)}</span>`}<span class="an">${esc(A.n)}</span><span class="tx">${esc(noUrl(i.t))}</span>${big?fillHTML(i):''}${p.why?`<span class="src">${esc(p.why)}</span>`:''}</button><button class="shuf" data-shuf="${a}" aria-label="Another ${esc(A.n.toLowerCase())} idea">${ic('shuffle')}</button></article>`;
 }
 function renderTiles(popAll,popOne){
   $('#tiles').innerHTML=AREAS.map(a=>tileHTML(a.k,popAll||popOne===a.k)).join('')||'<div class="empty">No ideas for this age yet. Try another age.</div>';
@@ -826,7 +850,7 @@ function renderRecipes(pop){
   const off=((S.shuf.rx||0)*RXN)%list.length, show=[...list,...list].slice(off,off+Math.min(RXN,list.length));
   const g=curAge(), inMon=list.filter(i=>i.m.includes(TODAY.mon)).length;
   $('#rx-sub').textContent=`Your recipe cards, play cards and magnet board ideas, step by step${g?`, picked for ${g[0].replace(/ old$/,'')}`:''}${inMon?`. ${MFULL[TODAY.mon]} ones come first`:''}.`;
-  $('#rx-cards').innerHTML=show.map(i=>`<button class="rcard${pop?' pop':''}" role="listitem" data-open="${i.id}" style="--c:${col(i.a)}"><span class="ic">${ic(i.a)}</span><span class="an">${esc(AR[i.a].n)} · ${esc(cardKind(i).toLowerCase())}</span><b>${esc(i.t)}</b><small>${esc(bestFor(i))}</small></button>`).join('');
+  $('#rx-cards').innerHTML=show.map(i=>`<button class="rcard${pop?' pop':''}" role="listitem" data-open="${i.id}" style="--c:${col(i.a)}">${thumbHTML(i)}<span class="an">${esc(AR[i.a].n)} · ${esc(cardKind(i).toLowerCase())}</span><b>${esc(i.t)}</b><small>${esc(bestFor(i))}</small></button>`).join('');
   $('#rx-shuf').hidden=list.length<=RXN;
   $('#rx-all').textContent=`See all ${list.length} cards`;
 }
@@ -840,7 +864,7 @@ function renderMoments(){
   const show=order(list,new Date().toDateString()+'mo').map(i=>[rank(i),i]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
   const part=h<5||h>=21?'tonight':h<12?'this morning':h<17?'this afternoon':'this evening';
   $('#mo-sub').textContent=`Diapers, meals, car seats, bath and bedtime: small ways to make the parts of the day you do over and over feel connected. The ones for ${part} come first.`;
-  $('#mo-cards').innerHTML=show.map(i=>`<button class="rcard" role="listitem" data-open="${i.id}" style="--c:${col(i.a)}"><span class="ic">${ic(i.a)}</span><span class="an">${esc(i.card.when)}${sel&&now(i)?' · now':''}</span><b>${esc(i.t)}</b><small>${esc(i.card.why[0])}</small></button>`).join('');
+  $('#mo-cards').innerHTML=show.map(i=>`<button class="rcard" role="listitem" data-open="${i.id}" style="--c:${col(i.a)}">${thumbHTML(i)}<span class="an">${esc(i.card.when)}${sel&&now(i)?' · now':''}</span><b>${esc(i.t)}</b><small>${esc(i.card.why[0])}</small></button>`).join('');
   $('#mo-all').textContent=`See all ${list.length} everyday moments`;
 }
 function renderToday(){
@@ -880,6 +904,37 @@ function renderExplore(){
   if($('#ex-q').value!==e.q)$('#ex-q').value=e.q;
   renderExList();
 }
+/* real photos (Pexels, checked by hand) for every idea, card, song and month, and short YouTube videos for some cards and songs */
+const MD=Object.assign({p:[],cr:{},i:'',c:{},s:{},a:{},m:{},v:{c:{},s:{}}},window.GKMEDIA||{});
+const B36='0123456789abcdefghijklmnopqrstuvwxyz';
+const vidOfCard=i=>i&&i.card&&MD.v.c[i.card.id]||null, vidOfSong=x=>x&&MD.v.s[x.k]||null;
+function phOf(i){
+  if(!i)return null; let n=null;
+  if(i.card)n=MD.c[i.card.id]; else if(i.id*2+1<MD.i.length)n=B36.indexOf(MD.i[i.id*2])*36+B36.indexOf(MD.i[i.id*2+1]);
+  if(n==null||n<0){const a=MD.a[i.a];n=a&&a.length?a[i.id%a.length]:null}
+  return n==null?null:MD.p[n]||null;
+}
+const phSong=x=>x&&MD.s[x.k]!=null?MD.p[MD.s[x.k]]:null, phMon=m=>MD.m[m]!=null?MD.p[MD.m[m]]:null;
+const tURL=p=>`img/t/${p}.webp`, hURL=p=>`img/h/${p}.webp`, crURL=p=>`https://www.pexels.com/photo/${MD.cr[p]||'photo'}-${p}/`;
+const ytImg=id=>`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
+/* a small photo for lists and tiles; big=true uses the wide photo */
+const phHTML=(p,big,play)=>p?`<span class="ph"><img src="${big?hURL(p):tURL(p)}" alt="" loading="lazy" decoding="async">${play?PLAY:''}</span>`:'';
+/* the big picture at the top of a page: the video when there is one, the photo when not */
+function heroMedia(p,v,what,label){
+  if(v){const [id,by,len,st]=v;
+    return `<div class="hm"><button class="vbox" type="button" data-yt="${id}" data-yst="${st||0}" data-ytt="${esc(what)}" aria-label="Play the video: ${esc(label)}${len?', '+esc(len):''}"><img src="${ytImg(id)}"${p?` data-fb="${hURL(p)}"`:''} alt="" loading="lazy" referrerpolicy="no-referrer"><span class="pl">${PLAY}</span><span class="vl">${esc(label)}${len?' · '+esc(len):''}</span></button>${by?`<span class="cr">${esc(by)} on YouTube</span>`:''}</div>`}
+  return p?`<div class="hm"><img src="${hURL(p)}" alt="" decoding="async"><a class="cr" href="${crURL(p)}" target="_blank" rel="noopener">Photo: Pexels</a></div>`:'';
+}
+const thumbHTML=i=>phHTML(phOf(i),true,!!vidOfCard(i))||`<span class="ic">${ic(i.a)}</span>`;
+function playVid(b){
+  if(!navigator.onLine){toast('Videos need a connection. The steps below work offline.');return}
+  const f=document.createElement('iframe');
+  f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&playsinline=1&rel=0&modestbranding=1${+b.dataset.yst?'&start='+b.dataset.yst:''}`;
+  f.title=b.dataset.ytt||'Video'; f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true; f.referrerPolicy='strict-origin-when-cross-origin';
+  const cr=b.parentNode&&b.parentNode.querySelector('.cr'); if(cr)cr.remove();
+  b.replaceWith(f);
+}
 const areaOf=i=>i.card&&i.card.kind==='moment'&&i.card.when?i.card.when:AR[i.a].n;
 const KINDN={recipe:'Recipe',board:'Magnet board',moment:'Everyday moment',play:'Play card'};
 const cardKind=i=>i.card?(KINDN[i.card.kind]||'Recipe card'):'';
@@ -887,7 +942,7 @@ function rowHTML(i,tag){
   const ms=SCHOOL.filter(m=>i.m.includes(m)), f=fitOf(i);
   const when=i.card?cardKind(i):ms.length>3?`${ms.slice(0,3).join(', ')} +${ms.length-3}`:ms.join(', ');
   const age=f===3?`Needs older hands, from ${fmtM(agOf(i).min)}`:bandOf(i);
-  return `<button class="row" data-open="${i.id}" style="--c:${col(i.a)}"><span class="ic">${ic(i.a)}</span><span><b>${esc(noUrl(i.t))}</b><small>${[areaOf(i),age,when,tag===undefined?plTag(i):tag].filter(Boolean).map(esc).join(' · ')}</small></span></button>`;
+  return `<button class="row" data-open="${i.id}" style="--c:${col(i.a)}">${phHTML(phOf(i),false,!!vidOfCard(i))||`<span class="ic">${ic(i.a)}</span>`}<span><b>${esc(noUrl(i.t))}</b><small>${[areaOf(i),age,when,tag===undefined?plTag(i):tag].filter(Boolean).map(esc).join(' · ')}</small></span></button>`;
 }
 function renderExList(){
   const base=exBase(), list=exFiltered(base), e=S.ex, a=e.a?AR[e.a].n.toLowerCase():'play';
@@ -911,7 +966,8 @@ function renderYear(){
   const cur=TODAY.mon;
   $('#months').innerHTML=SCHOOL.map(m=>{
     const ov=D.overview[m]||{themes:[],note:''}, ws=[...new Set(D.weeks.filter(w=>w.mon===m).map(w=>w.wk))].sort((a,b)=>a-b);
-    return `<article class="month m-${SEASON_OF(m)}${m===cur?' now':''}"><svg class="leafbg" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">${P.leaf.replace(/<path d="M12 21v-7.5"\/>/,'')}</svg>
+    const mp=phMon(m);
+    return `<article class="month m-${SEASON_OF(m)}${m===cur?' now':''}">${mp?`<span class="mph"><img src="${hURL(mp)}" alt="" loading="lazy" decoding="async"></span>`:''}<svg class="leafbg" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">${P.leaf.replace(/<path d="M12 21v-7.5"\/>/,'')}</svg>
       <h3>${esc(MFULL[m])}${m===cur?'<span class="tag">now</span>':''}${ov.note?`<span class="tag">${esc(ov.note)}</span>`:''}</h3>
       <ul>${ov.themes.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
       <div class="wks">${ws.map(n=>`<button data-week="${m}|${n}"${m===cur&&n===TODAY.wk?' class="cw" aria-current="date"':''}>${n===0?'First week':'Week '+n}</button>`).join('')}</div></article>`}).join('');
@@ -979,7 +1035,11 @@ function renderInstall(){
   const how=instEvt?'It opens like an app and works without a signal.':isIOS?'In Safari, tap Share, then Add to Home Screen. It opens like an app and works without a signal. The home screen copy keeps its own plan, so use Send in Plan to move yours over.':'Open the browser menu, then Add to Home screen. It opens like an app and works without a signal.';
   el.innerHTML=`<span class="nic">${$('.brand svg').outerHTML}</span><span><b>Keep it on your home screen</b><small>${how}</small></span><span class="btns">${instEvt?'<button class="chip pri" id="a2hs-go">Add it</button>':''}<button class="chip" id="a2hs-no">${instEvt?'Not now':'Got it'}</button></span>`;
 }
-if('serviceWorker' in navigator&&!inFrame&&/^https?:$/.test(location.protocol)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+if('serviceWorker' in navigator&&!inFrame&&/^https?:$/.test(location.protocol)){try{navigator.serviceWorker.register('sw.js').catch(()=>{});
+  /* once the app is installed for offline use, save the small photos too, so lists keep their pictures without a signal */
+  navigator.serviceWorker.ready.then(r=>{if(r.active&&navigator.onLine)setTimeout(()=>r.active.postMessage('warm'),4000)}).catch(()=>{})}catch(e){}}
+/* a photo that cannot load (no signal yet) hides quietly instead of showing a broken picture */
+document.addEventListener('error',e=>{const t=e.target; if(!t||t.tagName!=='IMG')return; if(t.dataset.fb){t.src=t.dataset.fb;t.removeAttribute('data-fb');return} const box=t.closest('.hm,.mph'); if(box&&!box.querySelector('.vbox'))box.remove(); else t.style.visibility='hidden'},true);
 /* ---------- sharing the plan between two phones, with a link and no accounts ----------
    #share=1_20261221.abc12.~def34_s.ghi56 : version, then each week (yyyymmdd, or s for Someday)
    with short codes for its ideas (~ marks done). The other phone looks the codes up in its own ideas. */
@@ -1173,7 +1233,7 @@ function ideaSheet(id){
   const like=D.ideas.filter(j=>j.a===i.a&&j.id!==i.id&&ageOK(j)).map(j=>[j,j.mt.filter(m=>i.mt.includes(m)).length]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||seedOf(String(a[0].id))-seedOf(String(b[0].id))).slice(0,6).map(x=>x[0]);
   const tags=[...new Set([...(i.g||[]),...A.dom])];
   const orig=i.card?({recipe:'A recipe from your collection',board:'For the magnet board',play:'A play card for the two of them',moment:'An everyday moment'}[i.card.kind]||'An activity card from your collection'):`In your plans as ${A.o}${days.length?' · '+days.join(', '):''}`;
-  $('#sh-body').innerHTML=`<div class="hero-card" style="--c:${col(i.a)}"><div class="an"><span class="ic">${ic(i.a)}</span>${esc(areaOf(i))}</div><h2>${linkify(i.t).replace(/\s*\n\s*/g,'<br>')}</h2><div class="orig">${esc(orig)}</div>${RX?`<span class="best">${esc(bestFor(i))}</span>`:''}</div>
+  $('#sh-body').innerHTML=`<div class="hero-card" style="--c:${col(i.a)}">${heroMedia(phOf(i),vidOfCard(i),i.t,'See it done')}<div class="an"><span class="ic">${ic(i.a)}</span>${esc(areaOf(i))}</div><h2>${linkify(i.t).replace(/\s*\n\s*/g,'<br>')}</h2><div class="orig">${esc(orig)}</div>${RX?`<span class="best">${esc(bestFor(i))}</span>`:''}</div>
    ${planbarHTML(i)}
    ${fitHTML(i)}
    ${rx?howHTML(i,rx):ms.length?`<h3>${i.a==='sensory'?'Fill the table with':'You will need'}</h3><div class="tags">${(i.a==='sensory'?[...base,...add]:ms).map(m=>`<span>${esc(m)}</span>`).join('')}</div>`:''}
@@ -1242,7 +1302,7 @@ function weekSheet(id){
   const areas=AREAS.map(a=>[a,[w.areas[a.k],...(w.more||[]).filter(m=>m.a===a.k)].filter(Boolean)]).filter(x=>x[1].length).map(([a,rows])=>
     `<div class="warea" style="--c:${col(a.k)}"><h3><span class="ic">${ic(a.k)}</span>${esc(a.n)}</h3><div class="wrows">${rows.map(cellHTML).join('')}</div></div>`).join('');
   const sc={winter:'sensory',spring:'outdoor',summer:'books',fall:'blocks'}[SEASON_OF(w.mon)];
-  $('#sh-body').innerHTML=`<div class="hero-card" style="--c:var(--a-${sc})"><div class="an"><span class="ic">${ic('cal')}</span>${esc(wkLabel(w))}</div><h2>${esc(w.theme||'Week plan')}</h2><div class="orig">${esc(w.room||'')}${vers.length>1?`${w.room?' · ':''}${vers.length} plans for this week`:''}</div></div>
+  $('#sh-body').innerHTML=`<div class="hero-card" style="--c:var(--a-${sc})">${heroMedia(phMon(w.mon),null)}<div class="an"><span class="ic">${ic('cal')}</span>${esc(wkLabel(w))}</div><h2>${esc(w.theme||'Week plan')}</h2><div class="orig">${esc(w.room||'')}${vers.length>1?`${w.room?' · ':''}${vers.length} plans for this week`:''}</div></div>
    ${vchips}<div class="wgrid" style="margin-top:14px">${areas}</div>
    <h3>Notes on this sheet</h3><div class="notes">${notesHTML(w.notes||{},true)||'<div class="empty">No notes on this sheet.</div>'}</div>`;
   sheet.setAttribute('aria-label',`Week plan, ${wkLabel(w)}`);
@@ -1299,7 +1359,7 @@ function circleSheet(){
   const w0=TODAY.tw[0], n=(w0&&w0.notes)||{}, keep={}; ['erp','belong','consent'].forEach(k=>{if(n[k])keep[k]=n[k]});
   const notes=Object.keys(keep).length?`<div class="plannotes"><small>From your plan, ${esc(wkLabel(w0))}${w0.room?' · '+esc(w0.room):''}</small>${notesHTML(keep)}</div>`:'';
   const more=circleIdeas().slice(0,6);
-  $('#sh-body').innerHTML=`<div class="hero-card" style="--c:var(--a-music)"><div class="an"><span class="ic">${ic('music')}</span>Circle time</div><h2>${esc(r[0])}</h2><div class="orig">A short gathering for the four of you · about 10 minutes</div><span class="best">${esc(DAYF[S.day])}</span></div>
+  $('#sh-body').innerHTML=`<div class="hero-card" style="--c:var(--a-music)">${heroMedia(MD.p[(MD.a.music||[])[0]],null)}<div class="an"><span class="ic">${ic('music')}</span>Circle time</div><h2>${esc(r[0])}</h2><div class="orig">A short gathering for the four of you · about 10 minutes</div><span class="best">${esc(DAYF[S.day])}</span></div>
    <section class="why"><h3><span class="nic">${ic('heart')}</span>Why it matters</h3><p><b>A daily ritual of connection.</b> ${esc(CWHY)}</p>${season}</section>
    <h3>Steps</h3><ol class="csteps">${st.map(stepHTML).join('')}</ol>
    <button class="cardbtn cbsongs" type="button" data-sgnav="c:circle"><span class="nic">${ic('music')}</span><span><b>Find a new song</b><small>${SG.list.filter(x=>/\bcircle\b/.test(x.c)).length} circle time songs, plus calm ones and wiggly ones</small></span>${ic('chev')}</button>${(()=>{const p=PLS.find(x=>x.key==='circle');return p?`<a class="cardbtn cbsongs cbpl" href="${plURL(p)}" target="_blank" rel="noopener"><span class="nic sp">${ic('music')}</span><span><b>Play ${esc(p.n)}</b><small>Your Spotify playlist, ${esc(p.w.toLowerCase())}</small></span>${ic('ext')}</a>`:''})()}
@@ -1410,6 +1470,7 @@ function sgNamed(i,skip){
 }
 const PLACE=/^(Hopi tradition|Botswana|Brazil|Puerto Rico)$/, artist=by=>by&&!PLACE.test(by)?by:'';
 const ytOf=(n,by)=>'https://www.youtube.com/results?search_query='+encodeURIComponent(n+' '+(by||'song for kids'));
+const wordsOf=x=>'https://www.google.com/search?q='+encodeURIComponent(`"${x.n.replace(/\s*\(.*?\)/g,'')}" ${x.es&&/^es\b|\bes\b/.test(x.c)?'letra':'song words'}`);
 const spOf=(n,by)=>'https://open.spotify.com/search/'+encodeURIComponent((n+' '+artist(by)).trim());
 /* your Spotify playlists */
 const PLS=SG.lists||[], plURL=x=>'https://open.spotify.com/playlist/'+x.id;
@@ -1443,7 +1504,8 @@ function renderSgPl(){
 function sgRow(x){
   const c=x.cs.find(c=>c!==S.sg.c)||x.cs[0];
   const meta=[SGCAT[c],x.t?'Tune: '+x.t:x.by||'',x.w?'with words':''].filter(Boolean);
-  return `<button class="row" data-song="${x.k}" style="--c:var(--a-music)"><span class="ic">${ic('music')}</span><span><b>${esc(x.n)}</b><small>${meta.map(esc).join(' · ')}</small></span></button>`;
+  const v=vidOfSong(x), p=phSong(x);
+  return `<button class="row" data-song="${x.k}" style="--c:var(--a-music)">${v?`<span class="ph"><img src="${ytImg(v[0]).replace('hqdefault','mqdefault')}"${p?` data-fb="${tURL(p)}"`:''} alt="" loading="lazy" referrerpolicy="no-referrer">${PLAY}</span>`:phHTML(p)||`<span class="ic">${ic('music')}</span>`}<span><b>${esc(x.n)}</b><small>${meta.map(esc).join(' · ')}</small></span></button>`;
 }
 function sgDayList(){
   const dk=`${TODAY.now?TODAY.now.toDateString():new Date().toDateString()}song`, mon=TODAY.mon||SCHOOL[0], re=SGMON[mon];
@@ -1495,14 +1557,14 @@ function songSheet(k){
   $('#sh-actions').innerHTML=`<button class="ib" id="sh-copy" aria-label="Copy this song">${ic('copy')}</button>`;
   const sub=[x.t?'To the tune of '+x.t:'',x.by?'By '+x.by:'',SG.src[x.s]||''].filter(Boolean).join(' · ');
   const like=sgLike(x).slice(0,6), tips=sgTips(x), pl=plFor(x), mv=/\b(move|hands)\b/.test(x.c)||/clap|tap|wave|stomp|jump|march|finger|hands|arms|hug|bounce|sway|spin|dance/i.test((x.mv||'')+' '+(x.nt||''));
-  $('#sh-body').innerHTML=`<div class="hero-card" style="--c:var(--a-music)"><div class="an"><span class="ic">${ic('music')}</span>${esc(x.cs.map(c=>SGCAT[c]).filter(Boolean).join(' · '))}</div><h2>${esc(x.n)}</h2>${sub?`<div class="orig">${esc(sub)}</div>`:''}${r?`<span class="best">${esc(r[0])}</span>`:''}</div>
+  $('#sh-body').innerHTML=`<div class="hero-card" style="--c:var(--a-music)">${heroMedia(phSong(x),vidOfSong(x),x.n,mv?'See the moves':'Hear how it goes')}<div class="an"><span class="ic">${ic('music')}</span>${esc(x.cs.map(c=>SGCAT[c]).filter(Boolean).join(' · '))}</div><h2>${esc(x.n)}</h2>${sub?`<div class="orig">${esc(sub)}</div>`:''}${r?`<span class="best">${esc(r[0])}</span>`:''}</div>
    ${r?`<section class="why"><h3><span class="nic">${ic('heart')}</span>What it does</h3><p>${esc(r[3])}</p></section>`:''}
    ${x.w?`<h3>Words</h3><p class="sgwords">${esc(x.w.replace(/ \/ /g,'\n'))}</p>`:''}${x.es?`<p class="sgnote">${esc(x.es)}</p>`:''}
    ${x.nt?`<h3>What it is</h3><p class="sgp">${esc(x.nt)}</p>`:''}
    ${x.mv?`<h3>How to sing it</h3><p class="sgp">${esc(x.mv)}</p>`:''}
-   ${x.w?'':`<p class="sgsoft">The words are not written out here. Hear it once, then sing it your way.</p>`}
+   ${x.w||/\blisten\b/.test(x.c)?'':`<p class="sgsoft">${x.own?'This song belongs to the people who wrote it, so its words are not printed here. ':''}${vidOfSong(x)?'Play the video above to learn it, or':'Hear it once, or'} find the words in one tap below.</p>`}
    <div class="sghear">${x.t&&!x.by?`<a class="cardbtn" href="${spOf(x.t)}" target="_blank" rel="noopener"><span class="nic sp">${ic('music')}</span><span><b>Hear the tune on Spotify</b><small>${esc(x.t)}, to sing your words over</small></span>${ic('ext')}</a>`:`<a class="cardbtn" href="${spOf(x.n,x.by)}" target="_blank" rel="noopener"><span class="nic sp">${ic('music')}</span><span><b>Listen on Spotify</b><small>${x.w?'A recording to sing along with':'Hear how it goes'}</small></span>${ic('ext')}</a>`}
-   <a class="cardbtn" href="${ytOf(x.n,x.by)}" target="_blank" rel="noopener"><span class="nic yt">${ic('video')}</span><span><b>${mv?'See the moves':'Watch it sung'}</b><small>${mv?'Videos show the hand and body moves':'Videos on YouTube'}</small></span>${ic('ext')}</a></div>
+   <a class="cardbtn" href="${ytOf(x.n,x.by)}" target="_blank" rel="noopener"><span class="nic yt">${ic('video')}</span><span><b>${vidOfSong(x)?'More videos':mv?'See the moves':'Watch it sung'}</b><small>${vidOfSong(x)?'Other ways people sing it, on YouTube':mv?'Videos show the hand and body moves':'Videos on YouTube'}</small></span>${ic('ext')}</a>${x.w||/\blisten\b/.test(x.c)?'':`<a class="cardbtn" href="${wordsOf(x)}" target="_blank" rel="noopener"><span class="nic">${ic('search')}</span><span><b>Find the words</b><small>A web search for the words to ${esc(x.n)}</small></span>${ic('ext')}</a>`}</div>
    ${pl?`<h3>Put on a playlist like it</h3><div class="list">${plRow(pl,plTagOf(pl))}</div>`:''}
    ${tips.length?`<h3>Make it yours</h3><ul class="being sgtips">${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
    ${like.length?`<h3>More songs like this</h3><div class="list">${like.map(sgRow).join('')}</div>`:''}`;
@@ -1560,8 +1622,9 @@ addEventListener('hashchange',route);
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-open],[data-shuf],[data-exa],[data-mat],[data-mon],[data-week],[data-weekid],[data-day],[data-step],[data-say],#rx-shuf,#rx-all,#mo-all,[data-monav],[data-circle],#circle-all,#sh-plan,[data-pladd],[data-pldone],[data-pldel],[data-plto],[data-plgo],[data-plweek],[data-plscroll],#pl-carry,#pl-copy,#pl-send,#pl-send2,#pl-in-add,#pl-in-no,#pl-paste-go,#a2hs-go,#a2hs-no,#sh-copy,#sh-reset,#sh-wake,#shuffle-all,[data-song],[data-sgc],[data-sgrg],[data-sgnav],#sg-shuf,#sg-more,#sg-clear,#sg-qx,#ex-more,#ex-clear,#ex-all,#ex-qx,#ex-older,#open-this-week,#season-btn,#tabs a');
+  const t=e.target.closest('[data-yt],[data-open],[data-shuf],[data-exa],[data-mat],[data-mon],[data-week],[data-weekid],[data-day],[data-step],[data-say],#rx-shuf,#rx-all,#mo-all,[data-monav],[data-circle],#circle-all,#sh-plan,[data-pladd],[data-pldone],[data-pldel],[data-plto],[data-plgo],[data-plweek],[data-plscroll],#pl-carry,#pl-copy,#pl-send,#pl-send2,#pl-in-add,#pl-in-no,#pl-paste-go,#a2hs-go,#a2hs-no,#sh-copy,#sh-reset,#sh-wake,#shuffle-all,[data-song],[data-sgc],[data-sgrg],[data-sgnav],#sg-shuf,#sg-more,#sg-clear,#sg-qx,#ex-more,#ex-clear,#ex-all,#ex-qx,#ex-older,#open-this-week,#season-btn,#tabs a');
   if(!t)return;
+  if(t.dataset.yt){playVid(t);return}
   if(t.matches('#tabs a')){if(t.dataset.v===S.view&&!sheet.open){e.preventDefault();scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'})}return}
   if(t.id==='season-btn'){cycleSeason();return}
   if(t.dataset.song){nav('song-'+t.dataset.song);return}
