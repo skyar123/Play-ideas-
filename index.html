@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Under the Ginkgo</title>
-<meta name="claude:search" content="A seasonal play planner that turns a year of lesson plans for infants, toddlers, twos and preschoolers into daily activity ideas for the sensory table, art, music, books, outdoor, pretend play, science, math and writing. Pick a weekday and a child&#39;s age, shuffle the ideas, and open any idea for a recipe-style how-to with materials, steps, Spanish words, easier and harder versions, safety notes, and why it matters: how each activity connects to the month's themes and to emotionally responsive, consent-based care. Browse every idea and recipe card by area, material or month. Pastel rainbow cards under an illustrated ginkgo tree that changes with the seasons.">
+<meta name="claude:search" content="A seasonal play planner for two parents and their twins at home. It turns a year of early childhood lesson plans for infants, toddlers, twos and preschoolers into daily play ideas for the sensory table, art, music, books, outdoor, pretend play, science, math and writing. Pick a weekday and the twins&#39; age, shuffle the ideas, and open any idea for a recipe-style how-to with materials, steps, Spanish words, easier and harder versions, safety notes, and why it matters: how each activity connects to the month's themes and to emotionally responsive, consent-based care. Browse every idea and recipe card by area, material or month. Pastel rainbow cards under an illustrated ginkgo tree that changes with the seasons.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -101,9 +101,12 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .rcard.pop b,.rcard.pop small{animation:pop .34s ease-out}
 #rx-all{display:block;margin:2px 0 4px}
 .sub{margin:-4px 0 12px;color:var(--soft);font-weight:600;font-size:15px}
-.rhythm{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:20px;padding:12px 14px;margin-top:10px;box-shadow:0 1px 0 var(--line)}
+.rhythm{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:20px;padding:12px 14px;margin-top:10px;box-shadow:0 1px 0 var(--line);border:0;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .12s;-webkit-tap-highlight-color:transparent}
+.rhythm:active{transform:scale(.98)}.rhythm:focus-visible{outline:3px solid var(--acc)}
+.rhythm .rt{flex:1;min-width:0}.rhythm small{display:block;font-weight:800;color:var(--soft);font-size:13px;line-height:1.35}
+.rhythm .go{color:var(--soft);flex:none;display:grid}
 .rhythm .dot{width:44px;height:44px;border-radius:14px;background:var(--a-music);color:var(--tink);display:grid;place-items:center;flex:none}
-.rhythm b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;line-height:1.25}.rhythm span{color:var(--soft);font-size:15px;line-height:1.4;display:block;margin-top:2px}
+.rhythm b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;line-height:1.25}.rhythm .rt>span{color:var(--soft);font-size:15px;line-height:1.4;display:block;margin-top:2px}
 .agerow{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:20px;padding:8px 8px 8px 14px;margin-top:10px;box-shadow:0 1px 0 var(--line)}
 .agerow .dot{width:40px;height:40px;border-radius:13px;background:var(--a-books);color:var(--tink);display:grid;place-items:center;flex:none}
 .agerow label{font:600 18px/1.2 Fredoka,Nunito,sans-serif;margin-right:auto}
@@ -150,7 +153,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 </style>
 <section class="view wrap" id="v-today" aria-labelledby="hero-title">
   <div class="daybar" id="daybar" role="group" aria-label="Choose a day this week"></div>
-  <div class="rhythm" id="rhythm"></div>
+  <button class="rhythm" id="rhythm" type="button" data-circle></button>
   <div class="agerow"><span class="dot"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20c.6-4 3.4-6.5 7-6.5s6.4 2.5 7 6.5"/></svg></span><label for="age-today">Ideas for</label><span class="sel"><select id="age-today" class="age-sel"></select></span></div>
   <div class="bar"><h2>Pick one, follow their lead</h2><button class="chip" id="shuffle-all"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg><span>Shuffle all</span></button></div>
   <p class="sub" id="tiles-sub"></p>
@@ -394,6 +397,15 @@ dialog#sheet.out::backdrop{opacity:0;transition:opacity .22s}
 .safe{background:color-mix(in srgb,var(--gold) 24%,var(--card));border-radius:16px;padding:10px 14px 10px 32px;margin:0}
 .safe li+li{margin-top:4px}
 .tidy{margin:0;background:var(--card);border-radius:16px;padding:10px 14px;box-shadow:0 1px 0 var(--line)}
+.csteps{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.csteps>li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:0 1px 0 var(--line);line-height:1.45}
+.csteps .num{width:30px;height:30px;border-radius:50%;background:var(--a-music);color:var(--tink);display:grid;place-items:center;font:600 16px/1 Fredoka,Nunito,sans-serif;flex:none;margin-top:-2px}
+.csteps .cb{flex:1;min-width:0}.csteps .cb>b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;line-height:1.3}
+.csteps .cb>p{margin:4px 0 0;overflow-wrap:anywhere}
+.csteps .words{white-space:pre-line;font-weight:700;background:color-mix(in srgb,var(--a-music) 16%,var(--card));border-radius:12px;padding:8px 12px;margin:8px 0 0}
+.csteps .words small{display:block;font-weight:800;color:var(--soft);font-size:13px}
+.csteps .songs,.csteps .poses,.csteps .list{margin-top:8px}.csteps .sub2{font-weight:800;color:var(--soft);font-size:14px;margin:10px 0 0}
+.csteps .list{grid-template-columns:1fr}.csteps .note,.csteps .poses>div{background:color-mix(in srgb,var(--a-music) 12%,var(--card));box-shadow:none}.csteps .songs .note{margin-top:0}.csteps .row{box-shadow:inset 0 0 0 1.5px var(--line)}
 .sh .note{margin-top:10px}.sh .note ul{padding-left:18px}.sh .note li+li{margin-top:6px}
 </style>
 <dialog id="sheet" aria-label="Details">
@@ -453,8 +465,8 @@ const AREAS=[
  {k:'sensory',n:'Sensory table',o:'Sensory Table',dom:['motor','science','cognitive','social/emotional']},
  {k:'art',n:'Art',o:'Art Easel',dom:['cognitive','motor','language','science']},
  {k:'table',n:'Table top',o:'Table Top/Provocation',dom:['sensory','fine motor','cognitive','language','math']},
- {k:'music',n:'Music and movement',o:'Morning Meeting/Music Movement',dom:['community','cognitive','language','literacy','social emotional','math']},
- {k:'outdoor',n:'Outside',o:'Outdoor Classroom/Gross Motor',dom:['cognitive','language','literacy','social emotional','math','science']},
+ {k:'music',n:'Music and movement',o:'Circle time and music',dom:['community','cognitive','language','literacy','social emotional','math']},
+ {k:'outdoor',n:'Outside',o:'Outdoor and gross motor',dom:['cognitive','language','literacy','social emotional','math','science']},
  {k:'blocks',n:'Blocks and fine motor',o:'Manipulatives/Blocks',dom:['fine motor','math','cognitive']},
  {k:'books',n:'Books',o:'Books',dom:['literacy','social emotional','cognitive']},
  {k:'pretend',n:'Pretend play',o:'Dramatic Play',dom:['cognitive','language','social emotional']},
@@ -470,8 +482,8 @@ const DAYN=['Mon','Tue','Wed','Thu','Fri'];
 const DAYF=['Monday','Tuesday','Wednesday','Thursday','Friday'];
 const SEAS=['winter','spring','summer','fall'];
 const SEASON_OF=m=>['Dec','Jan','Feb'].includes(m)?'winter':['Mar','Apr','May'].includes(m)?'spring':['Jun','Jul','Aug'].includes(m)?'summer':'fall';
-const RHYTHM=[['Move your body Monday','Dance to music from many places, hello song to each child'],['Tap on a drum Tuesday','Drums, coffee can pans, loud and soft'],['We are community Wednesday','Wave to each friend, blow kisses, let the bears wave hello'],['Thursday yoga','Tuck like a turtle, find your feet, happy baby pose'],['Spanish Friday, all the feels Friday','Hola, adios, La Araña Pequeñita, if you are happy and you know it']];
-const NOTE={focus:['This week\'s focus','focus','var(--a-table)'],consent:['Consent','hand','var(--a-art)'],erp:['Connection (ERP)','link','var(--a-sensory)'],literacy:['Literacy','talk','var(--a-books)'],belong:['Belonging (DEIB)','people','var(--a-blocks)'],food:['Rainbow in my tummy','bowl','var(--a-outdoor)'],todo:['Make it','make','var(--a-pretend)'],diff:['Meeting every child','steps','var(--a-math)']};
+const RHYTHM=[['Move your body Monday','Dance to music from many places, a hello song for each twin'],['Tap on a drum Tuesday','Drums, coffee can pans, loud and soft'],['We are community Wednesday','Wave to each other, blow kisses, let the bears wave hello'],['Thursday yoga','Tuck like a turtle, find your feet, happy baby pose'],['Spanish Friday, all the feels Friday','Hola, adios, La Araña Pequeñita, if you are happy and you know it']];
+const NOTE={focus:['This week\'s focus','focus','var(--a-table)'],consent:['Consent','hand','var(--a-art)'],erp:['Connection (ERP)','link','var(--a-sensory)'],literacy:['Literacy','talk','var(--a-books)'],belong:['Belonging','people','var(--a-blocks)'],food:['Rainbow in my tummy','bowl','var(--a-outdoor)'],todo:['Make it','make','var(--a-pretend)'],diff:['Meeting each child where they are','steps','var(--a-math)']};
 const MAT=[['water',/\bwater\b/,1],['sand',/\bsand\b/,1],['ice',/\bice\b|frozen|freez/,1],['oobleck',/oobleck|corn ?starch/,1],['shredded paper',/shred/,1],['tissue paper',/tissue/,1],['contact paper',/contact paper/,0],['paper',/\bpaper\b/,1],['fabric',/fabric|cloth|felt/,1],['scarves',/scar(f|ves)/,0],['mud and dirt',/\bmud\b|dirt|soil/,1],['coconut fiber',/coconut/,1],['play-doh and clay',/play-?doh|dough|clay/,1],['bubbles and soap',/bubble|soap/,1],['leaves',/\blea(f|ves)\b/,1],['flowers and herbs',/flower|herb|lavender|petal|orange peel/,1],['snow',/\bsnow/,1],['rice, beans, seeds',/\brice\b|\bbeans?\b|pasta|\boats\b|seed/,1],['shaving cream',/shaving/,1],['color in water',/colou?r(ed)? water|food colou?r|add (a )?(little )?colou?r/,0],['lights',/light|flashlight|lamp|glow/,0],['animals',/animal|sheep|dinosaur|\bcows?\b|horse/,0],['ducks and frogs',/duck|frog/,0],['baby dolls',/\bbab(y|ies)\b|doll/,0],['bears',/\bbears?\b/,0],['cars and trains',/\bcars?\b|truck|train|vehicle/,0],['boats',/boat/,0],['cups and bowls',/\bcups?\b|container|bowl|bucket|\bjars?\b/,0],['scoops and spoons',/scoop|spoon|shovel|ladle/,0],['muffin tins',/muffin/,0],['magnatiles',/magnatile|magna-?tile/,0],['blocks',/block/,0],['balls',/\bballs?\b/,0],['tongs and droppers',/tong|dropper|pipette/,0],['sponges',/sponge/,0],['tubes and funnels',/funnel|tube|pipe|pvc/,0],['nets',/\bnets?\b/,0],['paint',/paint/,0],['crayons and chalk',/crayon|chalk|marker/,0],['photos of us',/photo|pictures? of|faces/,0],['mirrors',/mirror/,0],['boxes',/\bbox/,0],['cardboard',/cardboard/,0],['pom poms and cotton',/pom|cotton/,0],['rocks and sticks',/\brocks?\b|stone|stick|pine ?cone|acorn/,0],['shakers and drums',/shaker|drum|instrument|bells?\b/,0],['hats',/\bhats?\b/,0],['puppets',/puppet/,0],['tunnels',/tunnel/,0],['brushes',/brush/,0],['Spanish',/spanish|hola|adios|español/,0]];
 
 let D=null,W={},TODAY={},S={view:'today',ex:{a:'sensory',mats:[],mon:'',q:''},shuf:{},season:null,lim:60,day:null,scroll:{},age:0,older:false};
@@ -607,7 +619,7 @@ function renderDay(){
   $('#today-date').textContent=`${md} · ${rel}`;
   $('#daybar').innerHTML=WK.days.map((x,ix)=>`<button data-day="${ix}" aria-pressed="${ix===S.day}"${ix===WK.todayIdx?' class="td"':''} aria-label="${DAYF[ix]} ${x.getDate()}${ix===WK.todayIdx?', today':''}"><small>${DAYN[ix]}</small><b>${x.getDate()}</b></button>`).join('');
   const r=RHYTHM[S.day];
-  $('#rhythm').innerHTML=`<div class="dot">${ic('music')}</div><div><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`;
+  $('#rhythm').innerHTML=`<span class="dot">${ic('music')}</span><span class="rt"><small>Circle time · 10 minutes</small><b>${esc(r[0])}</b><span>${esc(r[1])}</span></span><span class="go">${ic('chev')}</span>`;
   setTitle();
 }
 function renderHeroWeek(){
@@ -684,7 +696,7 @@ function renderExplore(){
   const pool=D.ideas.filter(i=>(!e.a||i.a===e.a)&&(S.older||ageOK(i))), cnt={};
   pool.forEach(i=>i.mt.forEach(m=>cnt[m]=(cnt[m]||0)+1));
   let top=Object.entries(cnt).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,24).map(x=>x[0]);
-  if(cnt['recipe cards'])top=['recipe cards',...top.filter(m=>m!=='recipe cards')];
+  const lead=['recipe cards','circle time'].filter(m=>cnt[m]); top=[...lead,...top.filter(m=>!lead.includes(m))];
   e.mats.forEach(m=>{if(!top.includes(m))top.unshift(m)});
   $('#mat-lbl').textContent=e.a==='sensory'?'What do you have to put in it?':'What do you have?';
   /* two balanced rows for the phone scroller; order keeps the most-used first when the rows wrap on wider screens */
@@ -707,7 +719,7 @@ function renderExList(){
   const hid=curAge()?base.filter(i=>fitOf(i)===3).length:0, h=$('#ex-hid');
   h.hidden=!hid;
   if(hid)h.innerHTML=S.older?`Showing ${hid} that need${hid===1?'s':''} older hands. <button class="lnk" id="ex-older">Hide them</button>`:`${hid} for older children hidden. <button class="lnk" id="ex-older">Show them</button>`;
-  const noun=e.mats.includes('recipe cards')?`${e.a?a+' ':''}recipe card`:`${a} idea`;
+  const noun=e.mats.includes('recipe cards')?`${e.a?a+' ':''}recipe card`:e.mats.includes('circle time')?'circle time idea':`${a} idea`;
   $('#ex-count').textContent=`${list.length} ${noun}${list.length===1?'':'s'}`;
   $('#ex-clear').hidden=!(e.mats.length||e.mon||e.q.trim());
   $('#ex-qx').hidden=!e.q;
@@ -812,6 +824,15 @@ function beingHTML(h){
   const notes=Object.keys(keep).length?`<div class="plannotes"><small>From your plan, ${esc(wkLabel(h.w))}${h.w.room?' · '+esc(h.w.room):''}</small>${notesHTML(keep)}</div>`:'';
   return `<h3>Being with them</h3><ul class="being">${[CONSENT,...h.be].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${notes}`;
 }
+/* the twins: who joins in, from the recipe's group size */
+function whoOf(g){
+  if(!g)return '';
+  if(/teacher|grown/i.test(g))return 'Just you two';
+  if(/whole|all children|small group/i.test(g))return 'Both together';
+  const n=(g.match(/\d+/g)||[]).map(Number);
+  if(!n.length)return 'One or both';
+  return n[0]>=2?'Both together':n[n.length-1]<=1?'One at a time':'One or both';
+}
 function fitHTML(i){
   const g=curAge(); if(!g)return '';
   const f=fitOf(i), a=agOf(i), mine=LV.find(l=>l[0]===lvOf(g));
@@ -826,24 +847,24 @@ function howHTML(i,rx){
   const c=col(i.a), dn=doneOf(i), a=agOf(i), g=curAge(), mine=lvOf(g), h=heartOf(i,rx);
   const H=(t,b)=>b?`<h3>${t}</h3>${b}`:'';
   const ph=rx.phrase?`<div class="phrase" style="--c:${c}"><small>Say it in Spanish</small><b lang="es">${esc(rx.phrase[1])}</b><span class="pr">${esc(rx.phrase[2])}</span><em>${esc(rx.phrase[0])}</em>${canSpeak?`<button class="chip" data-say="${esc(rx.phrase[1])}">${ic('speak')}Hear it</button>`:''}</div>`:'';
-  const meta=[['Group',rx.g],['Get ready',rx.p],['Play for',rx.m]].filter(x=>x[1]).map(([l,v])=>`<span><small>${l}</small>${esc(v)}</span>`).join('');
+  const meta=[['Who',whoOf(rx.g)],['Get ready',rx.p],['Play for',rx.m]].filter(x=>x[1]).map(([l,v])=>`<span><small>${l}</small>${esc(v)}</span>`).join('');
   const same=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,'');
   const notes=(rx.plan&&same(rx.plan)!==same(i.t)?`<div class="plan"><small>From your plan</small>${linkify(rx.plan)}</div>`:'')
     +(rx.note?`<div class="hint">Your plan names the idea only, so this follows ${rx.note.label?esc(rx.note.label)+'’s':'this week’s'} activity: “${esc(noUrl(rx.note.t).replace(/\s+/g,' '))}”</div>`:'')
-    +(rx.guess?`<div class="hint">Your plan names the idea only, so here is a general guide for ${esc(AR[i.a].n.toLowerCase())} time. Shape it to your group.</div>`:'');
+    +(rx.guess?`<div class="hint">Your plan names the idea only, so here is a general guide for ${esc(AR[i.a].n.toLowerCase())} time. Shape it to your twins.</div>`:'');
   const need=rx.need.length?`<ul class="need" style="--c:${c}">${rx.need.map((n,ix)=>`<li><label><input type="checkbox" data-need="${ix}"${dn.n.includes(ix)?' checked':''}><span>${esc(n)}</span></label></li>`).join('')}</ul>`:'';
   const prep=rx.prep.length?`<ul class="plain">${rx.prep.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
   const steps=rx.do.length?`<div class="hrow"><h3>Steps</h3><button class="lnk" id="sh-reset"${dn.n.length||dn.s.length?'':' hidden'}>Clear ticks</button></div><ol class="steps" style="--c:${c}">${rx.do.map((x,ix)=>`<li><button data-step="${ix}" aria-pressed="${dn.s.includes(ix)}"><span class="num" aria-hidden="true">${ix+1}</span><span class="txt">${esc(x)}</span></button></li>`).join('')}</ol>`:'';
   const cards=RX&&!i.card?D.ideas.filter(j=>j.card&&j.card.b===rx.k&&ageOK(j)).slice(0,3):[];
-  const songs=rx.songs.length?`<div class="songs">${rx.songs.map(x=>`<details class="note"><summary><span class="nic" style="background:var(--a-music)">${ic('music')}</span><span><span class="nl">${esc(x.n)}</span><span class="peek">${x.w?'Words and moves':'Moves'}</span></span></summary>${x.w?`<p class="words">${esc(x.w.replace(/ \/ /g,'\n'))}</p>`:''}${x.mv?`<p><b>Moves:</b> ${esc(x.mv)}</p>`:''}${x.es?`<p>${esc(x.es)}</p>`:''}</details>`).join('')}</div>`:'';
+  const songs=rx.songs.length?`<div class="songs">${rx.songs.map(songHTML).join('')}</div>`:'';
   const poses=rx.poses.length?`<div class="poses">${rx.poses.map(x=>`<div><b>${esc(x.n)}</b>${esc(x.how)}<small lang="es">${esc(x.es[1])}</small></div>`).join('')}</div>`:'';
   const books=rx.books.map(b=>`<div class="tip">${b.n?`<b>${esc(b.n)}:</b> `:''}${esc(b.tip)}</div>`).join('');
   const say=rx.say.length?`<div class="saylist">${rx.say.map(x=>`<div class="say">${esc(x)}</div>`).join('')}</div>`:'';
   const esl=rx.es.filter(e=>!rx.phrase||e[1]!==rx.phrase[1]);
   const es=esl.length?`<div class="es">${esl.map(e=>canSpeak?`<button data-say="${esc(e[1])}" aria-label="Hear ${esc(e[1])}"><b lang="es">${esc(e[1])}</b><i>${esc(e[2])}</i><small>${esc(e[0])}</small></button>`:`<div><b lang="es">${esc(e[1])}</b><i>${esc(e[2])}</i><small>${esc(e[0])}</small></div>`).join('')}</div><p class="sub" style="margin:8px 0 0">Say the part in capitals a little stronger.${canSpeak?' Tap a word to hear it.':''}</p>`:'';
-  const lv=LV.filter(([k,,cap])=>rx.lv[k]&&(k==='pre'||a.min<cap)).map(([k,n])=>`<div${k===mine?' class="me"':''}><b>${n}${k===mine?'<span class="you">Your child</span>':''}</b><p>${esc(rx.lv[k])}</p></div>`).join('');
+  const lv=LV.filter(([k,,cap])=>rx.lv[k]&&(k==='pre'||a.min<cap)).map(([k,n])=>`<div${k===mine?' class="me"':''}><b>${n}${k===mine?'<span class="you">Your twins</span>':''}</b><p>${esc(rx.lv[k])}</p></div>`).join('');
   return `${ph}${notes}${whyHTML(h)}<div class="meta">${meta}</div>${'wakeLock' in navigator?`<button class="chip wake" id="sh-wake" aria-pressed="${wantWake}">${ic('sun')}Keep the screen on</button>`:''}
-   ${H('You will need',need)}${H('Before they arrive',prep)}${steps}
+   ${H('You will need',need)}${H('Before you start',prep)}${steps}
    ${beingHTML(h)}
    ${cards.length?`<h3>The full recipe</h3><div class="list">${cards.map(rowHTML).join('')}</div>`:''}
    ${H('Songs to sing',songs)}${H('Poses to try',poses)}${H('Reading it together',books)}
@@ -856,7 +877,7 @@ function howHTML(i,rx){
 function ideaSheet(id){
   const i=D.ideas[id], A=AR[i.a], on=saved.has(skey(i)), rx=rxOf(i);
   $('#sh-actions').innerHTML=`<button class="ib" id="sh-copy" aria-label="Copy this idea">${ic('copy')}</button><button class="ib" id="sh-save" aria-pressed="${on}" aria-label="${on?'Remove from saved':'Save this idea'}">${ic('heart')}</button>`;
-  const ms=i.mt.filter(m=>m!=='recipe cards'), base=ms.filter(isFill), add=ms.filter(m=>!isFill(m));
+  const ms=i.mt.filter(m=>m!=='recipe cards'&&m!=='circle time'), base=ms.filter(isFill), add=ms.filter(m=>!isFill(m));
   const ws=i.w.map(id=>W[id]).sort((a,b)=>SCHOOL.indexOf(a.mon)-SCHOOL.indexOf(b.mon)||a.wk-b.wk);
   const days=i.d.map(d=>d==='all'?'all week':DAYN[d]);
   const first=ws[0], rows=first?[first.areas[i.a],...(first.more||[]).filter(m=>m.a===i.a)].filter(Boolean):[], cells=rows.find(r=>r.days&&r.days.includes(i.id))||rows.find(r=>r.days);
@@ -881,13 +902,13 @@ function ideaText(i){
   const from=w?`From ${wkLabel(w)}${w.theme?' ('+w.theme+')':''}`:'';
   const title=`${AR[i.a].n}: ${noUrl(i.t).replace(/\s*\n+\s*/g,' / ')}`;
   if(!rx)return [title,i.mt.length?`You will need: ${i.mt.join(', ')}`:'',from].filter(Boolean).join('\n');
-  const out=[title,[bestFor(i),rx.g,rx.p&&`get ready ${rx.p}`,rx.m&&`play for ${rx.m}`].filter(Boolean).join(' · ')];
+  const out=[title,[bestFor(i),whoOf(rx.g),rx.p&&`get ready ${rx.p}`,rx.m&&`play for ${rx.m}`].filter(Boolean).join(' · ')];
   const sec=(h,arr,num)=>{if(arr&&arr.length)out.push('',h,...arr.map((x,ix)=>(num?`${ix+1}. `:'- ')+x))};
   if(rx.plan)out.push('','From your plan: '+rx.plan);
   if(rx.phrase)out.push('',`Spanish: ${rx.phrase[1]} (${rx.phrase[2]}), ${rx.phrase[0]}`);
   const h=heartOf(i,rx);
   if(h&&h.mean.length){out.push('','Why it matters',...h.mean.map(m=>`${m.n}. ${m.why}`));if(h.lens.length)out.push(`${MFULL[h.mon]} themes: ${h.ov.join(', ')}`,...h.lens.map(l=>`${l.n}. ${l.line}`))}
-  sec('You will need',rx.need);sec('Before they arrive',rx.prep);sec('Steps',rx.do,1);
+  sec('You will need',rx.need);sec('Before you start',rx.prep);sec('Steps',rx.do,1);
   if(h)sec('Being with them',[CONSENT,...h.be]);
   rx.songs.forEach(s=>{out.push('',`Song: ${s.n}`);if(s.w)out.push(s.w.replace(/ \/ /g,'\n'));if(s.mv)out.push('Moves: '+s.mv)});
   sec('Poses',rx.poses.map(p=>`${p.n}: ${p.how}`));
@@ -906,7 +927,7 @@ function weekSheet(id){
   /* one row per room, one numbered chip per sheet */
   const groups={}; vers.forEach(v=>{const r=v.room||'Plan';(groups[r]=groups[r]||[]).push(v)});
   const rk=r=>{const x=ROOMS.indexOf(r);return x<0?9:x};
-  const vchips=vers.length>1?`<div class="vers" role="group" aria-label="Which room's plan">${Object.keys(groups).sort((a,b)=>rk(a)-rk(b)).map(r=>`<div class="vrow"><span>${esc(r)}</span><span class="vn">${groups[r].map((v,ix)=>`<button class="chip" data-weekid="${v.id}" aria-pressed="${v.id===w.id}" aria-label="${esc(r)}, sheet ${ix+1}">${ix+1}</button>`).join('')}</span></div>`).join('')}</div>`:'';
+  const vchips=vers.length>1?`<div class="vers" role="group" aria-label="Which age group's plan">${Object.keys(groups).sort((a,b)=>rk(a)-rk(b)).map(r=>`<div class="vrow"><span>${esc(r)}</span><span class="vn">${groups[r].map((v,ix)=>`<button class="chip" data-weekid="${v.id}" aria-pressed="${v.id===w.id}" aria-label="${esc(r)}, sheet ${ix+1}">${ix+1}</button>`).join('')}</span></div>`).join('')}</div>`:'';
   const cellHTML=c=>c.all!=null?`<button class="allwk" data-open="${c.all}"><small>All week</small>${esc(noUrl(D.ideas[c.all].t))}</button>`
       :c.days?`<div class="days">${c.days.map((cid,d)=>cid==null?`<button disabled><b>${DAYN[d]}</b><span>Nothing planned</span></button>`:`<button class="on" data-open="${cid}"><b>${DAYN[d]}</b><span>${esc(noUrl(D.ideas[cid].t))}</span></button>`).join('')}</div>`:'';
   const areas=AREAS.map(a=>[a,[w.areas[a.k],...(w.more||[]).filter(m=>m.a===a.k)].filter(Boolean)]).filter(x=>x[1].length).map(([a,rows])=>
@@ -917,10 +938,83 @@ function weekSheet(id){
    <h3>Notes on this sheet</h3><div class="notes">${notesHTML(w.notes||{},true)||'<div class="empty">No notes on this sheet.</div>'}</div>`;
   sheet.setAttribute('aria-label',`Week plan, ${wkLabel(w)}`);
 }
+/* ---------- circle time: the daily gathering from the plans, at home ---------- */
+const CIRC=/hello|good ?morning|circle|wish(ing)? (you |them |absent |any )?(friends )?well|greet|who (has come|is here)|name song|schedule|deep breath|bears at|come on over|goodbye song/i;
+const songHTML=x=>`<details class="note"><summary><span class="nic" style="background:var(--a-music)">${ic('music')}</span><span><span class="nl">${esc(x.n)}</span><span class="peek">${x.w?'Words and moves':'Moves'}</span></span></summary>${x.w?`<p class="words">${esc(x.w.replace(/ \/ /g,'\n'))}</p>`:''}${x.mv?`<p><b>Moves:</b> ${esc(x.mv)}</p>`:''}${x.es?`<p>${esc(x.es)}</p>`:''}</details>`;
+/* each weekday's song from the plans' weekly rhythm */
+const CDAY=[
+ {songs:['headsh'],tip:'Then put on music from somewhere new and dance together. Freeze when the music stops.'},
+ {songs:['ants'],tip:'Tap along on a drum, a pot or a coffee can. Play it loud, then soft, then loud again.'},
+ {songs:['morewe'],tip:'Wave to each other, blow kisses, and let the bears wave hello too.'},
+ {poses:['turtle','cat','tree','butterfly'],tip:'Move slowly and breathe between poses. Finish lying on your backs, holding your feet like happy babies.'},
+ {songs:['happy','pollitos'],tip:'Say hola and adios, and sing about how everyone feels today.'}];
+/* the plans' own circle songs */
+const CW={
+ come:'Come on over, come on over,\ncircle time, circle time.\nCircle time is now, circle time is now,\nwe all sing together!',
+ hello:'Hello everybody, yes indeed,\nhello to (name) (wave),\nhello to (name) (wave),\nhello everybody, yes indeed!',
+ bears:'Hold your bears, squeeze them tight,\nkiss them goodnight. Shhhh.',
+ close:'Our arms go up, our arms go down,\ncircle time is now closed.'};
+function circleSteps(){
+  const r=RHYTHM[S.day], c=CDAY[S.day]||CDAY[0];
+  const SG=k=>RX&&RX.songs?RX.songs.find(x=>x.k===k):null, PS=k=>RX&&RX.poses?RX.poses.find(x=>x.k===k):null;
+  const songs=(c.songs||[]).map(SG).filter(Boolean), poses=(c.poses||[]).map(PS).filter(Boolean);
+  const mu=pick('music'), bk=pick('books');
+  return [
+   {n:'Gather',p:'Sit on the floor facing the twins and sing the same gathering song every day. The song is the invitation. Nobody has to come right away.',w:CW.come},
+   {n:'Hello',p:'Sing hello to each twin by name, one at a time, and wave. Then say hello to each other, and let the bears say hello too.',w:CW.hello},
+   {n:'How are we feeling?',p:'Name your own feeling first: “I feel cozy and a little sleepy.” Then notice each twin out loud: “Your face is going like this. You seem excited.” Every feeling is welcome here. Nothing needs fixing.'},
+   {n:'Wish well',p:'Think of someone who is not here today: a grandparent, a cousin, a parent at work. Put your hands on your hearts, then open your arms wide toward them and say together, “We wish you well.”'},
+   {n:r[0],p:c.tip,songs,poses,idea:mu&&mu.i,ideaLbl:'Or try today’s music idea from your plans'},
+   {n:'Book time',p:'Read one short book together. Let them hold it, turn the pages and point. Pause and wonder: “What do you see?”',idea:bk&&bk.i,ideaLbl:'Today’s book idea'},
+   {n:'Deep breaths',p:'Smell the flower (breathe in through your nose), then blow out the candle (breathe out slowly). Or try STAR: Smile, Take a deep breath, And Relax. Then hug your bears.',w:CW.bears},
+   {n:'Close and say what is next',p:'End the same way every time, then tell them what comes next, in order: “Next is snack, then we go outside.”',w:CW.close,alt:'Or: Our hands go high, our hands go low, circle time is now closed.'}];
+}
+const CBEING=[
+ 'Joining is a choice. If a twin wanders off, keep singing. They are often still listening, and they can come back any time.',
+ 'Sing each twin’s name every day, one at a time, so each one feels seen as their own person.',
+ 'Keep it short and stop while it is still fun. Three happy minutes beat ten hard ones.',
+ 'Sit at their level so they can see your faces. Little ones can join from a lap, rocking and clapping along.',
+ 'Take turns choosing a song. Your choices teach them that everyone in the family gets a turn.'];
+const CWHY='The same songs in the same order, every day, tell their bodies what comes next, and what is predictable feels safe. Each twin hears their own name sung, sees you notice how they feel, and learns that your family cares about each other, even the people who are not here.';
+function circleIdeas(){
+  const dk=`${TODAY.now.getFullYear()}-${TODAY.now.getMonth()}-${TODAY.now.getDate()}circle`;
+  const l=D.ideas.filter(i=>i.circle&&ageOK(i)&&!/^\s*(circle time \(|establish circle time)/i.test(i.t));
+  return order(l,dk).map(i=>[i.m.includes(TODAY.mon)?0:1,i]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+}
+function circleSheet(){
+  const r=RHYTHM[S.day], st=circleSteps();
+  $('#sh-actions').innerHTML=`<button class="ib" id="sh-copy" aria-label="Copy circle time">${ic('copy')}</button>`;
+  const mu=pick('music'), h=mu?heartOf(mu.i,rxOf(mu.i)):null, l0=h&&h.lens[0], ov=(D.overview[TODAY.mon]&&D.overview[TODAY.mon].themes)||[];
+  const season=ov.length||l0?`<div class="season"><small>${esc(MFULL[TODAY.mon])}${ov.length?' themes: '+esc(ov.join(' · ')):''}</small>${l0?`<p><b>${esc(l0.n)}.</b> ${esc(l0.line)}</p>`:''}</div>`:'';
+  const stepHTML=(x,ix)=>`<li><span class="num" aria-hidden="true">${ix+1}</span><div class="cb"><b>${esc(x.n)}</b><p>${esc(x.p)}</p>${x.w?`<p class="words">${esc(x.w)}${x.alt?`<small>${esc(x.alt)}</small>`:''}</p>`:''}${x.songs&&x.songs.length?`<div class="songs">${x.songs.map(songHTML).join('')}</div>`:''}${x.poses&&x.poses.length?`<div class="poses">${x.poses.map(p=>`<div><b>${esc(p.n)}</b>${esc(p.how)}<small lang="es">${esc(p.es[1])}</small></div>`).join('')}</div>`:''}${x.idea?`<p class="sub2">${esc(x.ideaLbl)}</p><div class="list">${rowHTML(x.idea)}</div>`:''}</div></li>`;
+  const w0=TODAY.tw[0], n=(w0&&w0.notes)||{}, keep={}; ['erp','belong','consent'].forEach(k=>{if(n[k])keep[k]=n[k]});
+  const notes=Object.keys(keep).length?`<div class="plannotes"><small>From your plan, ${esc(wkLabel(w0))}${w0.room?' · '+esc(w0.room):''}</small>${notesHTML(keep)}</div>`:'';
+  const more=circleIdeas().slice(0,6);
+  $('#sh-body').innerHTML=`<div class="hero-card" style="--c:var(--a-music)"><div class="an"><span class="ic">${ic('music')}</span>Circle time</div><h2>${esc(r[0])}</h2><div class="orig">A short gathering for the four of you · about 10 minutes</div><span class="best">${esc(DAYF[S.day])}</span></div>
+   <section class="why"><h3><span class="nic">${ic('heart')}</span>Why it matters</h3><p><b>A daily ritual of connection.</b> ${esc(CWHY)}</p>${season}</section>
+   <h3>Steps</h3><ol class="csteps">${st.map(stepHTML).join('')}</ol>
+   <h3>Being with them</h3><ul class="being">${[CONSENT,...CBEING].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${notes}
+   ${more.length?`<h3>More circle time ideas from your plans</h3><div class="list">${more.map(rowHTML).join('')}</div><div class="more"><button class="chip" id="circle-all">See all circle time ideas</button></div>`:''}`;
+  sheet.setAttribute('aria-label','Circle time');
+}
+function circleText(){
+  const r=RHYTHM[S.day], out=[`Circle time: ${r[0]}`,'A short gathering for the four of you, about 10 minutes','','Why it matters',CWHY,'','Steps'];
+  circleSteps().forEach((x,ix)=>{
+    out.push(`${ix+1}. ${x.n}${/[?.!]$/.test(x.n)?'':'.'} ${x.p}`);
+    if(x.w)out.push(x.w);
+    if(x.alt)out.push(x.alt);
+    (x.songs||[]).forEach(s=>{out.push(`Song: ${s.n}`);if(s.w)out.push(s.w.replace(/ \/ /g,'\n'));if(s.mv)out.push('Moves: '+s.mv)});
+    (x.poses||[]).forEach(p=>out.push(`${p.n}: ${p.how}`));
+    if(x.idea)out.push(`${x.ideaLbl}: ${noUrl(x.idea.t).replace(/\s*\n+\s*/g,' / ')}`);
+    out.push('');
+  });
+  out.push('Being with them',...[CONSENT,...CBEING].map(x=>'- '+x));
+  return out.join('\n');
+}
 let closeT=0;
 function showSheet(p){
   clearTimeout(closeT); sheet.classList.remove('out'); sheet.style.transform='';
-  if(p.k==='idea')ideaSheet(p.a); else weekSheet(p.a);
+  if(p.k==='idea')ideaSheet(p.a); else if(p.k==='circle')circleSheet(); else weekSheet(p.a);
   $('#sh-back').hidden=!(sst.length>1&&sst[sst.length-1].p);
   if(!sheet.open)sheet.showModal();
   sheet.scrollTop=0;
@@ -969,7 +1063,7 @@ function nav(h,replace){
   if(location.hash.slice(1)===h)return;
   if(replace){replacing=true;location.replace('#'+h)}else{pushing=true;location.hash=h}
 }
-function parse(h){let m;if((m=/^idea-(\d+)$/.exec(h)))return{k:'idea',a:+m[1]};if((m=/^week-([0-9a-z]+)$/i.exec(h)))return{k:'week',a:m[1]};return{v:VIEWS.some(x=>x[0]===h)?h:'today'}}
+function parse(h){let m;if(h==='circle')return{k:'circle'};if((m=/^idea-(\d+)$/.exec(h)))return{k:'idea',a:+m[1]};if((m=/^week-([0-9a-z]+)$/i.exec(h)))return{k:'week',a:m[1]};return{v:VIEWS.some(x=>x[0]===h)?h:'today'}}
 function setTitle(){$('#hero-title').textContent=S.view==='today'?DAYF[S.day]:TITLES[S.view]}
 function showView(v){
   const prev=S.view, moved=prev!==v;
@@ -999,7 +1093,7 @@ addEventListener('hashchange',route);
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-open],[data-shuf],[data-exa],[data-mat],[data-mon],[data-week],[data-weekid],[data-day],[data-step],[data-say],#rx-shuf,#rx-all,#sh-save,#sh-copy,#sh-reset,#sh-wake,#shuffle-all,#ex-more,#ex-clear,#ex-all,#ex-qx,#ex-older,#open-this-week,#season-btn,#copy-saved,#tabs a');
+  const t=e.target.closest('[data-open],[data-shuf],[data-exa],[data-mat],[data-mon],[data-week],[data-weekid],[data-day],[data-step],[data-say],#rx-shuf,#rx-all,[data-circle],#circle-all,#sh-save,#sh-copy,#sh-reset,#sh-wake,#shuffle-all,#ex-more,#ex-clear,#ex-all,#ex-qx,#ex-older,#open-this-week,#season-btn,#copy-saved,#tabs a');
   if(!t)return;
   if(t.matches('#tabs a')){if(t.dataset.v===S.view&&!sheet.open){e.preventDefault();scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'})}return}
   if(t.id==='season-btn'){cycleSeason();return}
@@ -1007,6 +1101,8 @@ document.addEventListener('click',e=>{
   if(t.dataset.open!==undefined){nav('idea-'+t.dataset.open);return}
   if(t.dataset.shuf){const a=t.dataset.shuf;S.shuf[a]=(S.shuf[a]||0)+1;renderTiles(false,a);const b=$(`[data-shuf="${a}"]`);if(b)b.focus({preventScroll:true});return}
   if(t.id==='rx-shuf'){S.shuf.rx=(S.shuf.rx||0)+1;renderRecipes(true);$('#rx-cards').scrollTo({left:0,behavior:reduce.matches?'auto':'smooth'});return}
+  if(t.dataset.circle!==undefined){nav('circle');return}
+  if(t.id==='circle-all'){S.ex={a:'',mats:['circle time'],mon:'',q:''};S.lim=60;S.older=false;nav('explore');return}
   if(t.id==='rx-all'){S.ex={a:'',mats:['recipe cards'],mon:'',q:''};S.lim=60;S.older=false;nav('explore');return}
   if(t.id==='shuffle-all'){const prev={...S.shuf};AREAS.forEach(a=>S.shuf[a.k]=(S.shuf[a.k]||0)+1);renderTiles(true);toast('New ideas on every card','Undo',()=>{S.shuf=prev;renderTiles(true)});return}
   if(t.dataset.day!==undefined){const d=+t.dataset.day;if(d===S.day)return;S.day=d;S.shuf={};buildToday();renderToday();return}
@@ -1028,7 +1124,7 @@ document.addEventListener('click',e=>{
   if(t.id==='open-this-week'){if(TODAY.tw[0])nav('week-'+TODAY.tw[0].id);return}
   if(t.id==='sh-save'){const p=parse(location.hash.slice(1));if(p.k!=='idea')return;const i=D.ideas[p.a],k=skey(i);saved.has(k)?saved.delete(k):saved.add(k);store.set('gk-saved',[...saved]);
     const on=saved.has(k);t.setAttribute('aria-pressed',String(on));t.setAttribute('aria-label',on?'Remove from saved':'Save this idea');$('#sh-live').textContent=on?'Saved':'Removed from saved';badge();return}
-  if(t.id==='sh-copy'){const p=parse(location.hash.slice(1));if(p.k!=='idea')return;copyText(ideaText(D.ideas[p.a])).then(ok=>{
+  if(t.id==='sh-copy'){const p=parse(location.hash.slice(1));if(p.k!=='idea'&&p.k!=='circle')return;copyText(p.k==='circle'?circleText():ideaText(D.ideas[p.a])).then(ok=>{
     $('#sh-live').textContent=ok?'Copied':'Copying is blocked here';if(!ok)return;t.classList.add('done');t.innerHTML=ic('check');setTimeout(()=>{t.classList.remove('done');t.innerHTML=ic('copy')},1600)});return}
   if(t.id==='copy-saved'){const list=savedList();const txt=AREAS.map(a=>{const l=list.filter(i=>i.a===a.k);return l.length?`${a.n}\n${l.map(i=>'- '+i.t).join('\n')}`:''}).filter(Boolean).join('\n\n');
     copyText(txt).then(ok=>toast(ok?`Copied ${list.length} idea${list.length===1?'':'s'}`:'Copying is blocked here'));return}
@@ -1090,6 +1186,7 @@ function start(prev){
       i.m=i.card?SCHOOL.filter(m=>i.mo.includes(m)):[...new Set(i.w.map(id=>W[id].mon))];
       i.mt=mats(i.t); i.lc=i.t.toLowerCase();
       if(i.card){i.mt.unshift('recipe cards');i.lc+=' recipe '+(i.card.need||[]).join(' ').toLowerCase()}
+      if(i.a==='music'&&CIRC.test(i.t)){i.circle=1;i.mt.unshift('circle time');i.lc+=' circle time'}
     });
     if(prev&&prev.ex)S.ex=Object.assign(S.ex,prev.ex); if(prev&&prev.shuf)S.shuf=prev.shuf; if(prev&&prev.day>=0&&prev.day<5)S.day=prev.day;
     buildToday(); renderToday(); badge(); route();
