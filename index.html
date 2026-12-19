@@ -150,10 +150,13 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .cardbtn .nic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--tink);background:var(--acc);flex:none}
 .cardbtn b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px}.cardbtn small{display:block;color:var(--soft);font-weight:700;font-size:14px}
 .cardbtn>span{flex:1}
+#pl-today .list{margin-top:4px}
+.plmore{display:flex;justify-content:flex-end;margin-top:6px}
 </style>
 <section class="view wrap" id="v-today" aria-labelledby="hero-title">
   <div class="daybar" id="daybar" role="group" aria-label="Choose a day this week"></div>
   <button class="rhythm" id="rhythm" type="button" data-circle></button>
+  <div id="pl-today" hidden></div>
   <div class="agerow"><span class="dot"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20c.6-4 3.4-6.5 7-6.5s6.4 2.5 7 6.5"/></svg></span><label for="age-today">Ideas for</label><span class="sel"><select id="age-today" class="age-sel"></select></span></div>
   <div class="bar"><h2>Pick one, follow their lead</h2><button class="chip" id="shuffle-all"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg><span>Shuffle all</span></button></div>
   <p class="sub" id="tiles-sub"></p>
@@ -200,6 +203,34 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .more{display:flex;justify-content:center;margin:14px 0}
 #v-explore .agerow{margin:6px 0 0}
 .hid{margin:-4px 0 10px;color:var(--soft);font-weight:700;font-size:15px}
+/* the plan, week by week */
+.wknav{display:flex;align-items:center;gap:10px;margin-top:16px}
+.wknav .wkt{flex:1;min-width:0;text-align:center}
+.wknav .wkt b{display:block;font:600 24px/1.2 Fredoka,Nunito,sans-serif}
+.wknav .wkt small{display:block;color:var(--soft);font-weight:800;font-size:15px;margin-top:2px}
+.pltheme{background:var(--card);border-radius:20px;padding:12px 14px;margin-top:12px;box-shadow:0 1px 0 var(--line);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.pltheme p{margin:0;flex:1 1 200px;line-height:1.4;font-weight:700}.pltheme small{display:block;font-weight:800;color:var(--soft);font-size:13px}
+.pltheme .btns{display:flex;flex-wrap:wrap;gap:6px}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px}
+.pitem{background:var(--card);border-radius:18px;box-shadow:0 1px 0 var(--line)}
+.pitem .row{box-shadow:none;width:100%;background:none}
+.pitem.done .row b{text-decoration:line-through;text-decoration-thickness:2px;opacity:.65}
+.pact{display:flex;gap:6px;align-items:center;padding:0 10px 10px 66px}
+@media(max-width:380px){.pact{padding-left:14px}}
+.pact .chip,.planbar .chip{padding:6px 12px;font-size:14px}
+.pact .chip[data-pldone][aria-pressed=true]{background:var(--a-outdoor);color:var(--tink)}
+.pact .sel{flex:1 1 0;min-width:0;max-width:200px}.planbar .sel{max-width:100%}.pact .sel select{width:100%}
+.pact .sel select,.planbar .sel select{font-size:14px;padding:0 32px 0 12px;background:var(--card)}
+.pact .ib{margin-left:auto}
+.carry{background:color-mix(in srgb,var(--a-outdoor) 22%,var(--card));border-radius:20px;padding:12px 14px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.carry p{margin:0;flex:1 1 180px;font-weight:700;line-height:1.4}
+.empty .btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.wchips{display:flex;flex-wrap:wrap;gap:6px}
+.planbar{background:var(--card);border-radius:20px;padding:12px 14px;margin-top:10px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.planbar .pl-h{display:flex;gap:8px;align-items:center;margin-bottom:8px}.planbar .pl-h b{font:600 18px/1.2 Fredoka,Nunito,sans-serif}
+.planbar .pl-c{display:flex;flex-wrap:wrap;gap:6px}
+.planbar .pl-note{margin:8px 0 0;color:var(--soft);font-weight:700;font-size:14px;line-height:1.4}
+#sh-plan[aria-pressed=true] path{fill:none}
 .lnk{border:0;background:none;padding:0 4px;min-height:44px;font-weight:800;color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:3px}
 </style>
 <section class="view wrap" id="v-explore" hidden>
@@ -259,9 +290,8 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
   <div class="skills" id="skills"></div>
 </section>
 
-<section class="view wrap" id="v-saved" hidden>
-  <div class="bar" id="saved-head" hidden><h2 id="saved-n"></h2><button class="chip" id="copy-saved"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy list</button></div>
-  <div class="list" id="saved-list" style="margin-top:18px"></div>
+<section class="view wrap" id="v-plan" hidden>
+  <div id="plan"></div>
 </section>
 </main>
 
@@ -451,6 +481,10 @@ const P={
  focus:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/>',
  copy:'<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ plan:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M8.8 15.2l2.2 2.2 4.4-4.4"/>',
+ planadd:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M12 12.6v5.4M9.3 15.3h5.4"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',
  chev:'<path d="M9 5l7 7-7 7"/>',
  science:'<path d="M9 3h6M10 3v6.5L4.6 18.4A1.8 1.8 0 0 0 6.2 21h11.6a1.8 1.8 0 0 0 1.6-2.6L14 9.5V3"/><path d="M7 15h10"/>',
  math:'<path d="M4.5 7.5h6M7.5 4.5v6M13.5 7.5h6M5 15l5 5M10 15l-5 5M13.5 16h6M13.5 19.5h6"/>',
@@ -487,7 +521,6 @@ const NOTE={focus:['This week\'s focus','focus','var(--a-table)'],consent:['Cons
 const MAT=[['water',/\bwater\b/,1],['sand',/\bsand\b/,1],['ice',/\bice\b|frozen|freez/,1],['oobleck',/oobleck|corn ?starch/,1],['shredded paper',/shred/,1],['tissue paper',/tissue/,1],['contact paper',/contact paper/,0],['paper',/\bpaper\b/,1],['fabric',/fabric|cloth|felt/,1],['scarves',/scar(f|ves)/,0],['mud and dirt',/\bmud\b|dirt|soil/,1],['coconut fiber',/coconut/,1],['play-doh and clay',/play-?doh|dough|clay/,1],['bubbles and soap',/bubble|soap/,1],['leaves',/\blea(f|ves)\b/,1],['flowers and herbs',/flower|herb|lavender|petal|orange peel/,1],['snow',/\bsnow/,1],['rice, beans, seeds',/\brice\b|\bbeans?\b|pasta|\boats\b|seed/,1],['shaving cream',/shaving/,1],['color in water',/colou?r(ed)? water|food colou?r|add (a )?(little )?colou?r/,0],['lights',/light|flashlight|lamp|glow/,0],['animals',/animal|sheep|dinosaur|\bcows?\b|horse/,0],['ducks and frogs',/duck|frog/,0],['baby dolls',/\bbab(y|ies)\b|doll/,0],['bears',/\bbears?\b/,0],['cars and trains',/\bcars?\b|truck|train|vehicle/,0],['boats',/boat/,0],['cups and bowls',/\bcups?\b|container|bowl|bucket|\bjars?\b/,0],['scoops and spoons',/scoop|spoon|shovel|ladle/,0],['muffin tins',/muffin/,0],['magnatiles',/magnatile|magna-?tile/,0],['blocks',/block/,0],['balls',/\bballs?\b/,0],['tongs and droppers',/tong|dropper|pipette/,0],['sponges',/sponge/,0],['tubes and funnels',/funnel|tube|pipe|pvc/,0],['nets',/\bnets?\b/,0],['paint',/paint/,0],['crayons and chalk',/crayon|chalk|marker/,0],['photos of us',/photo|pictures? of|faces/,0],['mirrors',/mirror/,0],['boxes',/\bbox/,0],['cardboard',/cardboard/,0],['pom poms and cotton',/pom|cotton/,0],['rocks and sticks',/\brocks?\b|stone|stick|pine ?cone|acorn/,0],['shakers and drums',/shaker|drum|instrument|bells?\b/,0],['hats',/\bhats?\b/,0],['puppets',/puppet/,0],['tunnels',/tunnel/,0],['brushes',/brush/,0],['Spanish',/spanish|hola|adios|español/,0]];
 
 let D=null,W={},TODAY={},S={view:'today',ex:{a:'sensory',mats:[],mon:'',q:''},shuf:{},season:null,lim:60,day:null,scroll:{},age:0,older:false};
-let saved=new Set(store.get('gk-saved',[]));
 const skey=i=>i.a+'|'+i.t;
 
 /* ---------- ages ---------- */
@@ -518,6 +551,44 @@ function weekDates(){
 }
 const WK=weekDates();
 const selDate=()=>WK.days[S.day];
+
+/* ---------- the plan: ideas kept by the week, plus someday ---------- */
+const dkey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const kdate=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,12)};
+const addW=(k,n)=>{const d=kdate(k);d.setDate(d.getDate()+7*n);return dkey(d)};
+const THIS=dkey(WK.days[0]), NEXT=addW(THIS,1);
+const wkN=k=>Math.round((kdate(k)-kdate(THIS))/6048e5);
+function wkRange(k){const a=kdate(k),b=kdate(k);b.setDate(a.getDate()+4);return `${MONS[a.getMonth()]} ${a.getDate()} to ${a.getMonth()===b.getMonth()?'':MONS[b.getMonth()]+' '}${b.getDate()}`}
+function wkRel(k){const n=wkN(k);return n===0?'This week':n===1?'Next week':n===-1?'Last week':n>1?`In ${n} weeks`:`${-n} weeks ago`}
+const wkName=k=>k==='later'?'someday':{0:'this week',1:'next week','-1':'last week'}[wkN(k)]||'the week of '+wkRange(k);
+let PL=store.get('gk-plan',null), KEYS={};
+/* ideas saved before the plan existed move to Someday, so nothing is lost */
+if(!PL||!PL.w||typeof PL.w!=='object'||!Array.isArray(PL.later)){PL={w:{},later:store.get('gk-saved',[]).filter(k=>typeof k==='string').map(k=>({k}))};store.set('gk-plan',PL)}
+const plOf=w=>w==='later'?PL.later:(PL.w[w]||[]);
+const plHas=(w,k)=>plOf(w).some(x=>x.k===k);
+const plWeeks=k=>Object.keys(PL.w).filter(w=>PL.w[w].some(x=>x.k===k)).sort();
+function plSave(){for(const w in PL.w)if(!PL.w[w].length)delete PL.w[w];store.set('gk-plan',PL);badge()}
+function plAdd(w,k,at){
+  if(plHas(w,k))return;
+  const list=w==='later'?PL.later:(PL.w[w]=PL.w[w]||[]), x={k};
+  at>=0&&at<=list.length?list.splice(at,0,x):list.push(x);
+  if(w!=='later'&&w>=THIS)PL.later=PL.later.filter(x=>x.k!==k);
+  plSave();
+}
+function plDel(w,k){const list=plOf(w), at=list.findIndex(x=>x.k===k);if(at<0)return null;const [x]=list.splice(at,1);plSave();return {w,x,at}}
+function plUndo(r){if(!r)return;const list=r.w==='later'?PL.later:(PL.w[r.w]=PL.w[r.w]||[]);if(!list.some(x=>x.k===r.x.k))list.splice(Math.min(r.at,list.length),0,r.x);plSave()}
+function plDone(w,k,on){const x=plOf(w).find(x=>x.k===k);if(!x)return;if(on)x.d=1;else delete x.d;plSave()}
+const plItems=w=>plOf(w).map(x=>[x,KEYS[x.k]]).filter(x=>x[1]);
+/* where an idea sits in the plan, for the small line under its title */
+function plTag(i,noLater){
+  const k=skey(i), t=plOf(THIS).find(x=>x.k===k);
+  if(t)return t.d?'done this week':'this week';
+  const f=plWeeks(k).filter(w=>w>THIS);
+  if(f.length)return wkN(f[0])===1?'next week':'planned '+wkRange(f[0]);
+  return !noLater&&PL.later.some(x=>x.k===k)?'someday':'';
+}
+/* the next 13 weeks, for the pickers */
+function wkOpts(skip){const o=[];for(let n=0;n<=12;n++){const w=addW(THIS,n);if(w!==skip)o.push([w,n<2?`${wkRel(w)} · ${wkRange(w)}`:wkRange(w)])}return o}
 
 /* ---------- tree ---------- */
 const BR=['M248 135 C230 118 214 108 194 100','M250 125 C262 105 278 92 298 86','M249 122 C247 100 246 82 244 58','M246 152 C228 144 208 141 186 133','M252 146 C270 137 292 134 314 122','M244 64 C236 52 228 46 216 40','M245 72 C254 58 263 51 274 44','M194 100 C184 92 176 89 164 86','M298 86 C310 80 320 74 330 64','M186 133 C176 130 168 128 158 126','M314 122 C324 116 332 112 342 108'];
@@ -586,14 +657,17 @@ function seedOf(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=M
 function order(list,seed){return list.map(i=>[seedOf(seed+'|'+i.id),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
 function wkLabel(w){return w.wk===0?`${MFULL[w.mon]}, first week`:`${MFULL[w.mon]}, week ${w.wk}`}
 
-function buildToday(){
-  const now=selDate(), mon=MONS[now.getMonth()], wd=S.day;
-  const mweeks=D.weeks.filter(w=>w.mon===mon);
+/* the plan sheets for a date: that month's week, the age group that fits first */
+function plansFor(d){
+  const mon=MONS[d.getMonth()], mweeks=D.weeks.filter(w=>w.mon===mon);
   const nums=[...new Set(mweeks.map(w=>w.wk))].sort((a,b)=>a-b);
-  const want=Math.ceil(now.getDate()/7);
+  const want=Math.ceil(d.getDate()/7);
   let wk=nums.filter(n=>n>0&&n<=want).pop(); if(wk===undefined)wk=nums[0];
-  /* the room that fits the chosen age comes first */
-  const tw=mweeks.filter(w=>w.wk===wk).map((w,ix)=>[fitW(w),ix,w]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]), twIds=new Set(tw.map(w=>w.id));
+  const tw=mweeks.filter(w=>w.wk===wk).map((w,ix)=>[fitW(w),ix,w]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);
+  return {mon,wk,tw};
+}
+function buildToday(){
+  const now=selDate(), wd=S.day, {mon,wk,tw}=plansFor(now), twIds=new Set(tw.map(w=>w.id));
   const dateKey=`${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()}`;
   const why=['','From another day this week',`From ${MFULL[mon]}`,'From another season'];
   const pools={};
@@ -671,7 +745,7 @@ function renderRecipes(pop){
   $('#rx-all').textContent=`See all ${list.length} recipe cards`;
 }
 function renderToday(){
-  renderDay(); renderHeroWeek(); renderTiles(); renderRecipes();
+  renderDay(); renderHeroWeek(); renderTiles(); renderRecipes(); renderPlanToday();
   const w0=TODAY.tw[0];
   const g=curAge();
   $('#tiles-sub').textContent=`${w0?`Straight from ${DAYF[S.day]} on your ${wkLabel(w0)} plans`:'From your plans'}${g?`, picked for ${g[0].replace(/ old$/,'')}`:''}. Tap a card to see how to do it.`;
@@ -708,11 +782,11 @@ function renderExplore(){
   renderExList();
 }
 const cardKind=i=>i.card?(i.card.kind==='recipe'?'Recipe':'Recipe card'):'';
-function rowHTML(i){
+function rowHTML(i,tag){
   const ms=SCHOOL.filter(m=>i.m.includes(m)), f=fitOf(i);
   const when=i.card?cardKind(i):ms.length>3?`${ms.slice(0,3).join(', ')} +${ms.length-3}`:ms.join(', ');
   const age=f===3?`Needs older hands, from ${fmtM(agOf(i).min)}`:bandOf(i);
-  return `<button class="row" data-open="${i.id}" style="--c:${col(i.a)}"><span class="ic">${ic(i.a)}</span><span><b>${esc(noUrl(i.t))}</b><small>${[AR[i.a].n,age,when,saved.has(skey(i))?'saved':''].filter(Boolean).map(esc).join(' · ')}</small></span></button>`;
+  return `<button class="row" data-open="${i.id}" style="--c:${col(i.a)}"><span class="ic">${ic(i.a)}</span><span><b>${esc(noUrl(i.t))}</b><small>${[AR[i.a].n,age,when,tag===undefined?plTag(i):tag].filter(Boolean).map(esc).join(' · ')}</small></span></button>`;
 }
 function renderExList(){
   const base=exBase(), list=exFiltered(base), e=S.ex, a=e.a?AR[e.a].n.toLowerCase():'play';
@@ -753,15 +827,46 @@ function renderCalm(){
     <dt>Words to say</dt><dd>${t.say.map(s=>`<div class="say">${esc(s)}</div>`).join('')}</dd></dl></article>`).join('');
 }
 
-/* ---------- saved ---------- */
-const savedList=()=>D?D.ideas.filter(i=>saved.has(skey(i))):[];
-function renderSaved(){
-  const list=savedList();
-  $('#saved-head').hidden=!list.length;
-  $('#saved-n').textContent=`${list.length} saved idea${list.length===1?'':'s'}`;
-  $('#saved-list').innerHTML=list.length?list.map(rowHTML).join(''):`<div class="empty">${ic('heart')}<p>Tap the heart on any idea to keep it here.</p><a class="chip" href="#explore">Find an idea</a></div>`;
+/* ---------- plan ---------- */
+function planItemHTML(w,x,i){
+  const past=w!=='later'&&w<THIS, id=`${w}|${i.id}`, opts=wkOpts(w).map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('');
+  const first=w==='later'?`<button class="chip" data-plto="${THIS}|${i.id}">${ic('planadd')}This week</button>`:`<button class="chip" data-pldone="${id}" aria-pressed="${!!x.d}">${ic('check')}${x.d?'Done':'Did it'}</button>`;
+  return `<div class="pitem${x.d?' done':''}">${rowHTML(i,w==='later'?plTag(i,1):'')}<div class="pact">${first}<span class="sel"><select data-plmove="${id}" aria-label="${past?'Plan it again for':'Move it to'}"><option value="">${past?'Again':w==='later'?'Later':'Move'}</option>${opts}${w==='later'?'':'<option value="later">Someday</option>'}</select></span><button class="ib" data-pldel="${id}" aria-label="Remove from ${esc(wkName(w))}">${ic('x')}</button></div></div>`;
 }
-function badge(){const b=$('#saved-badge'),n=D?savedList().length:saved.size;b.textContent=n;b.hidden=!n}
+function renderPlan(){
+  if(!D)return;
+  const w=S.plWk||THIS, n=wkN(w), items=plItems(w), dn=items.filter(x=>x[0].d).length;
+  const {mon,wk,tw}=plansFor(kdate(w)), w0=tw[0], ov=(D.overview[mon]&&D.overview[mon].themes)||[];
+  const head=`<div class="wknav"><button class="ib" data-plgo="-1" aria-label="Week before">${ic('back')}</button><div class="wkt" aria-live="polite"><b>${esc(wkRel(w))}</b><small>${esc(wkRange(w))}</small></div><button class="ib" data-plgo="1" aria-label="Week after">${ic('chev')}</button></div>`;
+  const theme=`<div class="pltheme"><p><small>In your plans${w0?': '+esc(wkLabel(w0)):''}</small>${esc((w0&&w0.theme)||ov.join(' · ')||MFULL[mon])}</p><div class="btns">${w0?`<button class="chip" data-weekid="${w0.id}">${ic('cal')}See that week</button>`:''}${n?'<button class="chip" data-plgo="0">Back to this week</button>':''}</div></div>`;
+  const lw=addW(THIS,-1), left=n===0?plItems(lw).filter(([x])=>!x.d&&!plHas(THIS,x.k)):[];
+  const carry=left.length?`<div class="carry"><p>${left.length} idea${left.length===1?'':'s'} from last week you did not get to.</p><button class="chip" id="pl-carry">Bring ${left.length===1?'it':'them'} to this week</button></div>`:'';
+  const later=plItems('later');
+  const list=items.length?`<div class="plist">${items.map(([x,i])=>planItemHTML(w,x,i)).join('')}</div>`
+    :`<div class="empty">${ic('plan')}<p>${n<0?'Nothing was planned that week.':`Nothing planned for ${esc(wkName(w))} yet. Open any idea and tap a week under Plan it.`}</p>${n<0?'':`<div class="btns"><a class="chip" href="#explore">Find an idea</a>${later.length?`<button class="chip" data-plscroll>From Someday (${later.length})</button>`:''}</div>`}</div>`;
+  const chipsFor=ws=>`<div class="wchips">${ws.map(x=>`<button class="chip" data-plweek="${x}">${esc(Math.abs(wkN(x))<2?wkRel(x):wkRange(x))}<span class="n">${plItems(x).length}</span></button>`).join('')}</div>`;
+  const keys=Object.keys(PL.w).filter(x=>x!==w&&plItems(x).length), ahead=keys.filter(x=>x>=THIS).sort(), back=keys.filter(x=>x<THIS).sort().reverse();
+  $('#plan').innerHTML=`${head}${theme}
+   <div class="bar"><h2 id="pl-n">${items.length?`${items.length} idea${items.length===1?'':'s'}${dn?` · ${dn} done`:''}`:'Your plan'}</h2>${items.length?`<button class="chip" id="pl-copy">${ic('copy')}Copy</button>`:''}</div>
+   ${carry}<div id="pl-list">${list}</div>
+   ${ahead.length?`<div class="bar"><h2>Coming up</h2></div>${chipsFor(ahead)}`:''}
+   <div class="bar" id="pl-later"><h2>Someday</h2></div><p class="sub">Ideas to keep for another time, not any week yet.</p>
+   ${later.length?`<div class="plist">${later.map(([x,i])=>planItemHTML('later',x,i)).join('')}</div>`:'<div class="empty"><p>Open any idea and tap Someday to keep it here.</p></div>'}
+   ${back.length?`<div class="bar"><h2>Earlier weeks</h2></div>${chipsFor(back)}`:''}`;
+}
+function planText(w){
+  const items=plItems(w), {tw}=plansFor(kdate(w)), w0=tw[0];
+  const out=[`Our plan: ${wkRel(w)}, ${wkRange(w)}`]; if(w0&&w0.theme)out.push(`From your plans: ${w0.theme}`);
+  AREAS.forEach(a=>{const l=items.filter(([,i])=>i.a===a.k);if(l.length)out.push('',a.n,...l.map(([x,i])=>`- ${noUrl(i.t).replace(/\s*\n+\s*/g,' / ')}${x.d?' (done)':''}`))});
+  return out.join('\n');
+}
+function renderPlanToday(){
+  const el=$('#pl-today'); if(!el||!D)return;
+  const items=plItems(THIS), todo=items.filter(([x])=>!x.d), show=[...todo,...items.filter(([x])=>x.d)].slice(0,4);
+  el.hidden=!items.length; if(!items.length){el.innerHTML='';return}
+  el.innerHTML=`<div class="bar"><h2>Your plan this week</h2><a class="chip" href="#plan">${ic('plan')}Open</a></div><p class="sub">${todo.length?`${todo.length} to try${items.length-todo.length?`, ${items.length-todo.length} done`:''}`:'All done this week'}.</p><div class="list">${show.map(([x,i])=>rowHTML(i,x.d?'done':'')).join('')}</div>${items.length>show.length?`<div class="plmore"><a class="lnk" href="#plan">See all ${items.length}</a></div>`:''}`;
+}
+function badge(){const b=$('#plan-badge');if(!b)return;const n=D?plItems(THIS).filter(([x])=>!x.d).length:plOf(THIS).length;b.textContent=n;b.hidden=!n}
 
 /* ---------- copy + toast ---------- */
 async function copyText(t){
@@ -875,8 +980,8 @@ function howHTML(i,rx){
    ${rx.body?`<details class="note"><summary><span class="nic" style="background:var(--a-books)">${ic('heart')}</span><span><span class="nl">Every body is different</span><span class="peek">Small changes for children who need more, or less</span></span></summary><ul>${rx.body.map(([t,x])=>`<li><b>${esc(t)}:</b> ${esc(x)}</li>`).join('')}</ul></details>`:''}`;
 }
 function ideaSheet(id){
-  const i=D.ideas[id], A=AR[i.a], on=saved.has(skey(i)), rx=rxOf(i);
-  $('#sh-actions').innerHTML=`<button class="ib" id="sh-copy" aria-label="Copy this idea">${ic('copy')}</button><button class="ib" id="sh-save" aria-pressed="${on}" aria-label="${on?'Remove from saved':'Save this idea'}">${ic('heart')}</button>`;
+  const i=D.ideas[id], A=AR[i.a], rx=rxOf(i);
+  $('#sh-actions').innerHTML=`<button class="ib" id="sh-copy" aria-label="Copy this idea">${ic('copy')}</button>${planBtnHTML(i)}`;
   const ms=i.mt.filter(m=>m!=='recipe cards'&&m!=='circle time'), base=ms.filter(isFill), add=ms.filter(m=>!isFill(m));
   const ws=i.w.map(id=>W[id]).sort((a,b)=>SCHOOL.indexOf(a.mon)-SCHOOL.indexOf(b.mon)||a.wk-b.wk);
   const days=i.d.map(d=>d==='all'?'all week':DAYN[d]);
@@ -888,6 +993,7 @@ function ideaSheet(id){
   const tags=[...new Set([...(i.g||[]),...A.dom])];
   const orig=i.card?(i.card.kind==='recipe'?'A recipe from your collection':'An activity card from your collection'):`In your plans as ${A.o}${days.length?' · '+days.join(', '):''}`;
   $('#sh-body').innerHTML=`<div class="hero-card" style="--c:${col(i.a)}"><div class="an"><span class="ic">${ic(i.a)}</span>${esc(A.n)}</div><h2>${linkify(i.t).replace(/\s*\n\s*/g,'<br>')}</h2><div class="orig">${esc(orig)}</div>${RX?`<span class="best">${esc(bestFor(i))}</span>`:''}</div>
+   ${planbarHTML(i)}
    ${fitHTML(i)}
    ${rx?howHTML(i,rx):ms.length?`<h3>${i.a==='sensory'?'Fill the table with':'You will need'}</h3><div class="tags">${(i.a==='sensory'?[...base,...add]:ms).map(m=>`<span>${esc(m)}</span>`).join('')}</div>`:''}
    <h3>What it builds</h3><div class="tags">${tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
@@ -896,6 +1002,27 @@ function ideaSheet(id){
    ${ws.length?`<h3>Where it lives in your plans</h3><div class="where">${ws.map(w=>`<button data-weekid="${w.id}"><b>${esc(wkLabel(w))}</b><small>${esc([w.room,w.theme].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>`:''}
    ${like.length?`<h3>More like this</h3><div class="list">${like.map(rowHTML).join('')}</div>`:''}`;
   sheet.setAttribute('aria-label',`${A.n} idea`);
+}
+function planBtnHTML(i){const on=plHas(THIS,skey(i));return `<button class="ib" id="sh-plan" aria-pressed="${on}" aria-label="${on?'Take it off this week':'Add to this week'}">${ic(on?'plan':'planadd')}</button>`}
+function planbarHTML(i){
+  const k=skey(i), ws=plWeeks(k), view=S.plWk&&S.plWk>NEXT?S.plWk:null;
+  const chip=(w,l)=>{const on=plHas(w,k);return `<button class="chip" data-pladd="${w}" aria-pressed="${on}">${on?ic('check'):''}${esc(l)}</button>`};
+  const other=ws.filter(w=>w>NEXT&&w!==view), past=ws.filter(w=>w<THIS), did=past.filter(w=>PL.w[w].find(x=>x.k===k).d);
+  const note=did.length?`You did this ${wkName(did[did.length-1])}.`:past.length?`It was on your plan ${wkName(past[past.length-1])}.`:'';
+  const pick=wkOpts().filter(([w])=>w>NEXT&&w!==view&&!other.includes(w));
+  return `<div class="planbar" id="planbar"><div class="pl-h">${ic('plan')}<b>Plan it</b></div><div class="pl-c" role="group" aria-label="Plan it">${chip(THIS,'This week')}${chip(NEXT,'Next week')}${view?chip(view,wkRange(view)):''}${other.map(w=>chip(w,wkRange(w))).join('')}${chip('later','Someday')}<span class="sel"><select data-plpick aria-label="Plan it for a later week"><option value="">Later week</option>${pick.map(([w,l])=>`<option value="${w}">${esc(l)}</option>`).join('')}</select></span></div>${note?`<p class="pl-note">${esc(note)}</p>`:''}</div>`;
+}
+/* after a change on the idea sheet: redraw the chips and the top button, keep focus */
+function planRefresh(i,focusSel){
+  const pb=$('#planbar'); if(pb)pb.outerHTML=planbarHTML(i);
+  const b=$('#sh-plan'); if(b)b.outerHTML=planBtnHTML(i);
+  if(focusSel){const f=$(focusSel);if(f)f.focus({preventScroll:true})}
+}
+function planToggle(i,w,focusSel){
+  const k=skey(i), on=plHas(w,k);
+  on?plDel(w,k):plAdd(w,k);
+  planRefresh(i,focusSel);
+  $('#sh-live').textContent=on?`Taken off ${wkName(w)}`:`Added to ${wkName(w)}`;
 }
 function ideaText(i){
   const ws=i.w.map(id=>W[id]).sort((a,b)=>SCHOOL.indexOf(a.mon)-SCHOOL.indexOf(b.mon)||a.wk-b.wk), w=ws[0], rx=rxOf(i);
@@ -1042,7 +1169,7 @@ sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
 sheet.addEventListener('cancel',e=>{e.preventDefault();closeSheet()});
 sheet.addEventListener('close',()=>{
   if(parse(location.hash.slice(1)).k)closeSheet();
-  if(S.view==='saved')renderSaved(); if(S.view==='explore'&&D)renderExList();
+  if(!D)return; if(S.view==='plan')renderPlan(); if(S.view==='explore')renderExList(); if(S.view==='today')renderPlanToday();
 });
 /* drag the sheet's top bar down to dismiss */
 {
@@ -1056,14 +1183,14 @@ sheet.addEventListener('close',()=>{
 }
 
 /* ---------- routing ---------- */
-const VIEWS=[['today','Today','leaf'],['explore','Explore','search'],['year','Year','cal'],['calm','Calm','calm'],['saved','Saved','heart']];
-const TITLES={explore:'Find an idea',year:'The year in themes',calm:'Calm and connect',saved:'Saved ideas'};
+const VIEWS=[['today','Today','leaf'],['explore','Explore','search'],['year','Year','cal'],['calm','Calm','calm'],['plan','Plan','plan']];
+const TITLES={explore:'Find an idea',year:'The year in themes',calm:'Calm and connect',plan:'Plan the week'};
 let sst=[],pushing=false,replacing=false;
 function nav(h,replace){
   if(location.hash.slice(1)===h)return;
   if(replace){replacing=true;location.replace('#'+h)}else{pushing=true;location.hash=h}
 }
-function parse(h){let m;if(h==='circle')return{k:'circle'};if((m=/^idea-(\d+)$/.exec(h)))return{k:'idea',a:+m[1]};if((m=/^week-([0-9a-z]+)$/i.exec(h)))return{k:'week',a:m[1]};return{v:VIEWS.some(x=>x[0]===h)?h:'today'}}
+function parse(h){let m;if(h==='circle')return{k:'circle'};if((m=/^idea-(\d+)$/.exec(h)))return{k:'idea',a:+m[1]};if((m=/^week-([0-9a-z]+)$/i.exec(h)))return{k:'week',a:m[1]};return{v:VIEWS.some(x=>x[0]===h)?h:h==='saved'?'plan':'today'}}
 function setTitle(){$('#hero-title').textContent=S.view==='today'?DAYF[S.day]:TITLES[S.view]}
 function showView(v){
   const prev=S.view, moved=prev!==v;
@@ -1072,7 +1199,7 @@ function showView(v){
   VIEWS.forEach(([k])=>{$('#v-'+k).hidden=k!==v});
   $$('#tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   setTitle(); $('#hero').classList.toggle('compact',v!=='today');
-  if(D){if(v==='explore')renderExplore();if(v==='year')renderYear();if(v==='calm')renderCalm();if(v==='saved')renderSaved()}
+  if(D){if(v==='explore')renderExplore();if(v==='year')renderYear();if(v==='calm')renderCalm();if(v==='plan')renderPlan();if(v==='today')renderPlanToday()}
   if(moved){
     if(v==='year'&&S.scroll.year==null&&D){const n=$('.month.now');if(n){n.scrollIntoView({block:'start'});return}}
     scrollTo(0,S.scroll[v]||0);
@@ -1093,7 +1220,7 @@ addEventListener('hashchange',route);
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-open],[data-shuf],[data-exa],[data-mat],[data-mon],[data-week],[data-weekid],[data-day],[data-step],[data-say],#rx-shuf,#rx-all,[data-circle],#circle-all,#sh-save,#sh-copy,#sh-reset,#sh-wake,#shuffle-all,#ex-more,#ex-clear,#ex-all,#ex-qx,#ex-older,#open-this-week,#season-btn,#copy-saved,#tabs a');
+  const t=e.target.closest('[data-open],[data-shuf],[data-exa],[data-mat],[data-mon],[data-week],[data-weekid],[data-day],[data-step],[data-say],#rx-shuf,#rx-all,[data-circle],#circle-all,#sh-plan,[data-pladd],[data-pldone],[data-pldel],[data-plto],[data-plgo],[data-plweek],[data-plscroll],#pl-carry,#pl-copy,#sh-copy,#sh-reset,#sh-wake,#shuffle-all,#ex-more,#ex-clear,#ex-all,#ex-qx,#ex-older,#open-this-week,#season-btn,#tabs a');
   if(!t)return;
   if(t.matches('#tabs a')){if(t.dataset.v===S.view&&!sheet.open){e.preventDefault();scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'})}return}
   if(t.id==='season-btn'){cycleSeason();return}
@@ -1122,15 +1249,25 @@ document.addEventListener('click',e=>{
   if(t.dataset.week){const [m,n]=t.dataset.week.split('|'),w=D.weeks.filter(x=>x.mon===m&&x.wk===+n).sort((a,b)=>fitW(a)-fitW(b))[0];if(w)nav('week-'+w.id);return}
   if(t.dataset.weekid){nav('week-'+t.dataset.weekid,!!t.closest('.vers'));return}
   if(t.id==='open-this-week'){if(TODAY.tw[0])nav('week-'+TODAY.tw[0].id);return}
-  if(t.id==='sh-save'){const p=parse(location.hash.slice(1));if(p.k!=='idea')return;const i=D.ideas[p.a],k=skey(i);saved.has(k)?saved.delete(k):saved.add(k);store.set('gk-saved',[...saved]);
-    const on=saved.has(k);t.setAttribute('aria-pressed',String(on));t.setAttribute('aria-label',on?'Remove from saved':'Save this idea');$('#sh-live').textContent=on?'Saved':'Removed from saved';badge();return}
+  if(t.id==='sh-plan'||t.dataset.pladd){const p=parse(location.hash.slice(1));if(p.k!=='idea')return;const w=t.dataset.pladd||THIS;planToggle(D.ideas[p.a],w,t.id==='sh-plan'?'#sh-plan':`[data-pladd="${w}"]`);return}
+  if(t.dataset.plgo!==undefined){const g=+t.dataset.plgo;S.plWk=g?addW(S.plWk||THIS,g):THIS;renderPlan();const f=$(`#plan [data-plgo="${g||1}"]`);if(f&&g)f.focus({preventScroll:true});return}
+  if(t.dataset.plweek){S.plWk=t.dataset.plweek;renderPlan();scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'});return}
+  if(t.dataset.plscroll!==undefined){const l=$('#pl-later');if(l)l.scrollIntoView({behavior:reduce.matches?'auto':'smooth',block:'start'});return}
+  if(t.dataset.pldone){const [w,id]=t.dataset.pldone.split('|'),k=skey(D.ideas[+id]),x=plOf(w).find(x=>x.k===k);plDone(w,k,!(x&&x.d));renderPlan();const f=$(`[data-pldone="${t.dataset.pldone}"]`);if(f)f.focus({preventScroll:true});return}
+  if(t.dataset.pldel){const [w,id]=t.dataset.pldel.split('|'),r=plDel(w,skey(D.ideas[+id]));renderPlan();toast(`Taken off ${wkName(w)}`,'Undo',()=>{plUndo(r);renderPlan()});return}
+  if(t.dataset.plto){const [w,id]=t.dataset.plto.split('|');plAdd(w,skey(D.ideas[+id]));renderPlan();toast(`Added to ${wkName(w)}`);return}
+  if(t.id==='pl-carry'){const lw=addW(THIS,-1),left=plItems(lw).filter(([x])=>!x.d&&!plHas(THIS,x.k)).map(([x])=>x.k);left.forEach(k=>{plDel(lw,k);plAdd(THIS,k)});renderPlan();
+    toast(`Brought ${left.length} to this week`,'Undo',()=>{left.forEach(k=>{plDel(THIS,k);plAdd(lw,k)});renderPlan()});return}
+  if(t.id==='pl-copy'){const w=S.plWk||THIS;copyText(planText(w)).then(ok=>toast(ok?`Copied ${wkName(w)}`:'Copying is blocked here'));return}
   if(t.id==='sh-copy'){const p=parse(location.hash.slice(1));if(p.k!=='idea'&&p.k!=='circle')return;copyText(p.k==='circle'?circleText():ideaText(D.ideas[p.a])).then(ok=>{
     $('#sh-live').textContent=ok?'Copied':'Copying is blocked here';if(!ok)return;t.classList.add('done');t.innerHTML=ic('check');setTimeout(()=>{t.classList.remove('done');t.innerHTML=ic('copy')},1600)});return}
-  if(t.id==='copy-saved'){const list=savedList();const txt=AREAS.map(a=>{const l=list.filter(i=>i.a===a.k);return l.length?`${a.n}\n${l.map(i=>'- '+i.t).join('\n')}`:''}).filter(Boolean).join('\n\n');
-    copyText(txt).then(ok=>toast(ok?`Copied ${list.length} idea${list.length===1?'':'s'}`:'Copying is blocked here'));return}
 });
 $('#scene').addEventListener('click',cycleSeason);
 document.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.plpick!==undefined&&D){const w=t.value,p=parse(location.hash.slice(1));if(!w||p.k!=='idea')return;const i=D.ideas[p.a];plAdd(w,skey(i));planRefresh(i,`[data-pladd="${w}"]`);$('#sh-live').textContent=`Added to ${wkName(w)}`;return}
+  if(t.dataset.plmove!==undefined&&D){const v=t.value;if(!v)return;const [w,id]=t.dataset.plmove.split('|'),k=skey(D.ideas[+id]),past=w!=='later'&&w<THIS;
+    if(past){plAdd(v,k);renderPlan();toast(`Planned again for ${wkName(v)}`);return}
+    const r=plDel(w,k);plAdd(v,k);renderPlan();toast(`Moved to ${wkName(v)}`,'Undo',()=>{plDel(v,k);plUndo(r);renderPlan()});return}
   if(t.classList.contains('age-sel')){setAge(+t.value);return}
   if(t.dataset.need!==undefined&&D){const p=parse(location.hash.slice(1));if(p.k==='idea')setDone(D.ideas[p.a],'n',+t.dataset.need,t.checked)}
 });
@@ -1152,15 +1289,15 @@ heroIO.observe($('#hero'));
 
 /* ---------- export + hot ---------- */
 addEventListener('claude:export',e=>{if(!D)return;
-  const rowOf=i=>({Area:AR[i.a].n,Idea:i.t,'Best for':bandOf(i),Months:SCHOOL.filter(m=>i.m.includes(m)).join(', '),Days:i.d.map(d=>d==='all'?'All week':DAYN[d]).join(', '),Saved:saved.has(skey(i))?'yes':''});
+  const rowOf=i=>({Area:AR[i.a].n,Idea:i.t,'Best for':bandOf(i),Months:SCHOOL.filter(m=>i.m.includes(m)).join(', '),Days:i.d.map(d=>d==='all'?'All week':DAYN[d]).join(', '),Plan:plTag(i)});
   e.detail.setRows('#ex-list',exFiltered().map(rowOf));
-  try{e.detail.setRows('#saved-list',savedList().map(rowOf))}catch(err){}
+  try{e.detail.setRows('#pl-list',plItems(S.plWk||THIS).map(([,i])=>rowOf(i)))}catch(err){}
 });
 const hot=window.claude&&window.claude.hot;
-if(hot&&hot.snapshot)hot.snapshot(()=>({ex:S.ex,shuf:S.shuf,day:S.day}));
+if(hot&&hot.snapshot)hot.snapshot(()=>({ex:S.ex,shuf:S.shuf,day:S.day,plWk:S.plWk}));
 
 /* ---------- boot ---------- */
-$('#tabs').innerHTML=VIEWS.map(([k,l,i])=>`<a href="#${k}" data-v="${k}">${ic(i)}<span>${l}</span>${k==='saved'?'<span class="bd" id="saved-badge" hidden></span>':''}</a>`).join('');
+$('#tabs').innerHTML=VIEWS.map(([k,l,i])=>`<a href="#${k}" data-v="${k}">${ic(i)}<span>${l}</span>${k==='plan'?'<span class="bd" id="plan-badge" hidden></span>':''}</a>`).join('');
 S.day=WK.todayIdx>=0?WK.todayIdx:0;
 S.season=store.get('gk-season',null);
 $$('.age-sel').forEach(s=>s.innerHTML=AGES.map((a,ix)=>`<option value="${ix}">${a[0]}</option>`).join(''));
@@ -1188,7 +1325,8 @@ function start(prev){
       if(i.card){i.mt.unshift('recipe cards');i.lc+=' recipe '+(i.card.need||[]).join(' ').toLowerCase()}
       if(i.a==='music'&&CIRC.test(i.t)){i.circle=1;i.mt.unshift('circle time');i.lc+=' circle time'}
     });
-    if(prev&&prev.ex)S.ex=Object.assign(S.ex,prev.ex); if(prev&&prev.shuf)S.shuf=prev.shuf; if(prev&&prev.day>=0&&prev.day<5)S.day=prev.day;
+    KEYS={}; D.ideas.forEach(i=>{const k=skey(i);if(!KEYS[k])KEYS[k]=i});
+    if(prev&&prev.ex)S.ex=Object.assign(S.ex,prev.ex); if(prev&&prev.shuf)S.shuf=prev.shuf; if(prev&&prev.day>=0&&prev.day<5)S.day=prev.day; if(prev&&typeof prev.plWk==='string')S.plWk=prev.plWk;
     buildToday(); renderToday(); badge(); route();
   }).catch(err=>{$('#hero-week').textContent='Could not open the lesson plans. Try reloading.';console.error(err)});
 }
