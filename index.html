@@ -20,7 +20,7 @@
 @font-face{font-family:Fredoka;font-style:normal;font-weight:500 600;font-stretch:100%;font-display:swap;src:url(fonts/fredoka-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Fredoka;font-style:normal;font-weight:500 600;font-stretch:100%;font-display:swap;src:url(fonts/fredoka-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{color-scheme:light dark;--ink:light-dark(#22304a,#eef2fb);--soft:light-dark(#56627a,#b9c3da);--card:light-dark(#ffffff,#1e2640);--line:light-dark(#e2e7f1,#323c5c);--tink:#1f2a3a;--gold:#f2b93b;
---a-sensory:#8ccff2;--a-art:#f7a3c4;--a-table:#c4b0f5;--a-music:#ffb38a;--a-outdoor:#b4dc77;--a-blocks:#ffd86b;--a-books:#93ddb4;--a-pretend:#f7c19b;--a-science:#7fd9d0;--a-math:#a9b8f7;--a-writing:#e7b0ee;
+--a-sensory:#8ccff2;--a-light:#ffe27a;--a-art:#f7a3c4;--a-table:#c4b0f5;--a-music:#ffb38a;--a-outdoor:#b4dc77;--a-blocks:#ffd86b;--a-books:#93ddb4;--a-pretend:#f7c19b;--a-science:#7fd9d0;--a-math:#a9b8f7;--a-writing:#e7b0ee;
 --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
 --gl:max(16px,4vw,var(--sal));--gr:max(16px,4vw,var(--sar));--navh:66px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -305,6 +305,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 </section>
 
 <section class="view wrap" id="v-songs" hidden>
+  <button class="cardbtn cbsongs" type="button" data-circle><span class="nic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg></span><span><b>Circle time</b><small>Hello to goodbye, the same order every day, with the songs</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
   <div id="sg-day"></div>
   <div id="sg-pl"></div>
   <label class="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="sg-q" type="search" placeholder="Search: bear, sleep, clap" aria-label="Search songs" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button type="button" class="clr" id="sg-qx" aria-label="Clear search" hidden><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></label>
@@ -601,6 +602,7 @@ const P={
  x:'<path d="M6 6l12 12M18 6L6 18"/>',
  back:'<path d="M15 5l-7 7 7 7"/>',
  chev:'<path d="M9 5l7 7-7 7"/>',
+ light:'<rect x="3" y="9" width="18" height="7" rx="1.5"/><path d="M6 16v4M18 16v4M12 2v3M5.6 4.6l1.8 1.8M18.4 4.6l-1.8 1.8"/>',
  science:'<path d="M9 3h6M10 3v6.5L4.6 18.4A1.8 1.8 0 0 0 6.2 21h11.6a1.8 1.8 0 0 0 1.6-2.6L14 9.5V3"/><path d="M7 15h10"/>',
  math:'<path d="M4.5 7.5h6M7.5 4.5v6M13.5 7.5h6M5 15l5 5M10 15l-5 5M13.5 16h6M13.5 19.5h6"/>',
  writing:'<path d="M3 21h8"/><path d="M15 4.5l4.5 4.5L9.5 19H5v-4.5z"/>',
@@ -612,6 +614,7 @@ const ic=(k,cls='i')=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true
 
 const AREAS=[
  {k:'sensory',n:'Sensory table',o:'Sensory Table',dom:['motor','science','cognitive','social/emotional']},
+ {k:'light',n:'Light table',o:'Light Table',dom:['science','cognitive','fine motor','language'],x:1},
  {k:'art',n:'Art',o:'Art Easel',dom:['cognitive','motor','language','science']},
  {k:'table',n:'Table top',o:'Table Top/Provocation',dom:['sensory','fine motor','cognitive','language','math']},
  {k:'music',n:'Music and movement',o:'Circle time and music',dom:['community','cognitive','language','literacy','social emotional','math']},
@@ -797,7 +800,7 @@ function buildToday(){
   const pools={};
   for(const a of AREAS){
     const T=[[],[],[],[]];
-    for(const i of D.ideas){if(i.a!==a.k||!ageOK(i))continue;
+    for(const i of D.list){if(i.a!==a.k||!ageOK(i))continue;
       T[i.w.some(id=>twIds.has(id))?(i.d.includes('all')||i.d.includes(wd)?0:1):i.m.includes(mon)?2:3].push(i)}
     /* science, math and writing only get a card when this week's plans have them for this age */
     if(a.x&&![...T[0],...T[1]].some(i=>fitOf(i)===0)){pools[a.k]=[];continue}
@@ -818,7 +821,7 @@ function renderDay(){
   $('#today-date').textContent=`${md} · ${rel}`;
   $('#daybar').innerHTML=WK.days.map((x,ix)=>`<button data-day="${ix}" aria-pressed="${ix===S.day}"${ix===WK.todayIdx?' class="td"':''} aria-label="${DAYF[ix]} ${x.getDate()}${ix===WK.todayIdx?', today':''}"><small>${DAYN[ix]}</small><b>${x.getDate()}</b></button>`).join('');
   const r=RHYTHM[S.day];
-  $('#rhythm').innerHTML=`<span class="dot">${ic('music')}</span><span class="rt"><small>Circle time · 10 minutes</small><b>${esc(r[0])}</b><span>${esc(r[1])}</span></span><span class="go">${ic('chev')}</span>`;
+  $('#rhythm').innerHTML=`<span class="dot">${ic('music')}</span><span class="rt"><b>Circle time</b><small>${esc(r[0])} · 10 minutes</small><span>${esc(r[1])}. Songs in order, hello to goodbye.</span></span><span class="go">${ic('chev')}</span>`;
   setTitle();
 }
 function renderHeroWeek(){
@@ -895,7 +898,7 @@ function renderToday(){
 /* ---------- explore ---------- */
 function exBase(){
   const e=S.ex, q=e.q.trim().toLowerCase();
-  return D.ideas.filter(i=>(!e.a||i.a===e.a)&&(!e.mon||i.m.includes(e.mon))&&e.mats.every(m=>i.mt.includes(m))&&(!q||i.lc.includes(q)));
+  return D.list.filter(i=>(!e.a||i.a===e.a)&&(!e.mon||i.m.includes(e.mon))&&e.mats.every(m=>i.mt.includes(m))&&(!q||i.lc.includes(q)));
 }
 /* with an age chosen: good fits first, then the rest they can do, and ideas for older children only when asked */
 function exFiltered(base=exBase()){
@@ -905,7 +908,7 @@ function exFiltered(base=exBase()){
 function renderExplore(){
   const e=S.ex;
   $('#ex-areas').innerHTML=[{k:'',n:'All areas'},...AREAS].map(a=>`<button class="chip" data-exa="${a.k}" aria-pressed="${e.a===a.k}" style="--c:${a.k?col(a.k):'var(--acc)'}">${a.k?ic(a.k):''}${esc(a.n)}</button>`).join('');
-  const pool=D.ideas.filter(i=>(!e.a||i.a===e.a)&&(S.older||ageOK(i))), cnt={};
+  const pool=D.list.filter(i=>(!e.a||i.a===e.a)&&(S.older||ageOK(i))), cnt={};
   pool.forEach(i=>i.mt.forEach(m=>cnt[m]=(cnt[m]||0)+1));
   let top=Object.entries(cnt).filter(x=>x[1]>1&&x[0]!=='all cards').sort((a,b)=>b[1]-a[1]).slice(0,24).map(x=>x[0]);
   const lead=['recipe cards','play cards','magnet board','everyday moments','circle time'].filter(m=>cnt[m]); top=[...lead,...top.filter(m=>!lead.includes(m))];
@@ -1078,11 +1081,12 @@ async function sendPlan(){
 function readShare(p){
   const parts=String(p||'').split('_'); if(parts[0]!=='1')return null;
   const H={}; Object.keys(KEYS).forEach(k=>H[shCode(k)]=k);
+  const M=()=>movedCodes();
   const weeks=[]; let miss=0;
   parts.slice(1).forEach(seg=>{
     const [w,...ids]=seg.split('.'), wk=w==='s'?'later':/^\d{8}$/.test(w)?`${w.slice(0,4)}-${w.slice(4,6)}-${w.slice(6)}`:null;
     if(!wk)return; const items=[];
-    ids.forEach(id=>{const d=id[0]==='~', k=H[d?id.slice(1):id]; if(k)items.push({k,d}); else if(id)miss++});
+    ids.forEach(id=>{const d=id[0]==='~', cd=d?id.slice(1):id, k=H[cd]||(cd&&M()[cd]); if(k)items.push({k,d}); else if(id)miss++});
     if(items.length)weeks.push([wk,items]);
   });
   return {weeks,miss};
@@ -1246,7 +1250,7 @@ function ideaSheet(id){
   let week='';
   if(cells&&cells.days){week=`<h3>How that week unfolded</h3><div class="days" style="--c:${col(i.a)}">${cells.days.map((cid,d)=>cid==null?`<button disabled><b>${DAYN[d]}</b><span>Nothing planned</span></button>`:`<button class="${cid===i.id?'on':''}" data-open="${cid}"><b>${DAYN[d]}</b><span>${esc(noUrl(D.ideas[cid].t))}</span></button>`).join('')}</div>`}
   const tips=[...new Set(ws.flatMap(w=>(w.tips&&w.tips[i.a])||[]))];
-  const like=D.ideas.filter(j=>j.a===i.a&&j.id!==i.id&&ageOK(j)).map(j=>[j,j.mt.filter(m=>i.mt.includes(m)).length]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||seedOf(String(a[0].id))-seedOf(String(b[0].id))).slice(0,6).map(x=>x[0]);
+  const like=D.list.filter(j=>j.a===i.a&&j.id!==i.id&&ageOK(j)).map(j=>[j,j.mt.filter(m=>i.mt.includes(m)).length]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||seedOf(String(a[0].id))-seedOf(String(b[0].id))).slice(0,6).map(x=>x[0]);
   const tags=[...new Set([...(i.g||[]),...A.dom])];
   const orig=i.card?({recipe:'A recipe from your collection',board:'For the magnet board',play:'A play card for the two of them',moment:'An everyday moment'}[i.card.kind]||'An activity card from your collection'):`In your plans as ${A.o}${days.length?' · '+days.join(', '):''}`;
   $('#sh-body').innerHTML=`<div class="hero-card" style="--c:${col(i.a)}">${heroMedia(phOf(i),vidOfCard(i),i.t,'See it done')}<div class="an"><span class="ic">${ic(i.a)}</span>${esc(areaOf(i))}</div><h2>${linkify(i.t).replace(/\s*\n\s*/g,'<br>')}</h2><div class="orig">${esc(orig)}</div>${RX?`<span class="best">${esc(bestFor(i))}</span>`:''}</div>
@@ -1363,7 +1367,7 @@ const CBEING=[
 const CWHY='The same songs in the same order, every day, tell their bodies what comes next, and what is predictable feels safe. Each twin hears their own name sung, sees you notice how they feel, and learns that your family cares about each other, even the people who are not here.';
 function circleIdeas(){
   const dk=`${TODAY.now.getFullYear()}-${TODAY.now.getMonth()}-${TODAY.now.getDate()}circle`;
-  const l=D.ideas.filter(i=>i.circle&&ageOK(i)&&!/^\s*(circle time \(|establish circle time)/i.test(i.t));
+  const l=D.list.filter(i=>i.circle&&ageOK(i)&&!/^\s*(circle time \(|establish circle time)/i.test(i.t));
   return order(l,dk).map(i=>[i.m.includes(TODAY.mon)?0:1,i]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
 }
 function circleSheet(){
@@ -1582,7 +1586,7 @@ function songSheet(k){
    ${x.nt?`<h3>What it is</h3><p class="sgp">${esc(x.nt)}</p>`:''}
    ${x.mv?`<h3>How to sing it</h3><p class="sgp">${esc(x.mv)}</p>`:''}
    ${x.w||/\blisten\b/.test(x.c)?'':`<p class="sgsoft">${x.own?'This song belongs to the people who wrote it, so its words are not printed here. ':''}${vidOfSong(x)?'Play the video above to learn it, or':'Hear it once, or'} find the words in one tap below.</p>`}
-   <div class="sghear">${x.t&&!x.by?`<a class="cardbtn" href="${spOf(x.t)}" target="_blank" rel="noopener"><span class="nic sp">${ic('music')}</span><span><b>Hear the tune on Spotify</b><small>${esc(x.t)}, to sing your words over</small></span>${ic('ext')}</a>`:`<a class="cardbtn" href="${spOf(x.n,x.by)}" target="_blank" rel="noopener"><span class="nic sp">${ic('music')}</span><span><b>Listen on Spotify</b><small>${x.w?'A recording to sing along with':'Hear how it goes'}</small></span>${ic('ext')}</a>`}
+   <div class="sghear">${x.lk?`<a class="cardbtn" href="${esc(x.lk[0])}" target="_blank" rel="noopener"><span class="nic">${ic('ext')}</span><span><b>${esc(x.lk[1])}</b><small>${esc(x.lk[2])}</small></span>${ic('ext')}</a>`:''}${x.t&&!x.by?`<a class="cardbtn" href="${spOf(x.t)}" target="_blank" rel="noopener"><span class="nic sp">${ic('music')}</span><span><b>Hear the tune on Spotify</b><small>${esc(x.t)}, to sing your words over</small></span>${ic('ext')}</a>`:`<a class="cardbtn" href="${spOf(x.n,x.by)}" target="_blank" rel="noopener"><span class="nic sp">${ic('music')}</span><span><b>Listen on Spotify</b><small>${x.w?'A recording to sing along with':'Hear how it goes'}</small></span>${ic('ext')}</a>`}
    <a class="cardbtn" href="${ytOf(x.n,x.by)}" target="_blank" rel="noopener"><span class="nic yt">${ic('video')}</span><span><b>${vidOfSong(x)?'More videos':mv?'See the moves':'Watch it sung'}</b><small>${vidOfSong(x)?'Other ways people sing it, on YouTube':mv?'Videos show the hand and body moves':'Videos on YouTube'}</small></span>${ic('ext')}</a>${x.w||/\blisten\b/.test(x.c)?'':`<a class="cardbtn" href="${wordsOf(x)}" target="_blank" rel="noopener"><span class="nic">${ic('search')}</span><span><b>Find the words</b><small>A web search for the words to ${esc(x.n)}</small></span>${ic('ext')}</a>`}</div>
    ${pl?`<h3>Put on a playlist like it</h3><div class="list">${plRow(pl,plTagOf(pl))}</div>`:''}
    ${tips.length?`<h3>Make it yours</h3><ul class="being sgtips">${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
@@ -1793,6 +1797,21 @@ async function load(){
   else txt=await res.text();
   return JSON.parse(txt);
 }
+/* when an idea moves to another area, saved plans, done marks and old share links still find it by its words */
+let MOVED=null;
+function moveKeys(){
+  const byT={};D.ideas.forEach(i=>(byT[i.t]=byT[i.t]||[]).push(i));
+  const re=k=>{if(KEYS[k])return null;const l=byT[k.slice(k.indexOf('|')+1)],ks=new Set((l||[]).map(skey));return ks.size===1?[...ks][0]:null};
+  let ch=0;const fix=l=>(l||[]).forEach(x=>{const n=re(x.k);if(n){x.k=n;ch=1}});
+  Object.values(PL.w).forEach(fix);fix(PL.later);if(ch)plSave();
+  let cd=0;Object.keys(done).forEach(k=>{const n=re(k);if(n){if(!done[n])done[n]=done[k];delete done[k];cd=1}});if(cd)store.set('gk-done',done);
+}
+/* share codes from a phone that still files an idea under its old area */
+function movedCodes(){
+  if(MOVED)return MOVED; MOVED={};
+  D.ideas.forEach(i=>AREAS.forEach(a=>{if(a.k!==i.a){const c=shCode(a.k+'|'+i.t);if(!MOVED[c])MOVED[c]=skey(i)}}));
+  return MOVED;
+}
 function start(prev){
   load().then(j=>{
     D=j; D.weeks.forEach(w=>W[w.id]=w);
@@ -1808,7 +1827,8 @@ function start(prev){
         i.mt.unshift(...tag);i.lc+=' '+tag.join(' ')+' '+[...(c.need||[]),c.when||'',c.th||'',c.tw||''].join(' ').toLowerCase()}
       if(i.a==='music'&&CIRC.test(i.t)){i.circle=1;i.mt.unshift('circle time');i.lc+=' circle time'}
     });
-    KEYS={}; D.ideas.forEach(i=>{const k=skey(i);if(!KEYS[k])KEYS[k]=i});
+    D.list=D.ideas.filter(i=>!i.gone); /* an idea merged into another keeps its number but leaves the lists */
+    KEYS={}; D.list.forEach(i=>{const k=skey(i);if(!KEYS[k])KEYS[k]=i}); moveKeys();
     if(prev&&prev.ex)S.ex=Object.assign(S.ex,prev.ex); if(prev&&prev.shuf)S.shuf=prev.shuf; if(prev&&prev.day>=0&&prev.day<5)S.day=prev.day; if(prev&&typeof prev.plWk==='string')S.plWk=prev.plWk; if(prev&&prev.sg)S.sg=Object.assign(S.sg,prev.sg);
     buildToday(); renderToday(); badge(); if(S.view==='songs')renderSgDay(); route();
   }).catch(err=>{console.error(err);loadFail()});
