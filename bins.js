@@ -4,6 +4,7 @@
    Plain data: edit freely. */
 window.GKBINS={
 rule:'The tube test: if it fits through a toilet paper tube, it is small enough to choke on. Keep it away from anyone under 3, or anyone who still puts things in their mouth.',
+note:'The tags are a guide, not a rule. You know your two best: if they have stopped tasting everything, more of this list opens up.',
 make:[
 {k:'oobleck',n:'Oobleck',s:'taste',lasts:'1 day. Cover it and add a splash of water the next morning.',
  need:['2 cups cornstarch','1 cup water','A few drops of food coloring (optional)'],
@@ -80,7 +81,7 @@ make:[
  do:['Fill the table or a tray with snow.','Spray it with colored water to paint it.','Build, scoop and watch it melt.'],
  tip:'Give breaks with a warm cloth when fingers turn red.',
  bin:'Let it melt and drain.'},
-{k:'moon',n:'Moon sand',s:'3',lasts:'Weeks, in a lidded tub.',
+{k:'moon',n:'Moon sand',s:'watch',lasts:'Weeks, in a lidded tub.',
  need:['3 cups play sand','1 1/2 cups cornstarch','About 3/4 cup water'],
  do:['Mix the sand and cornstarch.','Add water a little at a time until it packs into shapes.','Use cups and cookie cutters to mold it.'],
  tip:'For mouthers, use taste-safe sand instead.',
@@ -101,7 +102,7 @@ buy:[
  {n:'Shredded or crinkle paper',u:'Hide and find, with tea lights or toys',s:'watch'},
  {n:'Big pom poms, 2 inches or more',u:'Scooping, tongs and color sorting',s:'watch'},
  {n:'Birdseed',u:'Pouring and filling. Feed the birds after',s:'3'},
- {n:'Kinetic sand',u:'Molding and cutting',s:'3'}
+ {n:'Kinetic sand',u:'Molding, cutting and packing. Great once they are past tasting everything',s:'watch'}
 ]},
 {g:'To make and color',items:[
  {n:'Food coloring or gel coloring',u:'Rice, pasta, water, ice, foam',s:'taste'},

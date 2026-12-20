@@ -1438,7 +1438,7 @@ function binSheet(){
   const buy=BN.buy.map(g=>`<h4>${esc(g.g)}</h4><ul class="need shop" style="--c:var(--a-sensory)">${g.items.map(x=>{const k=bkey(x.n);return `<li><label><input type="checkbox" data-shop="${k}"${SHOP[k]?' checked':''}><span><b>${esc(x.n)}</b> ${x.s==="taste"?"":sfHTML(x.s)}<small>${esc(x.u)}</small></span></label></li>`}).join('')}</ul>`).join('');
   $('#sh-body').innerHTML=`<div class="hero-card" style="--c:var(--a-sensory)">${heroMedia(MD.p[(MD.a.sensory||[])[0]],null)}<div class="an"><span class="ic">${ic('sensory')}</span>Sensory table</div><h2>Sensory table kitchen</h2><div class="orig">Recipes to make, things to buy, and what to skip</div></div>
    <div class="bxjump" role="group" aria-label="Jump to"><button class="chip" data-bnav="make">Make it</button><button class="chip" data-bnav="buy">Shopping list</button><button class="chip" data-bnav="skip">Skip these</button></div>
-   <div class="tip">${esc(BN.rule)}</div>
+   <div class="tip">${esc(BN.rule)}</div>${BN.note?`<p class="sub">${esc(BN.note)}</p>`:""}
    <p class="bxkey">${Object.values(BSAFE).map(x=>`<span class="sf sf-${x[1]}">${x[0]}</span>`).join(' ')}</p>
    <h3 id="bn-make">Make it</h3>${rec}
    <h3 id="bn-buy">Shopping list</h3><p class="sub">Tick what you need. Ticks stay on this phone. Anything without a tag is fine for every age.</p>
