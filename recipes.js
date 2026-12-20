@@ -1635,7 +1635,7 @@ CARDS.push(
 
 CARDS.push(
 /* Light, mirrors and sound */
-{id:'mono',a:'sensory',t:'Black and white light table',ag:[24,24,36],mo:['Dec'],b:'light',
+{id:'mono',a:'light',t:'Black and white light table',ag:[24,24,36],mo:['Dec'],b:'light',
  need:['A light table','Black clay, black and white paper, and white and black paint','See-through objects and shiny spheres','Paper strips hung above to drift'],
  prep:['Keep every color neutral: only black, white and clear.','Hang a few paper strips above the table.'],
  do:['Notice the light and shadow together: “Look how dark it is here, and bright there.”','Press clay flat on the light and see the shape.','Lay see-through things on top and watch the light shine through.','Come back to it again and again. Calm, quiet play is the goal.'],
@@ -1648,7 +1648,7 @@ CARDS.push(
  do:['Dim the room lights and turn it on: “Ooh, it’s glowing!”','Let them explore the glow through the water, sand or scarves.','Find the faces shining through.','Notice how calm the light feels.'],
  safe:['Battery boxes taped closed and out of reach.','Never put plug-in lights near water.']},
 
-{id:'stickylight',a:'art',t:'Sticky contact paper on the light table',ag:[0,6,60],mo:['Dec','Jun','Jul'],b:'sticky',
+{id:'stickylight',a:'light',t:'Sticky contact paper on the light table',ag:[0,6,60],mo:['Dec','Jun','Jul'],b:'sticky',
  need:['Clear contact paper, taped sticky side up on the light table','Tissue paper squares, black paper circles','Leaves, pine and flowers from outside','Laminated photos of the twins (optional)'],
  prep:['Tape the contact paper down, sticky side up.','Put the pieces in a basket nearby.'],
  do:['Pat a piece down and watch the light shine through it.','Overlap two colors: “Blue and yellow made green!”','Stick leaves and flowers and notice their lines in the light.','Find each family photo and stick it down.'],
