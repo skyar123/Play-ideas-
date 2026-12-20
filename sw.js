@@ -2,7 +2,7 @@
    Pages and data: try the network first so updates show up right away, and fall back to the saved copy
    when the network is gone or slower than 3 seconds. Fonts and photos: saved copy first,
    since they never change once made. */
-const V = 'gk-2026-12-20', FONTS = 'gk-fonts2', PICS = 'gk-pics';
+const V = 'gk-2026-12-20b', FONTS = 'gk-fonts2', PICS = 'gk-pics';
 const CORE = ['./', 'index.html', 'recipes.js', 'home-cards.js', 'songs.js', 'media.js', 'data.json', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png', 'fonts/nunito-latin.woff2', 'fonts/fredoka-latin.woff2'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
