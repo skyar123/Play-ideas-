@@ -333,6 +333,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #sg-cats .chip .n,.sgneed .chip .n{font-size:13px;opacity:.8}
 #sg-recs h2{font-size:20px;margin:22px 0 4px}#sg-recs p{margin:0 0 10px;color:var(--soft);font-weight:700}
 .sgfoot{color:var(--soft);font-weight:700;font-size:14px;line-height:1.45;margin:18px 0 8px}
+.myw textarea{width:100%;box-sizing:border-box;min-height:180px;font:inherit;font-size:17px;line-height:1.5;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:12px 14px}.myw .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.myw{margin:12px 0}
 .sgwords{white-space:pre-line;font-weight:700;font-size:18px;line-height:1.55;background:color-mix(in srgb,var(--a-music) 16%,var(--card));border-radius:16px;padding:12px 16px;margin:0}
 .sgnote{background:var(--card);border-radius:16px;padding:10px 14px;margin:10px 0 0;box-shadow:0 1px 0 var(--line);font-weight:700}
 .sh .sgp{margin:0;line-height:1.55}.sh .sgp+.sgp{margin-top:8px}
@@ -1583,6 +1584,7 @@ function songSheet(k){
   $('#sh-body').innerHTML=`<div class="hero-card" style="--c:var(--a-music)">${heroMedia(phSong(x),vidOfSong(x),x.n,mv?'See the moves':'Hear how it goes')}<div class="an"><span class="ic">${ic('music')}</span>${esc(x.cs.map(c=>SGCAT[c]).filter(Boolean).join(' · '))}</div><h2>${esc(x.n)}</h2>${sub?`<div class="orig">${esc(sub)}</div>`:''}${r?`<span class="best">${esc(r[0])}</span>`:''}</div>
    ${r?`<section class="why"><h3><span class="nic">${ic('heart')}</span>What it does</h3><p>${esc(r[3])}</p></section>`:''}
    ${x.w?`<h3>Words</h3><p class="sgwords">${esc(x.w.replace(/ \/ /g,'\n'))}</p>${x.wa?`<p class="sgnote">${esc(waNote(x))}</p>`:''}${x.tl?`<p class="sgnote">${esc(x.tl)}</p>`:''}`:''}${x.es?`<p class="sgnote">${esc(x.es)}</p>`:''}
+   <div class="myw" id="myw">${mywHTML(x)}</div>
    ${x.nt?`<h3>What it is</h3><p class="sgp">${esc(x.nt)}</p>`:''}
    ${x.mv?`<h3>How to sing it</h3><p class="sgp">${esc(x.mv)}</p>`:''}
    ${x.w||/\blisten\b/.test(x.c)?'':`<p class="sgsoft">${x.own?'This song belongs to the people who wrote it, so its words are not printed here. ':''}${vidOfSong(x)?'Play the video above to learn it, or':'Hear it once, or'} find the words in one tap below.</p>`}
@@ -1593,10 +1595,23 @@ function songSheet(k){
    ${like.length?`<h3>More songs like this</h3><div class="list">${like.map(sgRow).join('')}</div>`:''}`;
   sheet.setAttribute('aria-label',x.n);
 }
+/* the words a family sings, typed or pasted on this phone only */
+let MYW=(()=>{const o=store.get('gk-words',{});const r={};if(o&&typeof o==='object')for(const k in o)if(typeof o[k]==='string'&&o[k].trim())r[k]=o[k].slice(0,6000);return r})();
+function mywHTML(x){const t=MYW[x.k];
+  return t?`<h3>Your words</h3><p class="sgwords">${esc(t)}</p><div class="btns"><button class="chip" data-myw="${x.k}">Change your words</button></div><p class="sgnote">Saved only on this phone.</p>`
+   :`<div class="btns"><button class="chip" data-myw="${x.k}">${x.w?'Add the way you sing it':'Add the words you sing'}</button></div>`}
+function mywEdit(k){const b=$('#myw');if(!b)return;
+  b.innerHTML=`<h3><label for="myw-t">Your words</label></h3><textarea id="myw-t" maxlength="6000" placeholder="Type or paste the words you sing. They stay on this phone."></textarea><div class="btns"><button class="chip" data-mywsave="${k}">Save</button>${MYW[k]?`<button class="chip" data-mywdel="${k}">Remove</button>`:''}<button class="chip" data-mywx="${k}">Cancel</button></div>`;
+  const t=$('#myw-t');t.value=MYW[k]||'';t.focus()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-myw],[data-mywsave],[data-mywdel],[data-mywx]');if(!t)return;const d=t.dataset,k=d.myw||d.mywsave||d.mywdel||d.mywx,x=SGK[k];if(!x)return;
+  if(d.myw){mywEdit(k);return}
+  if(d.mywsave){const v=($('#myw-t').value||'').trim().slice(0,6000);if(v)MYW[k]=v;else delete MYW[k];store.set('gk-words',MYW);toast(v?'Your words are saved on this phone':'Your words are removed')}
+  if(d.mywdel){delete MYW[k];store.set('gk-words',MYW);toast('Your words are removed')}
+  $('#myw').innerHTML=mywHTML(x)});
 function songText(x){
   const out=[x.n];
   const sub=[x.t?'To the tune of '+x.t:'',x.by?'By '+x.by:''].filter(Boolean).join(', '); if(sub)out.push(sub);
-  if(x.w)out.push('',x.w.replace(/ \/ /g,'\n'));
+  if(MYW[x.k])out.push('',MYW[x.k]); else if(x.w)out.push('',x.w.replace(/ \/ /g,'\n'));
   if(x.w&&x.wa)out.push('',waNote(x)); if(x.tl)out.push('',x.tl);
   if(x.es)out.push('',x.es);
   if(x.nt)out.push('',x.nt);
@@ -1751,6 +1766,7 @@ if(hot&&hot.snapshot)hot.snapshot(()=>({ex:S.ex,shuf:S.shuf,day:S.day,plWk:S.plW
 /* ---------- the app open twice: keep both copies in step instead of one undoing the other ---------- */
 addEventListener('storage',e=>{
   if(e.storageArea&&e.storageArea!==localStorage)return;
+  if(e.key==='gk-words'){const o=store.get('gk-words',{});MYW=o&&typeof o==='object'?o:{};return}
   if(e.key==='gk-plan'||e.key===null){PL=cleanPlan(store.get('gk-plan',null))||{w:{},later:[]};
     if(D){badge();renderPlanToday();if(S.view==='plan')renderPlan();const p=parse(location.hash.slice(1));if(sheet.open&&p.k==='idea')planRefresh(D.ideas[p.a])}}
   if(e.key==='gk-done'||e.key===null){const d=store.get('gk-done',{});done=d&&typeof d==='object'&&!Array.isArray(d)?d:{}}
