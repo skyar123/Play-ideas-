@@ -291,6 +291,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 </style>
 <section class="view wrap" id="v-explore" hidden>
   <div class="scroller" id="ex-areas" role="group" aria-label="Play area"></div>
+  <div id="ex-bins"></div>
   <label class="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="ex-q" type="search" placeholder="Search: ice, ducks, chalk, Spanish" aria-label="Search ideas" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button type="button" class="clr" id="ex-qx" aria-label="Clear search" hidden><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></label>
   <div class="agerow"><span class="dot"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20c.6-4 3.4-6.5 7-6.5s6.4 2.5 7 6.5"/></svg></span><label for="age-ex">Ideas for</label><span class="sel"><select id="age-ex" class="age-sel"></select></span></div>
   <div class="lbl" id="mat-lbl">What do you have?</div>
@@ -348,6 +349,19 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .plcard b{font-weight:800;font-size:15px;line-height:1.25}.plcard small{color:var(--soft);font-weight:700;font-size:13px;line-height:1.3}
 .plcard .tag{margin-top:auto;background:color-mix(in srgb,#1ed760 24%,var(--card));border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800}
 .sgtips li:first-child{background:color-mix(in srgb,var(--a-books) 12%,var(--card));box-shadow:none;font-weight:400}
+.cbbins{margin-top:12px}.cbbins .nic{background:var(--a-sensory)}.sh .cbbins{margin-top:18px}
+.bxjump{margin:14px 0 10px;display:flex;flex-wrap:wrap;gap:6px}.bxkey{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.sf{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;white-space:nowrap;vertical-align:1px}
+.sf-t{background:color-mix(in srgb,#5cc48a 30%,var(--card))}.sf-w{background:color-mix(in srgb,var(--gold) 34%,var(--card))}.sf-o{background:color-mix(in srgb,#f08a7a 32%,var(--card))}
+.bx{background:var(--card);border-radius:18px;box-shadow:0 1px 0 var(--line);padding:0 14px;margin-top:8px}
+.bx summary{cursor:pointer;list-style:none;padding:12px 0;min-height:44px;display:grid;gap:2px}.bx summary::-webkit-details-marker{display:none}
+.bx .bxh{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}.bx .bxh b{font:600 19px/1.25 Fredoka,Nunito,sans-serif}
+.bx summary small{color:var(--soft);font-weight:700;font-size:14px}
+.bx[open]{padding-bottom:14px}.bx h4{margin:6px 0 4px;font-size:15px}.bx .tip{margin-top:10px}
+.bx ul.plain{display:block;list-style:disc;padding-left:22px;line-height:1.5}.bx .plain li{background:none;box-shadow:none;padding:0;border-radius:0;min-height:0}.bx .plain li+li{margin-top:2px}
+.bxs{margin:0;padding-left:22px;line-height:1.5}.bxs li+li{margin-top:4px}.bxbin{margin:10px 0 0;font-weight:600;line-height:1.45}
+.sh h4{font-size:16px;margin:16px 0 6px}.shop small{display:block;color:var(--soft);font-weight:700;font-size:14px}.shop b{font-weight:800}
+.bxcopy{margin:8px 0 0}.bxcopy .chip .n{margin-left:4px}
 .cbsongs{margin-top:14px}.cbpl{margin-top:8px;color:inherit;text-decoration:none}.cbsongs .nic{background:var(--a-music)}
 #v-calm .cbsongs{margin:0 0 16px}
 </style>
@@ -557,6 +571,7 @@ dialog#sheet.out::backdrop{opacity:0;transition:opacity .22s}
 <script src="home-cards.js"></script>
 <script src="songs.js"></script>
 <script src="media.js"></script>
+<script src="bins.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -920,6 +935,7 @@ function renderExplore(){
   top.forEach((m,ix)=>{const r=len[0]<=len[1]?0:1;rows[r].push(`<button class="chip" style="order:${ix}" data-mat="${esc(m)}" aria-pressed="${e.mats.includes(m)}">${esc(m)}<span class="n">${cnt[m]||0}</span></button>`);len[r]+=m.length+5});
   $('#ex-mats').innerHTML=rows.map(r=>`<div class="mrow">${r.join('')}</div>`).join('');
   $('#ex-mons').innerHTML=[['','Any month'],...SCHOOL.map(m=>[m,m])].map(([m,l])=>`<button class="chip" data-mon="${m}" aria-pressed="${e.mon===m}">${l}</button>`).join('');
+  $('#ex-bins').innerHTML=!e.a||e.a==='sensory'||e.a==='light'?binBtn():'';
   if($('#ex-q').value!==e.q)$('#ex-q').value=e.q;
   renderExList();
 }
@@ -1258,6 +1274,7 @@ function ideaSheet(id){
    ${planbarHTML(i)}
    ${fitHTML(i)}
    ${rx?howHTML(i,rx):ms.length?`<h3>${i.a==='sensory'?'Fill the table with':'You will need'}</h3><div class="tags">${(i.a==='sensory'?[...base,...add]:ms).map(m=>`<span>${esc(m)}</span>`).join('')}</div>`:''}
+   ${i.a==='sensory'||i.a==='light'?binBtn():''}
    <h3>What it builds</h3><div class="tags">${tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
    ${tips.length?`<h3>Your side notes</h3>${tips.map(t=>`<div class="tip">${linkify(t)}</div>`).join('')}`:''}
    ${week}
@@ -1402,10 +1419,54 @@ function circleText(){
   out.push('Being with them',...[CONSENT,...CBEING].map(x=>'- '+x));
   return out.join('\n');
 }
+/* the sensory table kitchen: recipes to make and a shopping list, from bins.js. Ticks stay on this phone. */
+const BN=window.GKBINS||{make:[],buy:[],skip:[],rule:''};
+const bkey=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,48);
+const BSAFE={taste:['Safe to taste','t'],watch:['Stay close','w'],'3':['Age 3 and up','o']};
+function loadShop(){const o=store.get('gk-shop',{}),r={};if(o&&typeof o==='object')for(const k in o)if(o[k]===1&&/^[a-z0-9-]{1,48}$/.test(k))r[k]=1;return r}
+let SHOP=loadShop();
+const sfHTML=s=>{const x=BSAFE[s];return x?`<span class="sf sf-${x[1]}">${x[0]}</span>`:''};
+const binBtn=()=>`<button class="cardbtn cbbins" type="button" data-bins><span class="nic">${ic('sensory')}</span><span><b>Sensory table kitchen</b><small>${BN.make.length} recipes to make, a shopping list, and what to skip</small></span>${ic('chev')}</button>`;
+function shopCount(){return BN.buy.reduce((n,g)=>n+g.items.filter(x=>SHOP[bkey(x.n)]).length,0)}
+function binSheet(){
+  $('#sh-actions').innerHTML=`<button class="ib" id="sh-copy" aria-label="Copy the recipes and list">${ic('copy')}</button>`;
+  const n=shopCount();
+  const rec=BN.make.map(r=>`<details class="bx" id="bx-${r.k}"><summary><span class="bxh"><b>${esc(r.n)}</b>${sfHTML(r.s)}</span><small>Keeps: ${esc(r.lasts)}</small></summary>
+    <h4>You will need</h4><ul class="plain">${r.need.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <h4>How to make it</h4><ol class="bxs">${r.do.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+    ${r.tip?`<div class="tip">${esc(r.tip)}</div>`:''}${r.bin?`<p class="bxbin"><b>After:</b> ${esc(r.bin)}</p>`:''}</details>`).join('');
+  const buy=BN.buy.map(g=>`<h4>${esc(g.g)}</h4><ul class="need shop" style="--c:var(--a-sensory)">${g.items.map(x=>{const k=bkey(x.n);return `<li><label><input type="checkbox" data-shop="${k}"${SHOP[k]?' checked':''}><span><b>${esc(x.n)}</b> ${x.s==="taste"?"":sfHTML(x.s)}<small>${esc(x.u)}</small></span></label></li>`}).join('')}</ul>`).join('');
+  $('#sh-body').innerHTML=`<div class="hero-card" style="--c:var(--a-sensory)">${heroMedia(MD.p[(MD.a.sensory||[])[0]],null)}<div class="an"><span class="ic">${ic('sensory')}</span>Sensory table</div><h2>Sensory table kitchen</h2><div class="orig">Recipes to make, things to buy, and what to skip</div></div>
+   <div class="bxjump" role="group" aria-label="Jump to"><button class="chip" data-bnav="make">Make it</button><button class="chip" data-bnav="buy">Shopping list</button><button class="chip" data-bnav="skip">Skip these</button></div>
+   <div class="tip">${esc(BN.rule)}</div>${BN.note?`<p class="sub">${esc(BN.note)}</p>`:""}
+   <p class="bxkey">${Object.values(BSAFE).map(x=>`<span class="sf sf-${x[1]}">${x[0]}</span>`).join(' ')}</p>
+   <h3 id="bn-make">Make it</h3>${rec}
+   <h3 id="bn-buy">Shopping list</h3><p class="sub">Tick what you need. Ticks stay on this phone. Anything without a tag is fine for every age.</p>
+   <div class="bxcopy"><button class="chip" id="bin-copy">${ic('copy')}Copy my list<span class="n" id="bin-n">${n||''}</span></button></div>
+   ${buy}
+   <h3 id="bn-skip">Skip these</h3>${BN.skip.map(([a,b])=>`<div class="tip"><b>${esc(a)}.</b> ${esc(b)}</div>`).join('')}`;
+  sheet.setAttribute('aria-label','Sensory table kitchen');
+}
+function shopText(){
+  const out=[];
+  BN.buy.forEach(g=>{const it=g.items.filter(x=>SHOP[bkey(x.n)]);if(it.length)out.push(g.g,...it.map(x=>'- '+x.n),'')});
+  return out.length?['Sensory table shopping list','',...out].join('\n').trim():'';
+}
+function binText(){
+  const out=['Sensory table kitchen','',BN.rule,''];
+  BN.make.forEach(r=>{out.push(`${r.n} (${BSAFE[r.s]?BSAFE[r.s][0].toLowerCase():''})`,'You will need:',...r.need.map(x=>'- '+x),'How to make it:',...r.do.map((x,ix)=>`${ix+1}. ${x}`));if(r.tip)out.push(r.tip);out.push('Keeps: '+r.lasts);if(r.bin)out.push('After: '+r.bin);out.push('')});
+  const s=shopText();if(s)out.push(s,'');
+  out.push('Skip these',...BN.skip.map(([a,b])=>`- ${a}: ${b}`));
+  return out.join('\n');
+}
+document.addEventListener('change',e=>{const t=e.target;if(!t.matches||!t.matches('[data-shop]'))return;
+  const k=t.dataset.shop;if(t.checked)SHOP[k]=1;else delete SHOP[k];store.set('gk-shop',SHOP);
+  const b=$('#bin-n');if(b)b.textContent=shopCount()||'';
+});
 let closeT=0;
 function showSheet(p){
   clearTimeout(closeT); sheet.classList.remove('out'); sheet.style.transform='';
-  if(p.k==='idea')ideaSheet(p.a); else if(p.k==='circle')circleSheet(); else if(p.k==='song')songSheet(p.a); else weekSheet(p.a);
+  if(p.k==='idea')ideaSheet(p.a); else if(p.k==='circle')circleSheet(); else if(p.k==='bins')binSheet(); else if(p.k==='song')songSheet(p.a); else weekSheet(p.a);
   $('#sh-back').hidden=!(sst.length>1&&sst[sst.length-1].p);
   if(!sheet.open)sheet.showModal();
   sheet.scrollTop=0;
@@ -1628,7 +1689,7 @@ function nav(h,replace){
   if(location.hash.slice(1)===h)return;
   if(replace){replacing=true;location.replace('#'+h)}else{pushing=true;location.hash=h}
 }
-function parse(h){let m;if(h==='circle')return{k:'circle'};if((m=/^song-([a-z0-9]+)$/.exec(h)))return{k:'song',a:m[1]};if((m=/^idea-(\d+)$/.exec(h)))return{k:'idea',a:+m[1]};if((m=/^week-([0-9a-z]+)$/i.exec(h)))return{k:'week',a:m[1]};return{v:VIEWS.some(x=>x[0]===h)?h:h==='saved'?'plan':'today'}}
+function parse(h){let m;if(h==='circle')return{k:'circle'};if(h==='bins')return{k:'bins'};if((m=/^song-([a-z0-9]+)$/.exec(h)))return{k:'song',a:m[1]};if((m=/^idea-(\d+)$/.exec(h)))return{k:'idea',a:+m[1]};if((m=/^week-([0-9a-z]+)$/i.exec(h)))return{k:'week',a:m[1]};return{v:VIEWS.some(x=>x[0]===h)?h:h==='saved'?'plan':'today'}}
 function setTitle(){$('#hero-title').textContent=S.view==='today'?DAYF[S.day]:TITLES[S.view]}
 function showView(v){
   const prev=S.view, moved=prev!==v;
@@ -1661,7 +1722,7 @@ addEventListener('hashchange',route);
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-yt],[data-retry],[data-open],[data-shuf],[data-exa],[data-mat],[data-mon],[data-week],[data-weekid],[data-day],[data-step],[data-say],#rx-shuf,#rx-all,#mo-all,[data-monav],[data-circle],#circle-all,#sh-plan,[data-pladd],[data-pldone],[data-pldel],[data-plto],[data-plgo],[data-plweek],[data-plscroll],#pl-carry,#pl-copy,#pl-send,#pl-send2,#pl-in-add,#pl-in-no,#pl-paste-go,#a2hs-go,#a2hs-no,#sh-copy,#sh-reset,#sh-wake,#shuffle-all,[data-song],[data-sgc],[data-sgrg],[data-sgnav],#sg-shuf,#sg-more,#sg-clear,#sg-qx,#ex-more,#ex-clear,#ex-all,#ex-qx,#ex-older,#open-this-week,#season-btn,#tabs a');
+  const t=e.target.closest('[data-yt],[data-retry],[data-open],[data-shuf],[data-exa],[data-mat],[data-mon],[data-week],[data-weekid],[data-day],[data-step],[data-say],#rx-shuf,#rx-all,#mo-all,[data-monav],[data-circle],[data-bins],[data-bnav],#bin-copy,#circle-all,#sh-plan,[data-pladd],[data-pldone],[data-pldel],[data-plto],[data-plgo],[data-plweek],[data-plscroll],#pl-carry,#pl-copy,#pl-send,#pl-send2,#pl-in-add,#pl-in-no,#pl-paste-go,#a2hs-go,#a2hs-no,#sh-copy,#sh-reset,#sh-wake,#shuffle-all,[data-song],[data-sgc],[data-sgrg],[data-sgnav],#sg-shuf,#sg-more,#sg-clear,#sg-qx,#ex-more,#ex-clear,#ex-all,#ex-qx,#ex-older,#open-this-week,#season-btn,#tabs a');
   if(!t)return;
   if(t.dataset.retry!==undefined){retry();return}
   if(t.dataset.yt){playVid(t);return}
@@ -1682,6 +1743,9 @@ document.addEventListener('click',e=>{
   if(t.dataset.shuf){const a=t.dataset.shuf;S.shuf[a]=(S.shuf[a]||0)+1;renderTiles(false,a);const b=$(`[data-shuf="${a}"]`);if(b)b.focus({preventScroll:true});return}
   if(t.id==='rx-shuf'){S.shuf.rx=(S.shuf.rx||0)+1;renderRecipes(true);$('#rx-cards').scrollTo({left:0,behavior:reduce.matches?'auto':'smooth'});return}
   if(t.dataset.circle!==undefined){nav('circle');return}
+  if(t.dataset.bins!==undefined){nav('bins');return}
+  if(t.dataset.bnav){const el=document.getElementById('bn-'+t.dataset.bnav);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(t.id==='bin-copy'){const s=shopText();if(!s){toast('Tick the things you need to buy first.');return}copyText(s).then(ok=>toast(ok?'Shopping list copied. Paste it in your notes or a text.':'Copying is blocked here'));return}
   if(t.id==='circle-all'){S.ex={a:'',mats:['circle time'],mon:'',q:''};S.lim=60;S.older=false;nav('explore');return}
   if(t.id==='mo-all'||t.dataset.monav){S.ex={a:'',mats:['everyday moments'],mon:'',q:''};S.lim=60;S.older=false;nav('explore');return}
   if(t.id==='rx-all'){S.ex={a:'',mats:['all cards'],mon:'',q:''};S.lim=60;S.older=false;nav('explore');return}
@@ -1719,7 +1783,7 @@ document.addEventListener('click',e=>{
   if(t.id==='a2hs-no'){store.set('gk-a2hs',1);renderInstall();return}
   if(t.id==='pl-in-no'){S.inbox=null;renderPlan();return}
   if(t.id==='pl-copy'){const w=S.plWk||THIS;copyText(planText(w)).then(ok=>toast(ok?`Copied ${wkName(w)}`:'Copying is blocked here'));return}
-  if(t.id==='sh-copy'){const p=parse(location.hash.slice(1));if(p.k!=='idea'&&p.k!=='circle')return;copyText(p.k==='circle'?circleText():ideaText(D.ideas[p.a])).then(ok=>{
+  if(t.id==='sh-copy'){const p=parse(location.hash.slice(1));if(p.k!=='idea'&&p.k!=='circle'&&p.k!=='bins')return;copyText(p.k==='circle'?circleText():p.k==='bins'?binText():ideaText(D.ideas[p.a])).then(ok=>{
     $('#sh-live').textContent=ok?'Copied':'Copying is blocked here';if(!ok)return;t.classList.add('done');t.innerHTML=ic('check');setTimeout(()=>{t.classList.remove('done');t.innerHTML=ic('copy')},1600)});return}
 });
 $('#scene').addEventListener('click',cycleSeason);
@@ -1766,6 +1830,7 @@ if(hot&&hot.snapshot)hot.snapshot(()=>({ex:S.ex,shuf:S.shuf,day:S.day,plWk:S.plW
 /* ---------- the app open twice: keep both copies in step instead of one undoing the other ---------- */
 addEventListener('storage',e=>{
   if(e.storageArea&&e.storageArea!==localStorage)return;
+  if(e.key==='gk-shop'){SHOP=loadShop();if(parse(location.hash.slice(1)).k==='bins'&&sheet.open)binSheet();return}
   if(e.key==='gk-words'){const o=store.get('gk-words',{});MYW=o&&typeof o==='object'?o:{};return}
   if(e.key==='gk-plan'||e.key===null){PL=cleanPlan(store.get('gk-plan',null))||{w:{},later:[]};
     if(D){badge();renderPlanToday();if(S.view==='plan')renderPlan();const p=parse(location.hash.slice(1));if(sheet.open&&p.k==='idea')planRefresh(D.ideas[p.a])}}
